@@ -131,7 +131,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
   "zh-CN": {
     "lead": "你的智能体。",
     "accent": "完整的桌面工作台。",
-    "intro": "一个原生窗口，汇集你所有电脑上的编程智能体：对话、常驻终端、文件，以及需要你来决定的事。Desktop 通过 Muqun Gateway 工作，首次启动时会替你安装好。",
+    "intro": "一个原生窗口，汇集你所有电脑上的编程智能体：对话、常驻终端、文件，以及需要你来决定的事。Desktop 通过 牧群 Gateway 工作，首次启动时会替你安装好。",
     "platforms": "Linux x86_64 以及 Apple silicon 上的 macOS",
     "guide": "安装与使用指南",
     "agents": "沿用你现有的智能体，以及它们各自 CLI 已有的登录。",
@@ -139,7 +139,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "thisComputer": "本机",
     "showcase": [
       "一个窗口，容纳每台电脑上的每个智能体。",
-      "Muqun Desktop 把你关联的每台电脑上的会话、终端和文件集中到一处，支持 Linux 和 macOS。它是安静的中心；离开电脑时，手机上的 App 会接着承载同样的会话。"
+      "牧群 Desktop 把你关联的每台电脑上的会话、终端和文件集中到一处，支持 Linux 和 macOS。它是安静的中心；离开电脑时，手机上的 App 会接着承载同样的会话。"
     ],
     "features": [
       [
@@ -156,7 +156,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
       ],
       [
         "工作由 Gateway 完成。",
-        "会话、终端和智能体设置都经由 Muqun Gateway。如果本机还没有 Gateway，Desktop 会告诉你，并提供安装或启动；Gateway 一有响应，它就会自动继续。"
+        "会话、终端和智能体设置都经由 牧群 Gateway。如果本机还没有 Gateway，Desktop 会告诉你，并提供安装或启动；Gateway 一有响应，它就会自动继续。"
       ]
     ],
     "steps": [

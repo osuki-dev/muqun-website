@@ -7,10 +7,11 @@
  * Nothing here may describe a capability the products do not ship. Where the
  * app or Desktop has its own word for something, these files use that word.
  *
- * Naming rule, fixed across locales:
- *   - zh-TW  -> 牧群
- *   - ja     -> 牧群（ぼくぐん）
+ * Naming rule, fixed across locales (it is what main has always shipped):
+ *   - zh-CN, zh-TW and ja -> 牧群, also in "牧群 Desktop" and "牧群 Gateway"
  *   - all others -> Muqun
+ * "Muqun Terminal" is the name macOS shows for the terminal program, so it
+ * stays as it is in every language.
  * "Tailscale", "Gateway", "Osuki" and shell commands are product names and are
  * never translated. Neither are the theme pack names.
  */

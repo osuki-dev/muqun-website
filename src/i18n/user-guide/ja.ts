@@ -6,7 +6,7 @@ export const ja: UserGuide = {
   "hero": {
     "badge": "ユーザーガイド · リファレンスマニュアル",
     "heading": "手のひらから、いつでもマシンへ。",
-    "lead": "牧群は、スマートフォン、タブレット、Muqun Desktop をご自身のコンピューターへ直接接続します。Gateway のインストールと設定、ターミナルの使い方、コーディングエージェント（Antigravity、Claude Code、Codex、Cursor、DeepSeek Harness、FX、OpenCode、Pi、Qoder CLI、T3 Code）の設定と操作、テーマの追加、接続トラブルの診断手順を解説します。",
+    "lead": "牧群は、スマートフォン、タブレット、牧群 Desktop をご自身のコンピューターへ直接接続します。Gateway のインストールと設定、ターミナルの使い方、コーディングエージェント（Antigravity、Claude Code、Codex、Cursor、DeepSeek Harness、FX、OpenCode、Pi、Qoder CLI、T3 Code）の設定と操作、テーマの追加、接続トラブルの診断手順を解説します。",
     "startCta": "使ってみる ↓",
     "diagnosticsCta": "トラブル診断 ↓",
     "issueCta": "問題を報告"

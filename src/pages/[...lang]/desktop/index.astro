@@ -26,6 +26,8 @@ const copy = desktopCopy[locale];
 const world = worldCopy[locale];
 const muqun = getMuqunCopy(locale);
 const desktop = localizedPath("/desktop", locale);
+/** The product name in this language: 牧群 in Chinese and Japanese, Muqun elsewhere. */
+const name = getChrome(locale).site.name;
 const guide = `${desktop}#install`;
 const agents = [
   "Codex",
@@ -51,7 +53,7 @@ const computers = [copy.thisComputer, "studio", "laptop"];
 
 <Layout
   lang={locale}
-  title={`Muqun Desktop — ${copy.lead} ${copy.accent}`}
+  title={`${name} Desktop — ${copy.lead} ${copy.accent}`}
   description={copy.intro}
   ogImage="/shots/desktop/session-light.webp"
 >
@@ -123,12 +125,12 @@ const computers = [copy.thisComputer, "studio", "laptop"];
         <h2 id="set-title" class="desktop-section-title">{copy.set.heading}</h2>
         <div class="desktop-set-grid">
           <article>
-            <h3>Muqun Desktop</h3>
+            <h3>{name} Desktop</h3>
             <p>{copy.set.desktop}</p>
             <a class="desktop-text-link" href="#install">{copy.guide}</a>
           </article>
           <article>
-            <h3>Muqun Gateway</h3>
+            <h3>{name} Gateway</h3>
             <p>{copy.set.gateway}</p>
             <CodeBlock
               code={gatewayInstallCommand}
@@ -140,7 +142,7 @@ const computers = [copy.thisComputer, "studio", "laptop"];
             />
           </article>
           <article>
-            <h3>{getChrome(locale).site.name}</h3>
+            <h3>{name}</h3>
             <p>{copy.set.app}</p>
             <p class="desktop-set-links">
               {appStoreAvailable && <a class="desktop-text-link" href={appStoreUrl}>App Store ↗</a>}

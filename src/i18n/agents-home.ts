@@ -100,7 +100,7 @@ export const agentsHome: Record<SiteLocale, AgentsHome> = {
   ja: {
     eyebrow,
     heading: 'コーディングエージェントを、スマホに。',
-    body: 'Muqun には、ターミナルの中のエージェントではなく、コーディングエージェントのための画面があります。Codex、OpenCode、DeepSeek Harness、T3 Code は同じ Gateway に並べられ、それぞれホームに自分のタイルを持ち、セッションは必ず始めたエージェントに戻ります。エージェントが立ち止まって質問するときは、席を外したマシンで点滅するカーソルではなく、タップひとつで答えられる通知として届きます。',
+    body: '牧群 には、ターミナルの中のエージェントではなく、コーディングエージェントのための画面があります。Codex、OpenCode、DeepSeek Harness、T3 Code は同じ Gateway に並べられ、それぞれホームに自分のタイルを持ち、セッションは必ず始めたエージェントに戻ります。エージェントが立ち止まって質問するときは、席を外したマシンで点滅するカーソルではなく、タップひとつで答えられる通知として届きます。',
     cards: [
       { id: 'codex', name: 'Codex', tag: '標準有効', desc: 'PATH 上の常駐 daemon を自動検知・起動し、~/.codex の認証情報を引き継ぎます。' },
       { id: 'opencode', name: 'OpenCode', tag: '設定不要', desc: 'サービスを自動起動。モデル選別・モード切替・Undo・インライン差分に完全対応。' },

@@ -6,7 +6,7 @@ export const zhTW: UserGuide = {
   "hero": {
     "badge": "使用者指南 · 參考手冊",
     "heading": "觸手可及，掌控你的每一台電腦。",
-    "lead": "牧群將你的手機、平板與 Muqun Desktop 直接連上你自己的電腦。了解如何安裝與設定 Gateway、使用終端機、接上並操控程式 AI 助手（Antigravity、Claude Code、Codex、Cursor、DeepSeek Harness、FX、OpenCode、Pi、Qoder CLI 與 T3 Code）、安裝主題並排解連線問題。",
+    "lead": "牧群將你的手機、平板與 牧群 Desktop 直接連上你自己的電腦。了解如何安裝與設定 Gateway、使用終端機、接上並操控程式 AI 助手（Antigravity、Claude Code、Codex、Cursor、DeepSeek Harness、FX、OpenCode、Pi、Qoder CLI 與 T3 Code）、安裝主題並排解連線問題。",
     "startCta": "開始使用 ↓",
     "diagnosticsCta": "問題排解 ↓",
     "issueCta": "回報問題"
