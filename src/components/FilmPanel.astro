@@ -3,8 +3,9 @@
 interface Props {
   /** The film. Loaded on the press and never before it. */
   src: string;
-  portraitSrc: string;
-  portraitPoster: string;
+  /** A portrait cut for phones; a film without one plays landscape everywhere. */
+  portraitSrc?: string;
+  portraitPoster?: string;
   /** A frame from the film. */
   poster: string;
   /** Translated. What is on the screen, not "a screenshot". */
@@ -22,7 +23,7 @@ const { src, portraitSrc, portraitPoster, poster, alt, playLabel, length, class:
 <figure class:list={['mq-film', className]} data-film data-film-src={src} data-film-portrait-src={portraitSrc}>
   <div class="mq-film__frame">
     <picture>
-      <source media="(max-width: 600px)" srcset={portraitPoster} width="1080" height="1920" />
+      {portraitPoster && <source media="(max-width: 600px)" srcset={portraitPoster} width="1080" height="1920" />}
       <img src={poster} alt={alt} width="1920" height="1080" loading="lazy" decoding="async" />
     </picture>
     <button class="mq-film__play" type="button" data-film-play aria-label={playLabel} hidden>
@@ -115,7 +116,7 @@ const { src, portraitSrc, portraitPoster, poster, alt, playLabel, length, class:
       'click',
       () => {
         const video = document.createElement('video');
-        const usePortrait = window.matchMedia('(max-width: 600px)').matches;
+        const usePortrait = Boolean(panel.dataset.filmPortraitSrc) && window.matchMedia('(max-width: 600px)').matches;
         video.src = usePortrait ? (panel.dataset.filmPortraitSrc ?? src) : src;
         frame.style.aspectRatio = usePortrait ? '9 / 16' : '16 / 9';
         video.controls = true;

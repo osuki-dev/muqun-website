@@ -12,6 +12,8 @@
 import Button from "@/components/Button.astro";
 import Container from "@/components/Container.astro";
 import DesktopShot from "@/components/DesktopShot.astro";
+import FilmPanel from "@/components/FilmPanel.astro";
+import { desktopFilmLength, desktopFilmPoster, desktopFilmSrc } from "@/lib/muqun-assets";
 import { desktopCopy } from "@/i18n/desktop";
 import { localizedPath, type SiteLocale } from "@/lib/locales";
 
@@ -19,9 +21,11 @@ interface Props {
   locale: SiteLocale;
   /** An anchor id, when a page links to this section. */
   id?: string;
+  /** Show the Desktop film (poster, played on press) instead of the still. */
+  film?: boolean;
 }
 
-const { locale, id } = Astro.props;
+const { locale, id, film = false } = Astro.props;
 const copy = desktopCopy[locale];
 const desktop = localizedPath("/desktop", locale);
 const computers = [copy.thisComputer, "studio", "laptop"];
@@ -44,9 +48,19 @@ const computers = [copy.thisComputer, "studio", "laptop"];
         </div>
       </div>
       <figure class="desktop-callout-figure">
-        <a href={desktop} tabindex="-1" aria-hidden="true">
-          <DesktopShot name="session" alt="" />
-        </a>
+        {film ? (
+          <FilmPanel
+            src={desktopFilmSrc}
+            poster={desktopFilmPoster}
+            alt={copy.film[1]}
+            playLabel={copy.film[0]}
+            length={desktopFilmLength}
+          />
+        ) : (
+          <a href={desktop} tabindex="-1" aria-hidden="true">
+            <DesktopShot name="session" alt="" />
+          </a>
+        )}
         <figcaption>
           <ol class="desktop-rail" aria-label={copy.showcase[0]}>
             {computers.map((name) => (

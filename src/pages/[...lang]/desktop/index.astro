@@ -6,6 +6,8 @@ import Container from "@/components/Container.astro";
 import DesktopInstall from "@/components/DesktopInstall.astro";
 import DesktopGuide from "@/components/DesktopGuide.astro";
 import DesktopShot from "@/components/DesktopShot.astro";
+import FilmPanel from "@/components/FilmPanel.astro";
+import { desktopFilmLength, desktopFilmPoster, desktopFilmSrc } from "@/lib/muqun-assets";
 import { desktopCopy } from "@/i18n/desktop";
 import { getMuqunCopy } from "@/i18n/muqun";
 import { worldCopy } from "@/i18n/world";
@@ -98,6 +100,14 @@ const computers = [copy.thisComputer, "studio", "laptop"];
       </section>
       <section id="workspace" class="desktop-tour" aria-labelledby="workspace-title">
         <h2 id="workspace-title" class="desktop-section-title">{copy.workspace}</h2>
+        <FilmPanel
+          class="desktop-film"
+          src={desktopFilmSrc}
+          poster={desktopFilmPoster}
+          alt={copy.film[1]}
+          playLabel={copy.film[0]}
+          length={desktopFilmLength}
+        />
         {tour.map(({ shot, entry: [title, body] }, index) => (
           <article class:list={["desktop-tour-row", index % 2 === 1 && "desktop-tour-row--reverse"]}>
             <div class="desktop-tour-copy">

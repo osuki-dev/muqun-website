@@ -153,6 +153,9 @@
 .desktop-tour {
   padding-top: clamp(4.5rem, 9vw, 8rem);
 }
+.desktop-film {
+  margin-top: 2.5rem;
+}
 .desktop-tour-row {
   display: grid;
   grid-template-columns: minmax(16rem, 0.75fr) minmax(0, 1.7fr);

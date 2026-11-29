@@ -28,6 +28,8 @@ export interface DesktopCopy {
   keys: readonly [string, string, string, string, string, string];
   troubleshooting: string;
   fixes: readonly [Entry, Entry, Entry, Entry];
+  /** The Desktop film: the play control's accessible name, then what the film shows. */
+  film: Entry;
   /** The three things to install, side by side. */
   set: { heading: string; desktop: string; gateway: string; app: string };
   back: string;
@@ -35,6 +37,7 @@ export interface DesktopCopy {
 
 export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
   "en": {
+    "film": ["Play the 38-second Desktop film","A tour of Muqun Desktop: a Claude Code session, its tool calls folded into one row and opened, a terminal that comes back after the Gateway restarts, a picture from the laptop shown inline, and the first launch installing the Gateway."],
     "lead": "Your agents.",
     "accent": "A proper desktop.",
     "intro": "One native window for the coding agents on all your computers: conversations, kept terminals, files and the decisions that need you. Desktop works through Muqun Gateway, and installs it for you on first launch.",
@@ -129,6 +132,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "back": "Explore Desktop"
   },
   "zh-CN": {
+    "film": ["播放 38 秒的 Desktop 影片","牧群 Desktop 导览：一个 Claude Code 会话，它的工具调用折叠成一行并展开；Gateway 重启后回来的终端；内嵌显示的笔记本电脑上的图片；以及首次启动时安装 Gateway。"],
     "lead": "你的智能体。",
     "accent": "完整的桌面工作台。",
     "intro": "一个原生窗口，汇集你所有电脑上的编程智能体：对话、常驻终端、文件，以及需要你来决定的事。Desktop 通过 牧群 Gateway 工作，首次启动时会替你安装好。",
@@ -223,6 +227,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "back": "了解 Desktop"
   },
   "zh-TW": {
+    "film": ["播放 38 秒的 Desktop 影片","牧群 Desktop 導覽：一個 Claude Code 工作階段，它的工具呼叫摺疊成一列並展開；Gateway 重新啟動後回來的終端機；內嵌顯示的筆電上的圖片；以及首次啟動時安裝 Gateway。"],
     "lead": "你的智慧體。",
     "accent": "完整的桌面工作空間。",
     "intro": "一個原生視窗，集中你所有電腦上的程式設計智慧體：對話、常駐終端機、檔案，以及需要你決定的事。Desktop 透過牧群 Gateway 運作，首次啟動時會替你安裝好。",
@@ -317,6 +322,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "back": "探索 Desktop"
   },
   "ja": {
+    "film": ["38 秒の Desktop 紹介動画を再生","牧群 Desktop のツアー：Claude Code のセッションと、1 行にまとまって展開されるツール呼び出し、Gateway の再起動後に戻ってくるターミナル、ノートパソコン上の画像のインライン表示、そして初回起動時の Gateway のインストール。"],
     "lead": "あなたのエージェントに。",
     "accent": "専用のデスクトップを。",
     "intro": "すべてのコンピュータのコーディングエージェントを、ひとつのネイティブウィンドウに。会話、保持されるターミナル、ファイル、あなたの判断が必要な事柄までまとめて扱えます。Desktop は牧群 Gateway を通じて動作し、初回起動時に Gateway をインストールします。",
@@ -411,6 +417,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "back": "Desktop を見る"
   },
   "ko": {
+    "film": ["38초 Desktop 영상 재생","Muqun Desktop 둘러보기: Claude Code 세션과 한 줄로 접혔다가 펼쳐지는 도구 호출, Gateway가 다시 시작된 뒤 돌아오는 터미널, 노트북에 있는 사진의 인라인 표시, 그리고 처음 실행할 때의 Gateway 설치."],
     "lead": "나의 에이전트.",
     "accent": "제대로 된 데스크톱.",
     "intro": "모든 컴퓨터의 코딩 에이전트를 하나의 네이티브 창에서. 대화, 유지되는 터미널, 파일, 그리고 당신의 결정이 필요한 일까지 담습니다. Desktop은 Muqun Gateway를 통해 동작하며, 처음 실행할 때 Gateway를 대신 설치합니다.",
@@ -505,6 +512,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "back": "Desktop 둘러보기"
   },
   "th": {
+    "film": ["เล่นวิดีโอ Desktop 38 วินาที","ทัวร์ Muqun Desktop: เซสชัน Claude Code ที่การเรียกใช้เครื่องมือถูกรวมเป็นแถวเดียวแล้วเปิดดู, เทอร์มินัลที่กลับมาหลัง Gateway รีสตาร์ต, รูปภาพจากแล็ปท็อปที่แสดงในบทสนทนา และการติดตั้ง Gateway เมื่อเปิดครั้งแรก"],
     "lead": "เอเจนต์ของคุณ",
     "accent": "เดสก์ท็อปที่พร้อมทำงาน",
     "intro": "หน้าต่างแบบเนทีฟหน้าต่างเดียวสำหรับเอเจนต์เขียนโค้ดบนคอมพิวเตอร์ทุกเครื่องของคุณ ทั้งบทสนทนา เทอร์มินัลที่คงอยู่ ไฟล์ และเรื่องที่รอการตัดสินใจจากคุณ Desktop ทำงานผ่าน Muqun Gateway และติดตั้ง Gateway ให้เองเมื่อเปิดครั้งแรก",
@@ -599,6 +607,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "back": "สำรวจ Desktop"
   },
   "vi": {
+    "film": ["Phát video Desktop dài 38 giây","Giới thiệu Muqun Desktop: một phiên Claude Code với các lệnh gọi công cụ gộp thành một dòng rồi mở ra, một terminal quay lại sau khi Gateway khởi động lại, một hình ảnh từ laptop hiển thị ngay trong cuộc trò chuyện, và lần chạy đầu tiên cài đặt Gateway."],
     "lead": "Agent của bạn.",
     "accent": "Một desktop đúng nghĩa.",
     "intro": "Một cửa sổ gốc duy nhất cho các agent lập trình trên mọi máy tính của bạn: hội thoại, terminal được giữ lại, tệp và những quyết định cần đến bạn. Desktop hoạt động thông qua Muqun Gateway và tự cài Gateway cho bạn ở lần mở đầu tiên.",
@@ -693,6 +702,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "back": "Khám phá Desktop"
   },
   "de": {
+    "film": ["Den 38-sekündigen Desktop-Film abspielen","Ein Rundgang durch Muqun Desktop: eine Claude-Code-Sitzung, deren Werkzeugaufrufe zu einer Zeile zusammengefasst und aufgeklappt werden, ein Terminal, das nach dem Neustart des Gateways zurückkommt, ein Bild vom Laptop direkt im Verlauf und der erste Start, der das Gateway installiert."],
     "lead": "Deine Agenten.",
     "accent": "Ein echter Desktop.",
     "intro": "Ein natives Fenster für die Coding-Agenten auf all deinen Computern: Unterhaltungen, dauerhafte Terminals, Dateien und die Entscheidungen, die dich brauchen. Desktop arbeitet über Muqun Gateway und installiert es beim ersten Start für dich.",
@@ -787,6 +797,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "back": "Desktop entdecken"
   },
   "fr": {
+    "film": ["Lire le film Desktop de 38 secondes","Visite de Muqun Desktop : une session Claude Code dont les appels d’outils sont regroupés sur une ligne puis dépliés, un terminal qui revient après le redémarrage du Gateway, une image du portable affichée dans la conversation, et le premier lancement qui installe le Gateway."],
     "lead": "Vos agents.",
     "accent": "Un vrai bureau.",
     "intro": "Une seule fenêtre native pour les agents de code de tous vos ordinateurs : conversations, terminaux conservés, fichiers et décisions qui vous attendent. Desktop passe par Muqun Gateway et l’installe pour vous au premier lancement.",
@@ -881,6 +892,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "back": "Découvrir Desktop"
   },
   "es": {
+    "film": ["Reproducir el vídeo de Desktop de 38 segundos","Un recorrido por Muqun Desktop: una sesión de Claude Code cuyas llamadas a herramientas se agrupan en una fila y se despliegan, un terminal que vuelve tras reiniciar el Gateway, una imagen del portátil mostrada en la conversación y el primer inicio, que instala el Gateway."],
     "lead": "Tus agentes.",
     "accent": "Un escritorio de verdad.",
     "intro": "Una sola ventana nativa para los agentes de programación de todos tus ordenadores: conversaciones, terminales que se mantienen, archivos y las decisiones que te necesitan. Desktop funciona a través de Muqun Gateway y lo instala por ti la primera vez que lo abres.",
@@ -975,6 +987,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "back": "Explorar Desktop"
   },
   "pt": {
+    "film": ["Reproduzir o vídeo do Desktop de 38 segundos","Um tour pelo Muqun Desktop: uma sessão do Claude Code com as chamadas de ferramentas agrupadas em uma linha e depois abertas, um terminal que volta depois que o Gateway reinicia, uma imagem do notebook exibida na conversa e a primeira execução instalando o Gateway."],
     "lead": "Seus agentes.",
     "accent": "Um desktop de verdade.",
     "intro": "Uma única janela nativa para os agentes de programação de todos os seus computadores: conversas, terminais mantidos, arquivos e as decisões que precisam de você. O Desktop funciona por meio do Muqun Gateway e o instala para você na primeira inicialização.",
@@ -1069,6 +1082,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "back": "Explorar Desktop"
   },
   "ru": {
+    "film": ["Воспроизвести 38-секундный ролик о Desktop","Обзор Muqun Desktop: сессия Claude Code, вызовы инструментов которой сворачиваются в одну строку и раскрываются, терминал, который возвращается после перезапуска Gateway, изображение с ноутбука прямо в переписке и первый запуск, устанавливающий Gateway."],
     "lead": "Ваши агенты.",
     "accent": "Полноценный десктоп.",
     "intro": "Одно нативное окно для агентов-программистов на всех ваших компьютерах: диалоги, сохраняемые терминалы, файлы и решения, которые ждут вас. Desktop работает через Muqun Gateway и сам устанавливает его при первом запуске.",

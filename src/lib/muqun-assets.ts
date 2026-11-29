@@ -22,6 +22,11 @@ export const introVideoPoster = '/video/muqun-intro-poster.webp?v=4-editorial';
 export const introVideoPortraitSrc = '/video/muqun-intro-portrait.mp4?v=4-editorial';
 export const introVideoPortraitPoster = '/video/muqun-intro-portrait-poster.webp?v=4-editorial';
 
+/** The Desktop film: real Desktop renders, text-free, one cut for every locale. */
+export const desktopFilmSrc = '/video/muqun-desktop.mp4?v=1';
+export const desktopFilmPoster = '/video/muqun-desktop-poster.webp?v=1';
+export const desktopFilmLength = '0:38';
+
 /**
  * Whether a name built at runtime is a capture that actually exists.
  *
