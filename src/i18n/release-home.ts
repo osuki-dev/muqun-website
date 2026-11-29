@@ -467,7 +467,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
       ],
       tasks: [
         "Ver o que precisa de você",
-        "Os cartões mostram tarefas ativas, progresso, decisões e trabalho recente. Subtarefas continuam ligadas ao trabalho principal.",
+        "Os cartões mostram tarefas ativas, progresso, decisões e trabalho recente. Subtarefas continuam vinculadas ao trabalho principal.",
       ],
       voice: [
         "Falar e revisar",
@@ -495,7 +495,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
       ],
       stage: [
         "O início como palco",
-        "O Stage transforma a arte do teu tema num mundo 3D que se move com o telemóvel, com o estado dos teus agentes por baixo. Escolhe-o ao lado de Classic e Editorial; o mapa de computadores ganha também uma vista 3D.",
+        "O Stage transforma a arte do seu tema em um mundo 3D que se move com o celular, com o estado dos seus agentes embaixo. Escolha-o ao lado de Classic e Editorial; o mapa de computadores também ganha uma visualização 3D.",
       ],
       pad: [
         "Espaço para todo o trabalho",

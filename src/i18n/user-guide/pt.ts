@@ -1,12 +1,12 @@
 import type { UserGuide } from './types';
 
 export const pt: UserGuide = {
-  "metaTitle": "Guia do Utilizador & Referência Muqun",
-  "metaDescription": "Guia completo para instalar o Gateway, emparelhar o telemóvel, espaços de trabalho, barra de teclas do terminal, agentes de código (Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI, T3 Code), temas e resolução de problemas.",
+  "metaTitle": "Guia do Usuário & Referência Muqun",
+  "metaDescription": "Guia completo para instalar o Gateway, parear o celular, espaços de trabalho, barra de teclas do terminal, agentes de código (Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI, T3 Code), temas e solução de problemas.",
   "hero": {
-    "badge": "GUIA DO UTILIZADOR · MANUAL DE REFERÊNCIA",
-    "heading": "Tudo o que precisas para manter a tua máquina sempre à mão.",
-    "lead": "O Muqun liga o teu telemóvel, o teu tablet e o Muqun Desktop diretamente aos teus próprios computadores. Descobre como instalar e configurar o Gateway, usar os seus terminais, configurar e guiar os teus agentes de código (Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI e T3 Code), instalar temas e resolver falhas de ligação.",
+    "badge": "GUIA DO USUÁRIO · MANUAL DE REFERÊNCIA",
+    "heading": "Tudo o que você precisa para ter sua máquina sempre à mão.",
+    "lead": "O Muqun conecta seu celular, seu tablet e o Muqun Desktop diretamente aos seus próprios computadores. Saiba como instalar e configurar o Gateway, usar os terminais dele, configurar e guiar seus agentes de código (Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI e T3 Code), instalar temas e resolver falhas de conexão.",
     "startCta": "Começar ↓",
     "diagnosticsCta": "Diagnóstico ↓",
     "issueCta": "Abrir um problema"
@@ -18,7 +18,7 @@ export const pt: UserGuide = {
       "label": "Primeiros passos",
       "nav": "Início",
       "meta": "Procedimento · ~5 min",
-      "desc": "Instalar o Gateway, escolher o modo de início, emparelhamento QR e tailnet."
+      "desc": "Instalar o Gateway, escolher o modo de inicialização, pareamento por QR e tailnet."
     },
     {
       "id": "terminal",
@@ -38,46 +38,46 @@ export const pt: UserGuide = {
       "id": "opencode",
       "label": "O agente OpenCode",
       "nav": "opencode",
-      "meta": "Agente autónomo",
-      "desc": "Serviço de agente local, modelos, chamadas a ferramentas com diffs e permissões."
+      "meta": "Agente autônomo",
+      "desc": "Serviço de agente local, modelos, chamadas de ferramentas com diffs e permissões."
     },
     {
       "id": "gateway",
       "label": "Configurar o Gateway",
       "nav": "Gateway",
       "meta": "Referência config.json",
-      "desc": "Chaves de configuração, portas, modos de serviço, arranque automático e atalhos."
+      "desc": "Chaves de configuração, portas, modos de serviço, inicialização automática e atalhos."
     },
     {
       "id": "themes",
       "label": "Temas",
       "nav": "Temas",
       "meta": "Temas padrão e importados",
-      "desc": "Temas visuais, formato .muqun-theme, controlos de opacidade e criação."
+      "desc": "Temas visuais, formato .muqun-theme, controles de opacidade e criação."
     },
     {
       "id": "troubleshooting",
-      "label": "Resolução de problemas",
+      "label": "Solução de problemas",
       "nav": "Depuração",
       "meta": "Diagnóstico e verificações",
-      "desc": "Verificações rápidas, erros de emparelhamento, códigos expirados e correções."
+      "desc": "Verificações rápidas, erros de pareamento, códigos expirados e correções."
     },
     {
       "id": "contact",
-      "label": "Contacto",
-      "nav": "Contacto",
+      "label": "Contato",
+      "nav": "Contato",
       "meta": "github · issues",
-      "desc": "Lista para envio de relatórios, normas de privacidade e segurança."
+      "desc": "Checklist para envio de relatórios, normas de privacidade e segurança."
     }
   ],
   "getStarted": {
     "eyebrow": "muqun-gateway",
-    "heading": "Instala o Gateway e emparelha o teu telemóvel.",
-    "lead": "O Muqun comunica com um único programa no teu próprio computador: o Gateway. Instala-o lá, inicia-o e emparelha o telemóvel uma única vez. Não é preciso criar conta e nada passa pelos nossos servidores.",
+    "heading": "Instale o Gateway e pareie seu celular.",
+    "lead": "O Muqun se comunica com um único programa no seu próprio computador: o Gateway. Instale-o lá, inicie-o e pareie o celular uma única vez. Não é preciso criar conta e nada passa pelos nossos servidores.",
     "steps": [
       {
-        "title": "Executa o instalador no teu computador",
-        "body": "Coloca um binário único em ~/.local/bin/muqun-gateway, configura-o e abre o ecrã de emparelhamento na primeira execução. O Gateway traz o seu próprio terminal, por isso não há mais nada a instalar. Suporta macOS e Linux (Windows ainda não é suportado).",
+        "title": "Execute o instalador no seu computador",
+        "body": "Coloca um binário único em ~/.local/bin/muqun-gateway, configura-o e abre a tela de pareamento na primeira execução. O Gateway traz o próprio terminal, então não há mais nada para instalar. Suporta macOS e Linux (Windows ainda não é suportado).",
         "commands": [
           {
             "code": "curl -fsSL https://muqun.dev/gateway.sh | sh",
@@ -86,25 +86,25 @@ export const pt: UserGuide = {
         ]
       },
       {
-        "title": "Inicia-o de uma de duas formas",
-        "body": "Podes iniciá-lo manualmente ou entregá-lo ao sistema para o manter sempre ativo. Ambos deixam o Gateway operacional; a diferença é o comportamento após reiniciar a máquina.",
+        "title": "Inicie-o de uma de duas formas",
+        "body": "Você pode iniciá-lo manualmente ou entregá-lo ao sistema para mantê-lo sempre ativo. As duas formas deixam o Gateway funcionando; a diferença é o comportamento depois que a máquina reinicia.",
         "commands": [
           {
             "code": "muqun-gateway start",
             "label": "direct",
-            "detail": "Corre em segundo plano e continua ativo após fechares o terminal, até o computador reiniciar. muqun-gateway stop encerra-o."
+            "detail": "Roda em segundo plano e continua ativo depois que você fecha o terminal, até o computador reiniciar. muqun-gateway stop o encerra."
           },
           {
             "code": "muqun-gateway service install",
             "label": "service",
-            "detail": "Regista-o no sistema de inicialização do teu utilizador (systemd no Linux, LaunchAgent no macOS). Inicia com a sessão e recupera de falhas. muqun-gateway service uninstall remove o serviço mantendo os emparelhamentos."
+            "detail": "Registra-o no sistema de inicialização do seu usuário (systemd no Linux, LaunchAgent no macOS). Inicia com a sessão e se recupera de falhas. muqun-gateway service uninstall remove o serviço mantendo os pareamentos."
           }
         ],
-        "note": "Escolhe apenas um: com o serviço instalado, pará-lo com stop será desfeito pelo supervisor."
+        "note": "Escolha apenas um: com o serviço instalado, pará-lo com stop será desfeito pelo supervisor."
       },
       {
-        "title": "Abre o gestor de emparelhamento",
-        "body": "Independentemente do modo de início, este é o passo seguinte. O gestor é um painel em ecrã inteiro no terminal que mostra o código QR, processos e dispositivos autorizados.",
+        "title": "Abra o gerenciador de pareamento",
+        "body": "Seja qual for o modo de inicialização, este é o próximo passo. O gerenciador é um painel em tela cheia no terminal que mostra o código QR, os processos e os dispositivos autorizados.",
         "commands": [
           {
             "code": "muqun-gateway manage",
@@ -113,21 +113,21 @@ export const pt: UserGuide = {
         ]
       },
       {
-        "title": "Lê o código QR e digita o código",
-        "body": "Lê o código QR com o Muqun. O computador apresentará um código curto no formato XXXX-XXXX; introduzi-lo na aplicação conclui o processo. Ler o QR não basta por si só: o código confirma a tua presença física."
+        "title": "Leia o código QR e digite o código",
+        "body": "Leia o código QR com o Muqun. O computador vai mostrar um código curto no formato XXXX-XXXX; digitá-lo no app conclui o processo. Ler o QR não basta por si só: o código confirma sua presença física."
       }
     ],
     "requirements": [
-      "macOS ou Linux num computador teu (Windows ainda não é suportado).",
-      "Nada mais a instalar: o Gateway traz o seu próprio terminal e mantém-no a funcionar.",
-      "Ambos os dispositivos na mesma rede privada. Recomendamos o Tailscale (usa o Tailscale Serve, nunca Funnel).",
+      "macOS ou Linux em um computador seu (Windows ainda não é suportado).",
+      "Nada mais para instalar: o Gateway traz o próprio terminal e o mantém funcionando.",
+      "Os dois dispositivos na mesma rede privada. Recomendamos o Tailscale (use o Tailscale Serve, nunca o Funnel).",
       "Sem contas, sem assinaturas e sem intermediários nossos."
     ],
-    "pairingNote": "Não consegues ler o QR? Escreve o endereço do Gateway na aplicação à mão (indicado no gestor) e introduz o mesmo código curto.",
-    "codeNote": "O código é válido durante 5 minutos e expira após 8 tentativas erradas. Prime p no gestor para gerar um novo QR e código.",
+    "pairingNote": "Não consegue ler o QR? Digite à mão no app o endereço do Gateway (indicado no gerenciador) e informe o mesmo código curto.",
+    "codeNote": "O código vale por 5 minutos e expira após 8 tentativas erradas. Pressione p no gerenciador para gerar um novo QR e um novo código.",
     "networkBadge": "REDE PRIVADA RECOMENDADA",
-    "networkHeading": "Usa o Tailscale nos dois dispositivos.",
-    "networkBody": "Recomendamos vivamente colocar o telemóvel e o computador do Gateway na mesma tailnet do Tailscale. Evita o reencaminhamento de portas no router e mantém o Gateway fora da Internet pública. O Tailscale Serve permite adicionar um endereço HTTPS privado (não uses o Tailscale Funnel para o Muqun)."
+    "networkHeading": "Use o Tailscale nos dois dispositivos.",
+    "networkBody": "Recomendamos fortemente colocar o celular e o computador do Gateway na mesma tailnet do Tailscale. Isso evita o redirecionamento de portas no roteador e mantém o Gateway fora da Internet pública. O Tailscale Serve permite adicionar um endereço HTTPS privado (não use o Tailscale Funnel para o Muqun)."
   },
   "agents": {
     "eyebrow": "muqun-gateway agent",
@@ -136,7 +136,7 @@ export const pt: UserGuide = {
     "versus": [
       {
         "term": "Um terminal",
-        "detail": "O terminal do próprio Gateway no host. A app mostra o que o terminal mostra, e as teclas que envias são as que o programa recebe — por isso qualquer programa funciona, incluindo um agente CLI que executes à mão."
+        "detail": "O terminal do próprio Gateway no host. O app mostra o que o terminal mostra, e as teclas que você envia são as que o programa recebe — por isso qualquer programa funciona, inclusive um agente CLI que você execute à mão."
       },
       {
         "term": "Uma sessão de agente",
@@ -225,35 +225,35 @@ export const pt: UserGuide = {
   "gateway": {
     "eyebrow": "config.json",
     "heading": "Configurar o Gateway.",
-    "lead": "A maioria dos utilizadores nunca precisa de editar esta configuração. Está disponível para casos específicos: mudar de porta, sobreviver a reinícios ou definir caminhos invulgares para o OpenCode.",
-    "configHeading": "O ficheiro de configuração",
-    "configBody": "Em formato JSON, é criado automaticamente durante a instalação. Edita-o apenas se precisares de alterar as chaves abaixo e reinicia o Gateway depois. No macOS fica em ~/Library/Application Support/muqun-gateway/. Os dispositivos emparelhados e os registos ficam em ~/.local/share/muqun-gateway/.",
+    "lead": "A maioria dos usuários nunca precisa editar esta configuração. Ela existe para casos específicos: mudar de porta, sobreviver a reinicializações ou definir caminhos incomuns para o OpenCode.",
+    "configHeading": "O arquivo de configuração",
+    "configBody": "Em formato JSON, é criado automaticamente durante a instalação. Edite-o apenas se precisar alterar as chaves abaixo e reinicie o Gateway depois. No macOS fica em ~/Library/Application Support/muqun-gateway/. Os dispositivos pareados e os logs ficam em ~/.local/share/muqun-gateway/.",
     "configPathLabel": "linux",
     "configPath": "~/.config/muqun-gateway/config.json",
     "configKeys": [
       {
         "term": "label",
-        "detail": "O nome que a aplicação apresenta para este computador."
+        "detail": "O nome que o app mostra para este computador."
       },
       {
         "term": "listen",
-        "detail": "O socket a que se associa (anfitrião e porta). Padrão 0.0.0.0:23847 (ou 127.0.0.1 se for endereço local)."
+        "detail": "O socket em que ele escuta (host e porta). Padrão 0.0.0.0:23847 (ou 127.0.0.1 se o endereço for local)."
       },
       {
         "term": "public_url",
-        "detail": "O endereço codificado no QR de emparelhamento. É preferível alterá-lo com a tecla u no gestor."
+        "detail": "O endereço codificado no QR de pareamento. É melhor alterá-lo com a tecla u no gerenciador."
       },
       {
         "term": "transport_encryption",
-        "detail": "Cifragem de transporte, por defeito required. Afeta os próximos dispositivos a emparelhar, mantendo os atuais."
+        "detail": "Criptografia de transporte, required por padrão. Afeta os próximos dispositivos a parear e mantém os atuais."
       },
       {
         "term": "rich_agent_pushes",
-        "detail": "Desativado por defeito. Se ativo, as perguntas do agente vão no texto da notificação, expondo o terminal no ecrã de bloqueio."
+        "detail": "Desativado por padrão. Se ativado, as perguntas do agente vão no texto da notificação, expondo o terminal na tela de bloqueio."
       },
       {
         "term": "opencode.autostart",
-        "detail": "Ativado por defeito: o Gateway inicia o OpenCode caso não encontre nenhum a correr. Podes desativar com \"opencode\": { \"autostart\": false }."
+        "detail": "Ativado por padrão: o Gateway inicia o OpenCode se não encontrar nenhum rodando. Você pode desativar com \"opencode\": { \"autostart\": false }."
       },
       {
         "term": "opencode.binary",
@@ -261,7 +261,7 @@ export const pt: UserGuide = {
       },
       {
         "term": "codex",
-        "detail": "Agente de código Codex. Ativado por padrão (enabled: true); o Gateway procura o codex no PATH e conecta ao daemon partilhado. Usa codex.binary para definir um binário exato, ou desativa com enabled: false."
+        "detail": "Agente de código Codex. Ativado por padrão (enabled: true); o Gateway procura o codex no PATH e se conecta ao daemon compartilhado. Use codex.binary para definir um binário exato, ou desative com enabled: false."
       },
       {
         "term": "deepseek",
@@ -280,18 +280,18 @@ export const pt: UserGuide = {
       },
       {
         "term": "Alterar",
-        "detail": "Executa muqun-gateway setup --port N e reinicia."
+        "detail": "Execute muqun-gateway setup --port N e reinicie."
       },
       {
-        "term": "Associação",
-        "detail": "127.0.0.1 se o endereço for loopback, 0.0.0.0 nos restantes casos."
+        "term": "Endereço de escuta",
+        "detail": "127.0.0.1 se o endereço for loopback, 0.0.0.0 nos demais casos."
       },
       {
-        "term": "Numa tailnet",
-        "detail": "Não requer abrir portas no router, daí a nossa recomendação."
+        "term": "Em uma tailnet",
+        "detail": "Não exige abrir portas no roteador, daí a nossa recomendação."
       }
     ],
-    "modesHeading": "Duas formas de manter em execução",
+    "modesHeading": "Duas formas de manter rodando",
     "modes": [
       {
         "title": "Início manual direto",
@@ -300,14 +300,14 @@ export const pt: UserGuide = {
         "rows": [
           {
             "term": "Inicia",
-            "detail": "Quando executas o comando."
+            "detail": "Quando você executa o comando."
           },
           {
             "term": "Para",
             "detail": "muqun-gateway stop ou quando o sistema reinicia."
           },
           {
-            "term": "Sobrevive a reinício",
+            "term": "Sobrevive a reinicialização",
             "detail": "Não."
           },
           {
@@ -323,39 +323,39 @@ export const pt: UserGuide = {
         "rows": [
           {
             "term": "Inicia",
-            "detail": "Ao iniciar sessão e recupera de falhas."
+            "detail": "Ao entrar na sessão, e se recupera de falhas."
           },
           {
             "term": "Para",
             "detail": "Apenas através de service uninstall."
           },
           {
-            "term": "Sobrevive a reinício",
+            "term": "Sobrevive a reinicialização",
             "detail": "Sim."
           },
           {
             "term": "Reversão",
-            "detail": "service uninstall (emparelhamentos guardados)."
+            "detail": "service uninstall (pareamentos mantidos)."
           }
         ]
       }
     ],
-    "modesNote": "Unidade de utilizador systemd no Linux, LaunchAgent no macOS. Nunca utiliza privilégios de root nem sai da tua pasta de utilizador.",
+    "modesNote": "Unidade de usuário do systemd no Linux, LaunchAgent no macOS. Nunca usa privilégios de root nem sai da sua pasta de usuário.",
     "autostartHeading": "Como o OpenCode é iniciado",
     "autostartSteps": [
       "Procura um serviço OpenCode saudável em execução lendo ~/.local/state/opencode/service.json.",
-      "Se encontrar, liga-se diretamente a ele e mantém as sessões existentes ativas.",
-      "Caso contrário, inicia opencode serve --service e monitoriza o processo adaptando-se a novas portas."
+      "Se encontrar, conecta-se diretamente a ele e mantém as sessões existentes ativas.",
+      "Caso contrário, inicia opencode serve --service e monitora o processo, adaptando-se a novas portas."
     ],
-    "autostartNote": "Sem OpenCode no computador? Nada se liga e apenas a vista do agente mostra o estado offline; o terminal não é afetado.",
+    "autostartNote": "Sem OpenCode no computador? Nada é conectado e apenas a tela do agente mostra o estado offline; o terminal não é afetado.",
     "autostartOffLabel": "config.json",
     "autostartOff": "\"opencode\": { \"autostart\": false }",
-    "managerHeading": "Gestor de emparelhamento",
-    "managerBody": "Aberto com muqun-gateway manage. Mostra processos e dispositivos autorizados com os seguintes atalhos:",
+    "managerHeading": "Gerenciador de pareamento",
+    "managerBody": "Aberto com muqun-gateway manage. Mostra processos e dispositivos autorizados, com os seguintes atalhos:",
     "managerKeys": [
       {
         "term": "p",
-        "detail": "Apresentar novamente o QR code para associar outro telemóvel."
+        "detail": "Mostrar novamente o código QR para parear outro celular."
       },
       {
         "term": "x",
@@ -363,75 +363,75 @@ export const pt: UserGuide = {
       },
       {
         "term": "u",
-        "detail": "Editar o endereço do QR (a para voltar a detetar automaticamente)."
+        "detail": "Editar o endereço do QR (a para voltar a detectar automaticamente)."
       },
       {
         "term": "s / t",
-        "detail": "Iniciar ou parar o Gateway sem sair do gestor."
+        "detail": "Iniciar ou parar o Gateway sem sair do gerenciador."
       },
       {
         "term": "e",
-        "detail": "Alterar a política de cifragem de transporte para futuros emparelhamentos."
+        "detail": "Alterar a política de criptografia de transporte para futuros pareamentos."
       },
       {
         "term": "q",
-        "detail": "Fechar o gestor (nunca interrompe as tuas sessões de terminal)."
+        "detail": "Fechar o gerenciador (nunca interrompe suas sessões de terminal)."
       }
     ],
     "capabilitiesHeading": "Compatibilidade com versões antigas",
-    "capabilitiesBody": "A aplicação pergunta ao Gateway o que ele consegue fazer em vez de adivinhar pelo número da versão, e oculta o que não existe em vez de falhar. Assim, um Gateway mais antigo continua a ser um terminal perfeitamente bom: perdes as funcionalidades mais recentes, não a ligação. Quando uma funcionalidade precisa de um Gateway mais recente, a aplicação avisa em vez de ocultar a opção em silêncio.",
+    "capabilitiesBody": "O app pergunta ao Gateway o que ele consegue fazer em vez de adivinhar pelo número da versão, e oculta o que não existe em vez de falhar. Assim, um Gateway mais antigo continua sendo um terminal perfeitamente bom: você perde os recursos mais recentes, não a conexão. Quando um recurso precisa de um Gateway mais recente, o app avisa em vez de ocultar a opção em silêncio.",
     "upgradeHeading": "Atualização",
-    "upgradeBody": "Basta executar novamente o mesmo comando de instalação. Substitui o binário no mesmo lugar, mantém a identidade do teu servidor, o teu endereço e a tua configuração, e os teus dispositivos emparelhados continuam emparelhados. Os terminais continuam a funcionar durante o reinício. Os programas que um agente iniciou em segundo plano com a sua própria shell não: inicia num terminal tudo o que tenha de continuar a funcionar.",
-    "logsHeading": "Registos e diagnósticos",
-    "logsBody": "Em modo direto e com LaunchAgent no macOS, os registos são gravados em ~/.local/share/muqun-gateway/gateway.log. No Linux com systemd, consulta o journalctl. Para mais detalhe usa MUQUN_LOG=debug (ou RUST_LOG=debug).",
+    "upgradeBody": "Basta executar novamente o mesmo comando de instalação. Ele substitui o binário no mesmo lugar, mantém a identidade do seu servidor, seu endereço e sua configuração, e seus dispositivos pareados continuam pareados. Os terminais continuam funcionando durante a reinicialização. Os programas que um agente iniciou em segundo plano com o próprio shell não: inicie em um terminal tudo o que precisa continuar funcionando.",
+    "logsHeading": "Logs e diagnóstico",
+    "logsBody": "No modo direto e com LaunchAgent no macOS, os logs são gravados em ~/.local/share/muqun-gateway/gateway.log. No Linux com systemd, consulte o journalctl. Para mais detalhes, use MUQUN_LOG=debug (ou RUST_LOG=debug).",
     "logsCommandLabel": "linux · modo serviço",
     "logsCommand": "journalctl --user -u dev.osuki.muqun-gateway"
   },
   "terminal": {
     "eyebrow": "workspace · group.panel",
-    "heading": "O teu terminal real.",
-    "lead": "É o teu terminal verdadeiro, e não uma transcrição. O Gateway traz o seu próprio terminal e mantém-no a funcionar, por isso a sessão que deixaste na secretária é a sessão que retomas, e fechar a app não muda nada nela.",
-    "shotAlt": "Um painel nvim com um ficheiro TypeScript aberto, abas Claude Code, nvim e zsh, e barra de teclas sobre o compositor.",
+    "heading": "Seu terminal de verdade.",
+    "lead": "É o seu terminal de verdade, e não uma transcrição. O Gateway traz o próprio terminal e o mantém funcionando, então a sessão que você deixou na mesa é a sessão que você retoma, e fechar o app não muda nada nela.",
+    "shotAlt": "Um painel nvim com um arquivo TypeScript aberto, abas Claude Code, nvim e zsh, e barra de teclas sobre o compositor.",
     "entries": [
       {
         "term": "Espaços, grupos e terminais",
-        "detail": "Três níveis: espaço · grupo.painel. Um espaço é a tua pasta de trabalho, um grupo reúne terminais e um terminal é uma shell. O Muqun exibe um terminal de cada vez em ecrã inteiro para assegurar máxima legibilidade."
+        "detail": "Três níveis: espaço · grupo.painel. Um espaço é a sua pasta de trabalho, um grupo reúne terminais e um terminal é um shell. O Muqun mostra um terminal de cada vez em tela cheia para garantir a máxima legibilidade."
       },
       {
-        "term": "Alternar entre vistas",
-        "detail": "Desliza a barra superior para mudar de espaço de trabalho. Os botões acima do campo de escrita alternam entre os terminais do mesmo grupo."
+        "term": "Alternar entre visualizações",
+        "detail": "Deslize a barra superior para mudar de espaço de trabalho. Os botões acima do campo de texto alternam entre os terminais do mesmo grupo."
       },
       {
         "term": "Processos e painel lateral",
-        "detail": "O painel lateral lista todos os espaços, grupos e terminais na máquina. Pressionar demoradamente permite fechar janelas com segurança."
+        "detail": "O painel lateral lista todos os espaços, grupos e terminais da máquina. Um toque longo permite fechar janelas com segurança."
       },
       {
         "term": "Barra de teclas do terminal",
-        "detail": "A faixa acima da escrita disponibiliza teclas essenciais em falta nos telemóveis: Esc, Tab, ⌃C, setas e teclas contextuais (atalhos de shell, ⇧TAB e ⌃O no Claude Code, :w e gg no nvim). Pode ser desativada em Definições → Terminal."
+        "detail": "A faixa acima do campo de texto oferece teclas essenciais que faltam nos celulares: Esc, Tab, ⌃C, setas e teclas contextuais (atalhos de shell, ⇧TAB e ⌃O no Claude Code, :w e gg no nvim). Pode ser desativada em Ajustes → Terminal."
       },
       {
         "term": "Compositor de texto (Composer)",
-        "detail": "Fonte monoespaçada, suporte para várias linhas e a tecla Enter insere quebras de linha: o envio é acionado por botão para evitar execuções acidentais."
+        "detail": "Fonte monoespaçada, suporte a várias linhas e a tecla Enter insere quebras de linha: o envio é feito por botão para evitar execuções acidentais."
       },
       {
-        "term": "Histórico de visualização",
-        "detail": "Puxa para baixo no topo do terminal para carregar o histórico anterior. Se saíres do fim da emissão ao vivo, surge um botão para voltar instantaneamente."
+        "term": "Histórico de rolagem",
+        "detail": "Puxe para baixo no topo do terminal para carregar o histórico anterior. Se você sair do fim da saída ao vivo, aparece um botão para voltar na hora."
       },
       {
         "term": "Alterações Git (Changes)",
         "detail": "A visão git do diretório do painel, a mesma folha que uma sessão de agente usa — veja A folha de Alterações abaixo. O botão mostra o número de arquivos alterados e só aparece quando o painel está dentro de um repositório git e o Gateway consegue servir diffs."
       },
       {
-        "term": "Ficheiros (Files)",
-        "detail": "Explora ficheiros gerados na sessão (imagens, código e documentos) sem precisares de sair da aplicação."
+        "term": "Arquivos (Files)",
+        "detail": "Navegue pelos arquivos gerados na sessão (imagens, código e documentos) sem precisar sair do app."
       },
       {
         "term": "Abrir no navegador",
-        "detail": "Digita a porta do teu servidor de desenvolvimento e o Muqun abre-o através do túnel existente sem o expor à Internet."
+        "detail": "Digite a porta do seu servidor de desenvolvimento e o Muqun o abre pelo túnel existente, sem expô-lo à Internet."
       },
       {
         "term": "Ações rápidas",
-        "detail": "Comandos guardados, prompts frequentes e combinações de teclas, ordenados por relevância e editáveis a qualquer momento."
+        "detail": "Comandos salvos, prompts frequentes e combinações de teclas, ordenados por relevância e editáveis a qualquer momento."
       }
     ],
     "changes": {
@@ -470,61 +470,61 @@ export const pt: UserGuide = {
         }
       ]
     },
-    "note": "O Muqun é sempre um observador: abrir uma sessão não mexe no layout e fechar a app não encerra nenhum processo em segundo plano."
+    "note": "O Muqun é sempre um observador: abrir uma sessão não mexe no layout e fechar o app não encerra nenhum processo em segundo plano."
   },
   "opencode": {
     "eyebrow": "opencode serve --service",
     "heading": "O agente OpenCode.",
-    "lead": "Uma interface criada especificamente para o OpenCode em vez de um simples chatbot em terminal: alterna entre sessões, visualiza diffs em cartões e responde a pedidos com um toque.",
+    "lead": "Uma interface criada especificamente para o OpenCode em vez de um simples chatbot em terminal: alterne entre sessões, veja diffs em cartões e responda a pedidos com um toque.",
     "noSignInBadge": "EXECUÇÃO LOCAL · SEM CONTA",
-    "noSignInHeading": "O teu computador comunica diretamente com os teus modelos.",
-    "noSignIn": "Sem início de sessão. O Muqun não gere contas nem pede chaves de API. Quem conversa com os fornecedores é o OpenCode no teu computador. O Gateway não armazena credenciais.",
+    "noSignInHeading": "Seu computador se comunica diretamente com seus modelos.",
+    "noSignIn": "Sem login. O Muqun não gerencia contas nem pede chaves de API. Quem conversa com os provedores é o OpenCode no seu computador. O Gateway não armazena credenciais.",
     "prerequisitesHeading": "Requisitos",
     "prerequisites": [
       "OpenCode 2.x no mesmo computador que o Gateway.",
-      "Pelo menos um fornecedor configurado no OpenCode (com filtro para modelos gratuitos).",
-      "Serviço OpenCode ativo (o Gateway inicia ou liga-se automaticamente).",
-      "Gateway recente compatível com o ecrã de agente."
+      "Pelo menos um provedor configurado no OpenCode (com filtro para modelos gratuitos).",
+      "Serviço OpenCode ativo (o Gateway o inicia ou se conecta a ele automaticamente).",
+      "Gateway recente compatível com a tela de agente."
     ],
     "entries": [
       {
         "term": "Sessões e subagentes",
-        "detail": "Cada sessão tem o seu contexto independente. Quando uma tarefa cria subagentes, estes aparecem indentados sob a sessão principal para fácil leitura."
+        "detail": "Cada sessão tem seu próprio contexto independente. Quando uma tarefa cria subagentes, eles aparecem recuados sob a sessão principal para facilitar a leitura."
       },
       {
         "term": "Projetos",
-        "detail": "Muda a pasta de trabalho do agente com facilidade. Escolher um projeto reabre a sua última sessão ativa de imediato."
+        "detail": "Mude a pasta de trabalho do agente com facilidade. Escolher um projeto reabre na hora a última sessão ativa dele."
       },
       {
         "term": "Modelos e agentes",
-        "detail": "Consulta os modelos disponíveis nos teus fornecedores com indicação da janela de contexto e selo Free. Alterna entre perfis Build, Plan, Explore ou agentes personalizados."
+        "detail": "Veja os modelos disponíveis nos seus provedores, com a janela de contexto e o selo Free. Alterne entre perfis Build, Plan, Explore ou agentes personalizados."
       },
       {
         "term": "Comandos / e habilidades",
-        "detail": "Digita / no campo de escrita. Comandos como /new, /models ou /undo são resolvidos diretamente pela app; os restantes correm no anfitrião."
+        "detail": "Digite / no campo de texto. Comandos como /new, /models ou /undo são resolvidos diretamente pelo app; os demais rodam no host."
       },
       {
         "term": "Anexos e menções com @",
-        "detail": "Envia fotografias ou ficheiros. As imagens são recodificadas para eliminar metadados EXIF. Usa @ para referenciar ficheiros do projeto."
+        "detail": "Envie fotos ou arquivos. As imagens são recodificadas para eliminar metadados EXIF. Use @ para referenciar arquivos do projeto."
       },
       {
         "term": "Permissões e perguntas",
-        "detail": "Quando o agente precisa de executar comandos ou alterar ficheiros, surge um cartão com opções: Permitir, Permitir sempre ou Negar (também a partir do ecrã de bloqueio)."
+        "detail": "Quando o agente precisa executar comandos ou alterar arquivos, aparece um cartão com opções: Permitir, Permitir sempre ou Negar (também pela tela de bloqueio)."
       },
       {
         "term": "Tarefas em segundo plano e fila",
-        "detail": "Separa ferramentas longas para segundo plano. As tuas novas mensagens podem intervir no momento ou aguardar na fila."
+        "detail": "Mande ferramentas demoradas para segundo plano. Suas novas mensagens podem intervir na hora ou aguardar na fila."
       },
       {
         "term": "Contexto e compactação",
-        "detail": "Acompanha a ocupação da janela de contexto, os tokens gastos e o custo estimado. A compactação automática do histórico é indicada na cronologia."
+        "detail": "Acompanhe a ocupação da janela de contexto, os tokens gastos e o custo estimado. A compactação automática do histórico aparece na linha do tempo."
       },
       {
-        "term": "Anular (Undo)",
-        "detail": "/undo repõe o projeto no estado anterior à tua última mensagem; /redo cancela o recuo. Pensado como comando para evitar toques acidentais."
+        "term": "Desfazer (Undo)",
+        "detail": "/undo restaura o projeto ao estado anterior à sua última mensagem; /redo cancela o recuo. Pensado como comando para evitar toques acidentais."
       }
     ],
-    "note": "As chamadas a ferramentas surgem como cartões: as edições mostram o seu diff unificado, exatamente como na vista Alterações."
+    "note": "As chamadas de ferramentas aparecem como cartões: as edições mostram seu diff unificado, exatamente como na tela Alterações."
   },
   "themes": {
     "eyebrow": "muqun.dev/themes",
@@ -537,11 +537,11 @@ export const pt: UserGuide = {
       },
       {
         "term": "Explorar o catálogo",
-        "detail": "Consulta o catálogo oficial em muqun.dev. As transferências só começam quando abres um item, com o tamanho do ficheiro indicado previamente."
+        "detail": "Consulte o catálogo oficial em muqun.dev. Os downloads só começam quando você abre um item, com o tamanho do arquivo indicado antes."
       },
       {
         "term": "Estrutura de um tema",
-        "detail": "Um ficheiro .muqun-theme é um zip com theme.json e uma pasta assets de imagens. .muqun-theme.json é a variante sem imagens."
+        "detail": "Um arquivo .muqun-theme é um zip com theme.json e uma pasta assets de imagens. .muqun-theme.json é a variante sem imagens."
       },
       {
         "term": "Personalizações suportadas",
@@ -552,91 +552,91 @@ export const pt: UserGuide = {
         "detail": "Manifesto até 256 KiB, até 32 imagens com máximo de 8 MiB cada e 25 MiB para o pacote final."
       },
       {
-        "term": "Instalar a partir de ficheiro",
-        "detail": "Abre um .muqun-theme a partir dos Ficheiros, AirDrop ou partilha, ou usa «Importar ficheiro» nas definições de tema."
+        "term": "Instalar a partir de arquivo",
+        "detail": "Abra um .muqun-theme pelo app Arquivos, pelo AirDrop ou pelo compartilhamento, ou use «Importar arquivo» nos ajustes de tema."
       },
       {
-        "term": "Instalar a partir de ligação",
-        "detail": "Insere um URL público ou repositório do GitHub. O domínio de origem das imagens é validado antes da transferência."
+        "term": "Instalar a partir de link",
+        "detail": "Informe uma URL pública ou um repositório do GitHub. O domínio de origem das imagens é validado antes do download."
       },
       {
         "term": "Instalar a partir do terminal",
-        "detail": "Toca num caminho .muqun-theme na saída do terminal para abrir um cartão de pré-visualização imediata."
+        "detail": "Toque em um caminho .muqun-theme na saída do terminal para abrir um cartão de pré-visualização imediata."
       },
       {
         "term": "Pré-visualização antes de aplicar",
-        "detail": "O tema é aplicado temporariamente a toda a aplicação para que possas navegar à vontade antes de tocar em «Aplicar tema»."
+        "detail": "O tema é aplicado temporariamente ao app inteiro para que você possa navegar à vontade antes de tocar em «Aplicar tema»."
       },
       {
         "term": "Opacidade do fundo",
-        "detail": "Ajusta de forma independente a opacidade do fundo da interface e do terminal para criar efeitos de transparência agradáveis."
+        "detail": "Ajuste de forma independente a opacidade do fundo da interface e do terminal para criar efeitos de transparência agradáveis."
       },
       {
-        "term": "Cria o teu próprio tema",
-        "detail": "Os temas são ficheiros de configuração. Podes pedir ao teu agente através da habilidade incluída que crie o estilo que pretendes."
+        "term": "Crie seu próprio tema",
+        "detail": "Os temas são arquivos de configuração. Você pode pedir ao seu agente, pela habilidade incluída, que crie o estilo que você quer."
       },
       {
         "term": "Publicar no catálogo",
-        "detail": "O catálogo é um repositório público no GitHub. Envia um Pull Request para apareceres em muqun.dev em poucos minutos."
+        "detail": "O catálogo é um repositório público no GitHub. Envie um Pull Request para aparecer em muqun.dev em poucos minutos."
       },
       {
         "term": "Remover temas",
-        "detail": "Desliza sobre um tema na lista para o remover. Em Definições → Armazenamento podes limpar todos os temas não utilizados."
+        "detail": "Deslize sobre um tema na lista para removê-lo. Em Ajustes → Armazenamento você pode limpar todos os temas não usados."
       }
     ],
     "galleryLink": "Explorar o catálogo de temas"
   },
   "troubleshooting": {
     "eyebrow": "when it does not connect",
-    "heading": "Resolução de problemas.",
-    "lead": "A grande maioria das falhas de ligação deve-se a uma de quatro razões: o Gateway não está a correr, o endereço está inacessível, o emparelhamento foi perdido ou o OpenCode está em baixo.",
+    "heading": "Solução de problemas.",
+    "lead": "A grande maioria das falhas de conexão tem uma de quatro causas: o Gateway não está rodando, o endereço está inacessível, o pareamento foi perdido ou o OpenCode está fora do ar.",
     "checksHeading": "Verificações rápidas",
     "checks": [
       {
-        "term": "Emparelhar computador",
-        "detail": "Instala o Gateway num computador teu, abre o gestor e lê o QR de emparelhamento no Muqun. O código de confirmação exibido no computador conclui o emparelhamento."
+        "term": "Parear computador",
+        "detail": "Instale o Gateway em um computador seu, abra o gerenciador e leia o QR de pareamento no Muqun. O código de confirmação mostrado no computador conclui o pareamento."
       },
       {
-        "term": "Corrigir ligação",
-        "detail": "Verifica se a versão mais recente do Gateway está ativa. Confirma que o telemóvel e o computador alcançam o mesmo endereço privado e depois volta a abrir o servidor no Muqun."
+        "term": "Corrigir conexão",
+        "detail": "Verifique se a versão mais recente do Gateway está ativa. Confirme que o celular e o computador alcançam o mesmo endereço privado e depois abra o servidor de novo no Muqun."
       },
       {
         "term": "Remover dispositivo",
-        "detail": "Apaga o servidor no ecrã inicial do Muqun para retirar a autorização. Também o podes fazer no gestor do Gateway."
+        "detail": "Apague o servidor na tela inicial do Muqun para retirar a autorização. Você também pode fazer isso no gerenciador do Gateway."
       },
       {
         "term": "Restabelecer notificações",
-        "detail": "Ativa as permissões de notificação no telemóvel e no Muqun. Abre novamente o servidor para registar o novo token."
+        "detail": "Ative as permissões de notificação no celular e no Muqun. Abra o servidor de novo para registrar o novo token."
       }
     ],
     "entries": [
       {
-        "term": "Não consegue emparelhar",
-        "detail": "O erro «Could not reach the gateway» significa que o telemóvel não alcança o IP do QR. Verifica o comando muqun-gateway status e certifica-te de estar no mesmo Wi-Fi ou na mesma tailnet do Tailscale. Se o Gateway estiver associado a 127.0.0.1 não receberá ligações externas; corrige com u no gestor."
+        "term": "Não consegue parear",
+        "detail": "O erro «Could not reach the gateway» significa que o celular não alcança o IP do QR. Verifique com o comando muqun-gateway status e confira se os dois estão no mesmo Wi-Fi ou na mesma tailnet do Tailscale. Se o Gateway estiver escutando em 127.0.0.1, ele não vai receber conexões externas; corrija com u no gerenciador."
       },
       {
         "term": "Código recusado ou expirado",
-        "detail": "O código de 8 caracteres expira ao fim de 5 minutos ou 8 tentativas erradas. Prime p no gestor para gerar um novo código. Os caracteres dúbios (0, 1, I, L, O) foram omitidos."
+        "detail": "O código de 8 caracteres expira depois de 5 minutos ou 8 tentativas erradas. Pressione p no gerenciador para gerar um novo código. Os caracteres ambíguos (0, 1, I, L, O) foram omitidos."
       },
       {
-        "term": "Significado da luz de estado",
-        "detail": "Ponto preenchido significa resposta confirmada (verde: ONLINE, cinzento: OFFLINE). Círculo vazio com NOT CONNECTED indica que ainda não foi efetuado o teste; basta tocar para abrir."
+        "term": "Significado da luz de status",
+        "detail": "Ponto preenchido significa resposta confirmada (verde: ONLINE, cinza: OFFLINE). Círculo vazio com NOT CONNECTED indica que o teste ainda não foi feito; basta tocar para abrir."
       },
       {
-        "term": "Pede novo emparelhamento",
-        "detail": "O token deste aparelho foi revogado ou perdido numa limpeza do Gateway. Basta ler o código QR novamente."
+        "term": "Pede novo pareamento",
+        "detail": "O token deste aparelho foi revogado ou perdido em uma limpeza do Gateway. Basta ler o código QR de novo."
       },
       {
         "term": "OpenCode não encontrado",
-        "detail": "Se o ecrã do agente indicar OpenCode service offline, corre opencode serve --service no computador e toca em Tentar de novo. Se já estiver a correr, especifica o caminho absoluto em config.json sob opencode.binary."
+        "detail": "Se a tela do agente indicar OpenCode service offline, rode opencode serve --service no computador e toque em Tentar de novo. Se ele já estiver rodando, informe o caminho absoluto em config.json, em opencode.binary."
       },
       {
-        "term": "Modelos a cinzento ou sem opções grátis",
-        "detail": "«Configurar no anfitrião» indica que o fornecedor não está configurado no OpenCode. Se não vires modelos grátis, desliga o filtro «Apenas grátis». O Muqun não cobra nada pelo uso dos modelos."
+        "term": "Modelos em cinza ou sem opções grátis",
+        "detail": "«Configurar no host» indica que o provedor não está configurado no OpenCode. Se você não vir modelos grátis, desligue o filtro «Apenas grátis». O Muqun não cobra nada pelo uso dos modelos."
       },
       {
         "term": "O agente quer sair do projeto",
-        "detail": "Os pedidos de leitura ou escrita fora do projeto exibem o caminho exato. Avalia o caminho antes de conceder permissão."
+        "detail": "Os pedidos de leitura ou escrita fora do projeto mostram o caminho exato. Avalie o caminho antes de conceder a permissão."
       },
       {
         "term": "Falta o botão Alterações",
@@ -644,15 +644,15 @@ export const pt: UserGuide = {
       },
       {
         "term": "Requer um Gateway mais recente",
-        "detail": "A app pergunta ao Gateway o que ele suporta em vez de adivinhar, por isso um Gateway antigo perde uma funcionalidade e mantém o terminal. A app avisa quando uma funcionalidade precisa de um Gateway mais recente; atualiza executando novamente o comando de instalação."
+        "detail": "O app pergunta ao Gateway o que ele suporta em vez de adivinhar, por isso um Gateway antigo perde um recurso e mantém o terminal. O app avisa quando um recurso precisa de um Gateway mais recente; atualize executando de novo o comando de instalação."
       },
       {
-        "term": "O computador está atrás de proxy",
-        "detail": "É o teu computador que comunica com os fornecedores de IA. Se precisares de proxy, configura-o no OpenCode na própria máquina."
+        "term": "O computador está atrás de um proxy",
+        "detail": "É o seu computador que se comunica com os provedores de IA. Se você precisar de proxy, configure-o no OpenCode na própria máquina."
       },
       {
         "term": "Terminal indisponível",
-        "detail": "O Gateway está ativo, mas o seu terminal ainda não responde. O Gateway inicia e reinicia o seu próprio terminal, por isso espera um momento e toca em Repetir. Entretanto, as sessões de agente continuam a funcionar."
+        "detail": "O Gateway está ativo, mas o terminal dele ainda não responde. O Gateway inicia e reinicia o próprio terminal, então espere um momento e toque em Repetir. Enquanto isso, as sessões de agente continuam funcionando."
       },
       {
         "term": "Um bloco de agente diz Precisa de configuração ou Precisa de atualização",
@@ -660,18 +660,18 @@ export const pt: UserGuide = {
       },
       {
         "term": "Algo que um agente iniciou parou",
-        "detail": "Os programas que um agente inicia em segundo plano com a sua própria shell — um servidor de desenvolvimento, um watcher — param quando o Gateway reinicia ou é atualizado. Inicia num terminal tudo o que tenha de continuar a funcionar, ou pede ao agente que use exec.run, que o executa num terminal do Gateway que sobrevive aos reinícios."
+        "detail": "Os programas que um agente inicia em segundo plano com o próprio shell — um servidor de desenvolvimento, um watcher — param quando o Gateway reinicia ou é atualizado. Inicie em um terminal tudo o que precisa continuar funcionando, ou peça ao agente que use exec.run, que o executa em um terminal do Gateway que sobrevive às reinicializações."
       }
     ]
   },
   "contact": {
     "eyebrow": "github · issues",
     "heading": "Ainda com dúvidas?",
-    "lead": "Abre um problema no GitHub. É o canal principal para recolha de sugestões e resolução de falhas.",
-    "reportHint": "Indica a versão da app, a versão do Gateway e a ação efetuada imediatamente antes do problema.",
+    "lead": "Abra um problema no GitHub. É o canal principal para receber sugestões e resolver falhas.",
+    "reportHint": "Informe a versão do app, a versão do Gateway e a ação feita logo antes do problema.",
     "issueCta": "Abrir um problema no GitHub",
     "safetyHeading": "Privacidade e segurança nos relatórios",
-    "safetyBody": "O suporte nunca te pedirá tokens de acesso, saídas completas de terminal, código confidencial ou códigos QR. Remove qualquer dado sensível antes de anexar imagens ou registos.",
+    "safetyBody": "O suporte nunca vai pedir tokens de acesso, saídas completas de terminal, código confidencial ou códigos QR. Remova qualquer dado sensível antes de anexar imagens ou logs.",
     "safetyLink": "Ler a política de privacidade"
   }
 };

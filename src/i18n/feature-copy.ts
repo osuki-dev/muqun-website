@@ -450,7 +450,7 @@ const legacyFeatureCopy: Record<SiteLocale, Record<LegacyFeatureId, Entry>> = {
       "Digite uma porta. Abra o servidor de desenvolvimento pela mesma conexão privada.",
     ],
     away: [
-      "Atualize-se num relance",
+      "Atualize-se de relance",
       "Ao voltar, veja o que terminou e o que espera por você.",
     ],
   },
@@ -494,7 +494,7 @@ export const featureMediaAlt: Record<SiteLocale, Record<"changes" | "keyboard", 
     keyboard: "El teclado en pantalla de la tableta: una fila de atajos, una franja de teclas de función, una fila de números, ctrl, alt y shift, e Inicio, Fin, RePág y AvPág junto a las flechas.",
   },
   pt: {
-    changes: "A folha de Alterações num tablet: cinco arquivos alterados numa árvore de pastas, cada um marcado como modificado ou não rastreado com seu número de linhas, e as alterações não confirmadas escolhidas no menu de escopo.",
+    changes: "A folha de Alterações em um tablet: cinco arquivos alterados em uma árvore de pastas, cada um marcado como modificado ou não rastreado com seu número de linhas, e as alterações não confirmadas escolhidas no menu de escopo.",
     keyboard: "O teclado na tela do tablet: uma fileira de atalhos, uma faixa de teclas de função, uma fileira de números, ctrl, alt e shift, e Home, End, Page Up e Page Down ao lado das setas.",
   },
   ru: {

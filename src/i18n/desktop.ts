@@ -1026,7 +1026,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "remote": [
       "Seus outros computadores",
-      "Emparelhe o Gateway de outro computador em Definições → Computadores para trabalhar com as sessões, os terminais e os arquivos dele. O app no seu celular ou tablet vê as mesmas sessões."
+      "Pareie o Gateway de outro computador em Configurações → Computadores para trabalhar com as sessões, os terminais e os arquivos dele. O app no seu celular ou tablet vê as mesmas sessões."
     ],
     "ready": "Abra espaço para seu próximo projeto.",
     "guideTitle": "Desktop, da configuração ao dia a dia.",
@@ -1045,7 +1045,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "fixes": [
       [
         "Um agente não está disponível",
-        "Instale a CLI dele e faça login no computador que executa o Gateway; depois, confira Definições → Agentes. As configurações de agentes pertencem ao Gateway e entram em vigor depois que ele reinicia. O Desktop não faz login por você."
+        "Instale a CLI dele e faça login no computador que executa o Gateway; depois, confira Configurações → Agentes. As configurações de agentes pertencem ao Gateway e entram em vigor depois que ele reinicia. O Desktop não faz login por você."
       ],
       [
         "Um recurso remoto não está disponível",
@@ -1053,11 +1053,11 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
       ],
       [
         "O macOS pergunta sobre uma pasta",
-        "Na primeira vez que um comando do terminal abre Documentos, Mesa, Downloads ou um disco externo, o macOS pergunta se “Muqun Terminal” pode acessá-lo. Responda por todos os locais de uma vez em Definições → Computadores → Acesso do terminal às suas pastas, ou depois em Ajustes do Sistema → Privacidade e Segurança."
+        "Na primeira vez que um comando do terminal abre Documentos, Mesa, Downloads ou um disco externo, o macOS pergunta se “Muqun Terminal” pode acessá-lo. Responda por todos os locais de uma vez em Configurações → Computadores → Acesso do terminal às suas pastas, ou depois em Ajustes do Sistema → Privacidade e Segurança."
       ],
       [
         "Atualizar o Desktop",
-        "O Desktop verifica seu canal de lançamento e deixa você escolher quando reiniciar. Suas configurações, emparelhamentos e conversas são mantidos, e os terminais continuam rodando no Gateway enquanto o Desktop reinicia."
+        "O Desktop verifica seu canal de lançamento e deixa você escolher quando reiniciar. Suas configurações, pareamentos e conversas são mantidos, e os terminais continuam rodando no Gateway enquanto o Desktop reinicia."
       ]
     ],
     "set": {
