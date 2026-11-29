@@ -6,7 +6,6 @@ export const copy: MuqunCopy = {
     "description": "Linux와 macOS용 Muqun Desktop, 휴대폰과 태블릿용 Muqun 앱. 직접 실행하는 Gateway를 통해 내 컴퓨터의 코딩 에이전트를 한곳에서. 유지되는 터미널, 어디서나 승인, 계정도 중계도 없습니다."
   },
   "hero": {
-    "installLabel": "그다음, 내 컴퓨터에서:",
     "copiedLabel": "복사됨",
     "videoPlayLabel": "20초 소개 영상 재생"
   },

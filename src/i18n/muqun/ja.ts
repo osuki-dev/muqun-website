@@ -6,7 +6,6 @@ export const copy: MuqunCopy = {
     "description": "Linux と macOS 向けの牧群 Desktop と、スマートフォン・タブレット向けの牧群アプリ。自分で動かす Gateway を通じて、自分のコンピューターのコーディングエージェントをひとつの場所に。続くターミナル、どこからでも承認、アカウントも中継もなし。"
   },
   "hero": {
-    "installLabel": "つぎに、自分のマシンで:",
     "copiedLabel": "コピーしました",
     "videoPlayLabel": "20秒の紹介動画を再生"
   },

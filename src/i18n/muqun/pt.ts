@@ -6,7 +6,6 @@ export const copy: MuqunCopy = {
     "description": "Muqun Desktop para Linux e macOS e a app Muqun para telemóvel e tablet: um só lugar para os agentes de programação dos teus computadores, através de um Gateway que corres tu. Terminais que persistem, permissões em qualquer lado, sem conta nem intermediários."
   },
   "hero": {
-    "installLabel": "Depois, na tua própria máquina:",
     "copiedLabel": "Copiado",
     "videoPlayLabel": "Reproduzir o vídeo de apresentação de 20 segundos"
   },

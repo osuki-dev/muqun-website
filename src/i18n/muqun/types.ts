@@ -20,8 +20,6 @@ export interface MuqunCopy {
     description: string;
   };
   hero: {
-    /** Sits above the Gateway install command. */
-    installLabel: string;
     copiedLabel: string;
     /** Accessible name of the film's play control. */
     videoPlayLabel: string;

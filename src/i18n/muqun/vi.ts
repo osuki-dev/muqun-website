@@ -6,7 +6,6 @@ export const copy: MuqunCopy = {
     "description": "Muqun Desktop cho Linux và macOS cùng ứng dụng Muqun cho điện thoại và máy tính bảng: một nơi cho các trợ lý lập trình trên máy của bạn, qua Gateway bạn tự chạy. Terminal được giữ lại, phê duyệt ở mọi nơi, không tài khoản, không trung gian."
   },
   "hero": {
-    "installLabel": "Chạy trên máy tính hoặc máy chủ của bạn:",
     "copiedLabel": "Đã sao chép",
     "videoPlayLabel": "Play the 20-second intro film"
   },

@@ -6,7 +6,6 @@ export const copy: MuqunCopy = {
     "description": "牧群 Desktop 適用於 Linux 與 macOS，牧群 App 適用於手機與平板：透過你自己執行的 Gateway，在一處管理自己電腦上的程式設計助手。終端機常駐、隨處授權，不需帳號，沒有中繼。"
   },
   "hero": {
-    "installLabel": "在你的電腦或伺服器上執行：",
     "copiedLabel": "已複製",
     "videoPlayLabel": "播放 20 秒的介紹影片"
   },
