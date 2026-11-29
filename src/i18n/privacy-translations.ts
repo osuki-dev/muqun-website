@@ -9,7 +9,7 @@ interface Policy {
 export const privacyTranslations: Record<SiteLocale, Policy> = {
   en: {
     intro:
-      "This policy covers the Muqun mobile app and website. Muqun connects to a Gateway you control. There is no Muqun account, advertising, or advertising tracking. Optional AI and voice services process data as described below.",
+      "This policy covers the Muqun mobile app, Muqun Desktop and the website. Muqun connects to a Gateway you control. There is no Muqun account, advertising, or advertising tracking. Optional AI and voice services process data as described below.",
     sections: [
       {
         title: "Data on your device",
@@ -62,6 +62,19 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
         ],
       },
       {
+        title: "Muqun Desktop",
+        paragraphs: [
+          "Muqun Desktop works through the Gateway on your computer and the Gateways of computers you pair with it. It connects to them directly, over your own network or a private network such as Tailscale, without an Osuki relay. Pairing sends the device name “Muqun Desktop” and a request identifier generated on your computer; the Gateway returns an access token and, with transport encryption, a device key. Desktop keeps these in a file in its data folder that only your user account can read. Sessions, prompts, attachments, terminal input and output, agent settings and tool results pass between Desktop and those Gateways in the same way as for the app, and agents may send content to their providers as described above.",
+          "On your computer Desktop keeps: your preferences; the window layout, message drafts, recent models and folders, pinned sessions and the list of terminal tabs it opened (each tab’s identifier, computer, folder and title); a record of its last 200 app events (the action, its outcome, versions and timing) for Settings → Diagnostics; and a cache of the pictures and files it has shown, including ones fetched from your other computers, and of theme previews. They stay until you clear them in Settings → Storage or remove Desktop’s folders. The terminals themselves and their output are kept by the Gateway, not by Desktop.",
+          "A file or picture that lives on another computer you paired is fetched from that computer’s Gateway only when a session refers to it, up to 25 MiB. Desktop asks only the computers the session worked on, unless you choose to look on the others.",
+          "Desktop itself contacts muqun.dev: to check its release channel when it starts, every six hours while it runs and when you open Settings → About; to download a Desktop or Gateway update, or the Gateway on first launch, after you choose to, checking each download against its published SHA-256 checksum; and to list, preview and download themes from the theme gallery. These requests name the release channel or theme requested, and theme requests carry the Desktop version. Cloudflare serves them and processes IP addresses and request metadata. Importing a theme from a link contacts the host in that link. Installing the Bun runtime for plugins downloads it from GitHub, and installing a plugin fetches it from the source you name.",
+          "Desktop has no telemetry, analytics or crash reporting and does not upload its diagnostics; Copy diagnostics only puts them on your clipboard. Notifications are shown by your system on the same computer; no push service is used.",
+          "Voice input in Desktop records from your microphone only while you dictate and sends the audio directly to the transcription service you configure, with its API key. Desktop keeps that key in the system’s secret service on Linux and otherwise, including on macOS, in a file that only your user account can read.",
+          "Plugins are programs you choose to install. They run with your user account’s permissions, and a plugin panel may receive your language, operating system, Desktop version, theme and the current project folder. The Browser panel loads the sites you open in it, in a private browsing session.",
+          "On macOS, Desktop asks for the microphone only for voice input. The Gateway’s terminal appears as “Muqun Terminal”: macOS asks once for each place before a command can open your Documents, Desktop or Downloads folder or an external disk, and you can answer in Desktop’s Settings → Computers or later in System Settings → Privacy & Security.",
+        ],
+      },
+      {
         title: "Retention, deletion and your choices",
         paragraphs: [
           "Remove saved Gateways and SSH hosts in the app and clear voice configuration to remove their saved connection records. Settings → Storage can clear supported image caches and temporary copies; it does not erase all app data, agent records, credentials or installed themes. Themes can be managed in the theme library. Local preferences and records remain until changed or removed through the relevant feature or app-data controls. Do not rely on uninstalling alone to remove iOS secure credential entries.",
@@ -78,7 +91,7 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
   },
   "zh-CN": {
     intro:
-      "本政策适用于牧群移动应用和网站。牧群连接由你管理的 Gateway，不设牧群账号，没有广告或广告追踪。可选 AI 和语音服务会按下文所述处理数据。",
+      "本政策适用于牧群移动应用、牧群 Desktop 和网站。牧群连接由你管理的 Gateway，不设牧群账号，没有广告或广告追踪。可选 AI 和语音服务会按下文所述处理数据。",
     sections: [
       {
         title: "设备上的数据",
@@ -131,6 +144,19 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
         ],
       },
       {
+        title: "牧群 Desktop",
+        paragraphs: [
+          "牧群 Desktop 通过你电脑上的 Gateway 以及与它配对的电脑上的 Gateway 工作。它经由你自己的网络或 Tailscale 等私有网络直接连接这些 Gateway，不经过 Osuki 中继。配对会发送设备名称“Muqun Desktop”和在你电脑上生成的请求标识；Gateway 返回访问令牌，启用传输加密时还会返回设备密钥。Desktop 将这些信息保存在其数据文件夹中的一个文件里，只有你的用户账户可以读取。会话、提示词、附件、终端输入与输出、代理设置和工具结果在 Desktop 与这些 Gateway 之间传递的方式与应用相同，代理也可能按上文所述把内容发送给其服务商。",
+          "Desktop 在你的电脑上保存：你的偏好设置；窗口布局、消息草稿、最近使用的模型和文件夹、置顶的会话，以及它打开过的终端标签页列表（每个标签页的标识、电脑、文件夹和标题）；供设置 → 诊断使用的最近 200 条应用事件记录（操作、结果、版本和时间信息）；以及它显示过的图片和文件（包括从你其他电脑获取的）和主题预览的缓存。这些数据会一直保留，直到你在设置 → 存储中清除，或删除 Desktop 的文件夹。终端本身及其输出由 Gateway 保存，而非 Desktop。",
+          "位于你已配对的另一台电脑上的文件或图片，仅在会话引用它时才从该电脑的 Gateway 获取，上限为 25 MiB。Desktop 只询问该会话工作过的电脑，除非你选择在其他电脑上查找。",
+          "Desktop 本身会连接 muqun.dev：在启动时、运行期间每六小时以及你打开设置 → 关于时，检查其发布通道；在你选择后，下载 Desktop 或 Gateway 更新，或在首次启动时下载 Gateway，并用公布的 SHA-256 校验和核对每个下载；以及从主题图库列出、预览和下载主题。这些请求会注明所请求的发布通道或主题，主题请求还会携带 Desktop 版本。Cloudflare 提供这些请求的服务，并处理 IP 地址和请求元数据。通过链接导入主题会连接该链接中的主机。为插件安装 Bun 运行时会从 GitHub 下载它，安装插件会从你指定的来源获取它。",
+          "Desktop 没有遥测、分析或崩溃报告，也不会上传其诊断信息；“复制诊断信息”只会把它们放到你的剪贴板。通知由同一台电脑上的系统显示，不使用任何推送服务。",
+          "Desktop 中的语音输入仅在你口述时通过麦克风录音，并将音频连同该服务的 API 密钥直接发送到你配置的转写服务。在 Linux 上，Desktop 将该密钥保存在系统的密钥服务中；在其他系统（包括 macOS）上，则保存在只有你的用户账户可以读取的文件中。",
+          "插件是你选择安装的程序。它们以你用户账户的权限运行，插件面板可能会收到你的语言、操作系统、Desktop 版本、主题和当前项目文件夹。浏览器面板在私密浏览会话中加载你在其中打开的网站。",
+          "在 macOS 上，Desktop 仅为语音输入请求使用麦克风。Gateway 的终端显示为“Muqun Terminal”：在命令能够打开你的“文稿”“桌面”或“下载”文件夹或外置磁盘之前，macOS 会对每个位置询问一次；你可以在 Desktop 的设置 → 电脑中作答，也可以之后在系统设置 → 隐私与安全性中作答。",
+        ],
+      },
+      {
         title: "保留、删除和你的选择",
         paragraphs: [
           "在应用中移除已保存的 Gateway、SSH 主机，或清除语音配置，可删除对应的已存连接记录。设置 → 存储可清理支持的图片缓存和临时副本，但不会清除全部应用数据、代理记录、凭据或已安装主题。主题可在主题库中管理。本地偏好和记录会保留至通过相应功能或应用数据管理方式修改或删除。不要仅依赖卸载来删除 iOS 安全凭据条目。",
@@ -147,7 +173,7 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
   },
   "zh-TW": {
     intro:
-      "本政策適用於牧群行動應用程式及網站。牧群連接由你管理的 Gateway，不設牧群帳號，沒有廣告或廣告追蹤。選用 AI 與語音服務會依下文所述處理資料。",
+      "本政策適用於牧群行動應用程式、牧群 Desktop 及網站。牧群連接由你管理的 Gateway，不設牧群帳號，沒有廣告或廣告追蹤。選用 AI 與語音服務會依下文所述處理資料。",
     sections: [
       {
         title: "裝置上的資料",
@@ -200,6 +226,19 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
         ],
       },
       {
+        title: "牧群 Desktop",
+        paragraphs: [
+          "牧群 Desktop 透過你電腦上的 Gateway，以及與其配對之電腦上的 Gateway 運作。它經由你自己的網路或 Tailscale 等私有網路直接連線至這些 Gateway，不經 Osuki 中繼。配對會傳送裝置名稱“Muqun Desktop”及在你電腦上產生的請求識別碼；Gateway 回傳存取權杖，啟用傳輸加密時另回傳裝置金鑰。Desktop 將這些資料保存在其資料檔案夾中的一個檔案，只有你的使用者帳戶可讀取。工作階段、提示詞、附件、終端機輸入與輸出、代理程式設定及工具結果在 Desktop 與這些 Gateway 之間傳遞的方式與應用程式相同，代理程式也可能依上文所述將內容傳送給其服務商。",
+          "Desktop 在你的電腦上保存：你的偏好設定；視窗版面配置、訊息草稿、最近使用的模型與檔案夾、置頂的工作階段，以及它開啟過的終端機分頁清單（每個分頁的識別碼、電腦、檔案夾與標題）；供設定 → 診斷使用的最近 200 筆應用程式事件紀錄（操作、結果、版本及時間資訊）；以及它顯示過的圖片與檔案（包括從你其他電腦取得者）和主題預覽的快取。這些資料會保留至你在設定 → 儲存空間中清除，或移除 Desktop 的檔案夾為止。終端機本身及其輸出由 Gateway 保存，而非 Desktop。",
+          "位於你已配對之另一台電腦上的檔案或圖片，僅在工作階段引用時才從該電腦的 Gateway 取得，上限為 25 MiB。Desktop 只詢問該工作階段曾運作的電腦，除非你選擇在其他電腦上尋找。",
+          "Desktop 本身會連接 muqun.dev：在啟動時、執行期間每六小時，以及你開啟設定 → 關於時，檢查其釋出通道；在你選擇後，下載 Desktop 或 Gateway 更新，或在首次啟動時下載 Gateway，並以公布的 SHA-256 總和檢查碼核對每個下載；以及從主題圖庫列出、預覽及下載主題。這些請求會指明所請求的釋出通道或主題，主題請求另攜帶 Desktop 版本。Cloudflare 提供這些請求的服務，並處理 IP 位址及請求中繼資料。透過連結匯入主題會連接該連結中的主機。為外掛安裝 Bun 執行環境會從 GitHub 下載，安裝外掛則會從你指定的來源取得。",
+          "Desktop 沒有遙測、分析或當機回報，也不會上傳其診斷資訊；「複製診斷資訊」只會將它們放到你的剪貼簿。通知由同一台電腦上的系統顯示，不使用推播服務。",
+          "Desktop 中的語音輸入只在你口述時透過麥克風錄音，並將音訊連同該服務的 API 金鑰直接傳送至你設定的轉寫服務。在 Linux 上，Desktop 將該金鑰保存在系統的密鑰服務中；在其他系統（包括 macOS）上，則保存在只有你的使用者帳戶可讀取的檔案中。",
+          "外掛是你選擇安裝的程式。它們以你使用者帳戶的權限執行，外掛面板可能收到你的語言、作業系統、Desktop 版本、主題及目前的專案檔案夾。瀏覽器面板會在私密瀏覽工作階段中載入你在其中開啟的網站。",
+          "在 macOS 上，Desktop 僅為語音輸入要求使用麥克風。Gateway 的終端機顯示為“Muqun Terminal”：在指令能開啟你的「文件」、「桌面」或「下載項目」檔案夾或外接磁碟之前，macOS 會針對每個位置詢問一次；你可以在 Desktop 的設定 → 電腦中回應，也可以之後在系統設定 → 隱私權與安全性中回應。",
+        ],
+      },
+      {
         title: "保留、刪除及你的選擇",
         paragraphs: [
           "在應用程式中移除已儲存的 Gateway、SSH 主機，或清除語音配置，可刪除對應的連線紀錄。設定 → 儲存空間可清理支援的圖片快取及暫存副本，但不會清除全部應用程式資料、代理紀錄、憑證或已安裝主題。主題可在主題庫中管理。本機偏好與紀錄會保留至透過相應功能或應用程式資料管理方式修改或刪除。請勿僅依賴解除安裝來刪除 iOS 安全憑證項目。",
@@ -216,7 +255,7 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
   },
   ja: {
     intro:
-      "本ポリシーは牧群のモバイルアプリとウェブサイトに適用されます。牧群は利用者が管理する Gateway に接続します。牧群アカウント、広告、広告目的の追跡はありません。任意の AI・音声サービスは、以下のとおりデータを処理します。",
+      "本ポリシーは牧群のモバイルアプリ、牧群 Desktop、ウェブサイトに適用されます。牧群は利用者が管理する Gateway に接続します。牧群アカウント、広告、広告目的の追跡はありません。任意の AI・音声サービスは、以下のとおりデータを処理します。",
     sections: [
       {
         title: "端末内のデータ",
@@ -269,6 +308,19 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
         ],
       },
       {
+        title: "牧群 Desktop",
+        paragraphs: [
+          "牧群 Desktop は、お使いのコンピューター上の Gateway と、ペアリングした他のコンピューターの Gateway を通じて動作します。自分のネットワークまたは Tailscale などのプライベートネットワークを介し、Osuki の中継を経由せずに直接接続します。ペアリングでは端末名 “Muqun Desktop” とコンピューター上で生成したリクエスト識別子を送信し、Gateway はアクセストークンと、通信暗号化が有効な場合は端末鍵を返します。Desktop はこれらを、データフォルダー内の、利用者のユーザーアカウントだけが読み取れるファイルに保存します。セッション、プロンプト、添付ファイル、ターミナルの入出力、エージェント設定、ツールの結果は、アプリと同じ方法で Desktop とそれらの Gateway の間でやり取りされ、エージェントは前述のとおり内容を提供者に送信する場合があります。",
+          "Desktop はコンピューター上に次のものを保存します。設定、ウィンドウのレイアウト、メッセージの下書き、最近使ったモデルとフォルダー、ピン留めしたセッション、Desktop が開いたターミナルタブの一覧（各タブの識別子、コンピューター、フォルダー、タイトル）、「設定 → 診断」用の直近 200 件のアプリイベントの記録（操作、その結果、バージョン、タイミング）、そして表示した画像とファイル（他のコンピューターから取得したものを含む）およびテーマプレビューのキャッシュです。これらは「設定 → ストレージ」で消去するか、Desktop のフォルダーを削除するまで残ります。ターミナル自体とその出力は Desktop ではなく Gateway が保持します。",
+          "ペアリングした別のコンピューター上にあるファイルや画像は、セッションがそれを参照した場合にのみ、25 MiB を上限としてそのコンピューターの Gateway から取得されます。Desktop が問い合わせるのはそのセッションが作業したコンピューターだけです。ただし、他のコンピューターも探すことを選んだ場合は除きます。",
+          "Desktop 自体も muqun.dev に接続します。起動時、実行中は 6 時間ごと、および「設定 → アプリについて」を開いたときにリリースチャネルを確認するため、利用者が選択した後に Desktop または Gateway の更新を、あるいは初回起動時に Gateway をダウンロードし、各ダウンロードを公開された SHA-256 チェックサムと照合するため、そしてテーマギャラリーからテーマを一覧表示、プレビュー、ダウンロードするためです。これらのリクエストには要求したリリースチャネルまたはテーマが示され、テーマのリクエストには Desktop のバージョンが含まれます。Cloudflare がこれらを配信し、IP アドレスとリクエストメタデータを処理します。リンクからテーマを読み込むと、そのリンクのホストに接続します。プラグイン用の Bun ランタイムをインストールすると GitHub からダウンロードし、プラグインをインストールすると指定した配信元から取得します。",
+          "Desktop にはテレメトリー、分析、クラッシュレポートの機能はなく、診断情報をアップロードしません。「診断情報をコピー」はクリップボードに入れるだけです。通知は同じコンピューター上でシステムが表示し、プッシュサービスは使用しません。",
+          "Desktop の音声入力は、口述している間だけマイクから録音し、音声をそのサービスの API キーとともに、設定した文字起こしサービスに直接送信します。Desktop はこのキーを、Linux ではシステムのシークレットサービスに、それ以外（macOS を含む）では利用者のユーザーアカウントだけが読み取れるファイルに保存します。",
+          "プラグインは利用者がインストールを選んだプログラムです。ユーザーアカウントの権限で実行され、プラグインパネルは言語、OS、Desktop のバージョン、テーマ、現在のプロジェクトフォルダーを受け取る場合があります。ブラウザーパネルは、そこで開いたサイトをプライベートブラウジングセッションで読み込みます。",
+          "macOS では、Desktop がマイクを要求するのは音声入力のためだけです。Gateway のターミナルは “Muqun Terminal” として表示されます。コマンドが「書類」「デスクトップ」「ダウンロード」フォルダーや外部ディスクを開く前に、macOS は場所ごとに一度確認します。Desktop の「設定 → コンピュータ」で回答するか、後から「システム設定 → プライバシーとセキュリティ」で回答できます。",
+        ],
+      },
+      {
         title: "保持、削除、選択肢",
         paragraphs: [
           "保存した Gateway・SSH ホストの削除や音声設定の消去により、該当する接続記録を削除できます。「設定 → ストレージ」は対象の画像キャッシュと一時コピーを消去しますが、すべてのアプリデータ、エージェント記録、認証情報、インストール済みテーマは削除しません。テーマはライブラリで管理できます。設定と記録は対応機能やアプリデータ管理で変更・削除するまで残ります。iOS の安全な認証情報の削除をアンインストールだけに頼らないでください。",
@@ -285,7 +337,7 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
   },
   ko: {
     intro:
-      "이 정책은 목군 모바일 앱과 웹사이트에 적용됩니다. 목군은 사용자가 관리하는 Gateway에 연결됩니다. 목군 계정, 광고, 광고 목적 추적은 없습니다. 선택 사항인 AI 및 음성 서비스는 아래와 같이 데이터를 처리합니다.",
+      "이 정책은 목군 모바일 앱, Muqun Desktop 및 웹사이트에 적용됩니다. 목군은 사용자가 관리하는 Gateway에 연결됩니다. 목군 계정, 광고, 광고 목적 추적은 없습니다. 선택 사항인 AI 및 음성 서비스는 아래와 같이 데이터를 처리합니다.",
     sections: [
       {
         title: "기기에 저장되는 데이터",
@@ -338,6 +390,19 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
         ],
       },
       {
+        title: "Muqun Desktop",
+        paragraphs: [
+          "Muqun Desktop은 사용자 컴퓨터의 Gateway와 이와 페어링한 컴퓨터들의 Gateway를 통해 작동합니다. 사용자 자신의 네트워크나 Tailscale 같은 사설망을 통해 Osuki 중계 없이 이들에 직접 연결합니다. 페어링 시 기기 이름 “Muqun Desktop”과 컴퓨터에서 생성한 요청 식별자를 보내며, Gateway는 접근 토큰과 통신 암호화 사용 시 기기 키를 반환합니다. Desktop은 이를 데이터 폴더 안에 있는, 본인 사용자 계정만 읽을 수 있는 파일에 보관합니다. 세션, 프롬프트, 첨부 파일, 터미널 입력과 출력, 에이전트 설정 및 도구 결과는 앱과 같은 방식으로 Desktop과 해당 Gateway 사이를 오가며, 에이전트는 위에서 설명한 대로 내용을 제공업체에 보낼 수 있습니다.",
+          "Desktop은 컴퓨터에 다음을 보관합니다: 환경 설정; 창 배치, 메시지 초안, 최근 모델과 폴더, 고정한 세션 및 Desktop이 연 터미널 탭 목록(각 탭의 식별자, 컴퓨터, 폴더, 제목); 설정 → 진단에 쓰이는 최근 200개 앱 이벤트 기록(작업, 그 결과, 버전 및 시점); 그리고 표시한 사진과 파일(다른 컴퓨터에서 가져온 것 포함) 및 테마 미리보기의 캐시. 이 데이터는 설정 → 저장 공간에서 지우거나 Desktop 폴더를 제거할 때까지 남습니다. 터미널 자체와 그 출력은 Desktop이 아니라 Gateway가 보관합니다.",
+          "페어링한 다른 컴퓨터에 있는 파일이나 사진은 세션이 이를 참조할 때만 해당 컴퓨터의 Gateway에서 최대 25 MiB까지 가져옵니다. Desktop은 다른 컴퓨터에서도 찾도록 선택하지 않는 한 해당 세션이 작업한 컴퓨터에만 요청합니다.",
+          "Desktop 자체는 시작할 때, 실행 중 6시간마다, 설정 → 정보를 열 때 릴리스 채널을 확인하고, 사용자가 선택한 후 Desktop 또는 Gateway 업데이트를, 또는 첫 실행 시 Gateway를 다운로드하며 각 다운로드를 공개된 SHA-256 체크섬과 대조하고, 테마 갤러리에서 테마를 나열·미리 보기·다운로드하기 위해 muqun.dev에 연결합니다. 이러한 요청에는 요청한 릴리스 채널이나 테마가 명시되며, 테마 요청에는 Desktop 버전이 포함됩니다. Cloudflare가 이 요청을 제공하며 IP 주소와 요청 메타데이터를 처리합니다. 링크에서 테마를 가져오면 그 링크의 호스트에 연결됩니다. 플러그인용 Bun 런타임을 설치하면 GitHub에서 다운로드하고, 플러그인을 설치하면 사용자가 지정한 출처에서 가져옵니다.",
+          "Desktop에는 원격 측정, 분석 또는 충돌 보고 기능이 없으며 진단 정보를 업로드하지 않습니다. 진단 정보 복사는 클립보드에 넣기만 합니다. 알림은 같은 컴퓨터에서 시스템이 표시하며 푸시 서비스는 사용하지 않습니다.",
+          "Desktop의 음성 입력은 받아쓰는 동안에만 마이크로 녹음하며, 음성을 해당 서비스의 API 키와 함께 사용자가 구성한 변환 서비스로 직접 보냅니다. Desktop은 이 키를 Linux에서는 시스템의 비밀 서비스에, 그 밖의 환경(macOS 포함)에서는 본인 사용자 계정만 읽을 수 있는 파일에 보관합니다.",
+          "플러그인은 사용자가 설치하기로 선택한 프로그램입니다. 플러그인은 사용자 계정의 권한으로 실행되며, 플러그인 패널은 언어, 운영체제, Desktop 버전, 테마 및 현재 프로젝트 폴더를 받을 수 있습니다. 브라우저 패널은 그 안에서 연 사이트를 비공개 브라우징 세션으로 불러옵니다.",
+          "macOS에서 Desktop은 음성 입력을 위해서만 마이크 사용을 요청합니다. Gateway의 터미널은 “Muqun Terminal”로 표시됩니다. 명령이 문서, 데스크탑, 다운로드 폴더나 외장 디스크를 열기 전에 macOS가 위치마다 한 번씩 묻고, Desktop의 설정 → 컴퓨터에서 답하거나 나중에 시스템 설정 → 개인정보 보호 및 보안에서 답할 수 있습니다.",
+        ],
+      },
+      {
         title: "보관, 삭제 및 선택",
         paragraphs: [
           "앱에서 저장된 Gateway와 SSH 호스트를 제거하고 음성 설정을 지우면 해당 연결 기록이 삭제됩니다. 설정 → 저장 공간에서는 지원되는 이미지 캐시와 임시 사본을 지울 수 있지만 모든 앱 데이터, 에이전트 기록, 자격 증명 또는 설치된 테마를 삭제하지는 않습니다. 테마는 테마 라이브러리에서 관리할 수 있습니다. 로컬 설정과 기록은 해당 기능이나 앱 데이터 관리로 변경·삭제할 때까지 남습니다. iOS 보안 자격 증명 삭제를 앱 제거에만 의존하지 마세요.",
@@ -354,7 +419,7 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
   },
   de: {
     intro:
-      "Diese Richtlinie gilt für die mobile Muqun-App und die Website. Muqun verbindet sich mit einem Gateway, das du verwaltest. Es gibt kein Muqun-Konto, keine Werbung und kein Werbetracking. Optionale KI- und Sprachdienste verarbeiten Daten wie unten beschrieben.",
+      "Diese Richtlinie gilt für die mobile Muqun-App, Muqun Desktop und die Website. Muqun verbindet sich mit einem Gateway, das du verwaltest. Es gibt kein Muqun-Konto, keine Werbung und kein Werbetracking. Optionale KI- und Sprachdienste verarbeiten Daten wie unten beschrieben.",
     sections: [
       {
         title: "Daten auf deinem Gerät",
@@ -407,6 +472,19 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
         ],
       },
       {
+        title: "Muqun Desktop",
+        paragraphs: [
+          "Muqun Desktop arbeitet über das Gateway auf deinem Rechner und die Gateways der Rechner, die du damit koppelst. Es verbindet sich direkt mit ihnen, über dein eigenes Netz oder ein privates Netz wie Tailscale, ohne Osuki-Relay. Bei der Kopplung gehen der Gerätename “Muqun Desktop” und eine auf deinem Rechner erzeugte Anfragekennung an das Gateway; es liefert ein Zugangstoken und bei Transportverschlüsselung einen Geräteschlüssel zurück. Desktop speichert diese in einer Datei in seinem Datenordner, die nur dein Benutzerkonto lesen kann. Sitzungen, Prompts, Anhänge, Terminalein- und -ausgaben, Agenteneinstellungen und Werkzeugergebnisse laufen zwischen Desktop und diesen Gateways auf dieselbe Weise wie bei der App, und Agenten können Inhalte wie oben beschrieben an ihre Anbieter senden.",
+          "Auf deinem Rechner speichert Desktop: deine Einstellungen; das Fensterlayout, Nachrichtenentwürfe, zuletzt genutzte Modelle und Ordner, angeheftete Sitzungen und die Liste der von ihm geöffneten Terminal-Tabs (Kennung, Rechner, Ordner und Titel jedes Tabs); eine Aufzeichnung seiner letzten 200 App-Ereignisse (die Aktion, ihr Ergebnis, Versionen und Zeitangaben) für Einstellungen → Diagnose; und einen Cache der angezeigten Bilder und Dateien, auch solcher von deinen anderen Rechnern, sowie von Theme-Vorschauen. Diese Daten bleiben, bis du sie unter Einstellungen → Speicher leerst oder die Ordner von Desktop entfernst. Die Terminals selbst und ihre Ausgaben speichert das Gateway, nicht Desktop.",
+          "Eine Datei oder ein Bild auf einem anderen gekoppelten Rechner wird nur dann vom Gateway dieses Rechners geladen, wenn eine Sitzung darauf verweist, und nur bis 25 MiB. Desktop fragt nur die Rechner an, auf denen die Sitzung gearbeitet hat, es sei denn, du entscheidest dich, auch auf den anderen zu suchen.",
+          "Desktop selbst kontaktiert muqun.dev: um beim Start, alle sechs Stunden während der Ausführung und beim Öffnen von Einstellungen → Über seinen Release-Kanal zu prüfen; um nach deiner Entscheidung ein Desktop- oder Gateway-Update oder beim ersten Start das Gateway herunterzuladen, wobei jeder Download mit seiner veröffentlichten SHA-256-Prüfsumme abgeglichen wird; und um Themes aus der Theme-Galerie aufzulisten, in der Vorschau zu zeigen und herunterzuladen. Diese Anfragen nennen den angefragten Release-Kanal oder das Theme; Theme-Anfragen enthalten zudem die Desktop-Version. Cloudflare liefert sie aus und verarbeitet IP-Adressen und Anfragemetadaten. Das Importieren eines Themes über einen Link kontaktiert den Host dieses Links. Die Installation der Bun-Laufzeit für Plugins lädt sie von GitHub herunter, und die Installation eines Plugins lädt es aus der von dir angegebenen Quelle.",
+          "Desktop hat keine Telemetrie, Analyse oder Absturzberichte und lädt seine Diagnosedaten nicht hoch; “Diagnosedaten kopieren” legt sie nur in deine Zwischenablage. Mitteilungen zeigt dein System auf demselben Rechner an; es wird kein Push-Dienst genutzt.",
+          "Die Spracheingabe in Desktop nimmt nur über dein Mikrofon auf, während du diktierst, und sendet das Audio mit dem API-Schlüssel des Dienstes direkt an den von dir eingerichteten Transkriptionsdienst. Desktop speichert diesen Schlüssel unter Linux im Secret Service des Systems und sonst, auch unter macOS, in einer Datei, die nur dein Benutzerkonto lesen kann.",
+          "Plugins sind Programme, für deren Installation du dich entscheidest. Sie laufen mit den Rechten deines Benutzerkontos, und ein Plugin-Panel kann deine Sprache, dein Betriebssystem, die Desktop-Version, das Theme und den aktuellen Projektordner erhalten. Das Browser-Panel lädt die Websites, die du darin öffnest, in einer privaten Browsersitzung.",
+          "Unter macOS fragt Desktop nur für die Spracheingabe nach dem Mikrofon. Das Terminal des Gateways erscheint als “Muqun Terminal”: macOS fragt für jeden Ort einmal, bevor ein Befehl deinen Ordner Dokumente, Schreibtisch oder Downloads oder ein externes Laufwerk öffnen kann, und du kannst in Desktop unter Einstellungen → Computer antworten oder später unter Systemeinstellungen → Datenschutz & Sicherheit.",
+        ],
+      },
+      {
         title: "Aufbewahrung, Löschung und deine Möglichkeiten",
         paragraphs: [
           "Entferne gespeicherte Gateways und SSH-Hosts in der App und lösche die Sprachkonfiguration, um die jeweiligen Verbindungsdatensätze zu entfernen. Einstellungen → Speicher leert unterstützte Bildcaches und temporäre Kopien, aber nicht sämtliche App-Daten, Agenteneinträge, Zugangsdaten oder installierte Themes. Themes verwaltest du in der Bibliothek. Lokale Einstellungen und Einträge bleiben bis zur Änderung oder Löschung über die jeweilige Funktion oder App-Datenverwaltung bestehen. Verlasse dich zum Löschen sicherer iOS-Zugangsdaten nicht allein auf die Deinstallation.",
@@ -423,7 +501,7 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
   },
   fr: {
     intro:
-      "Cette politique couvre l’application mobile Muqun et son site web. Muqun se connecte à un Gateway que vous contrôlez. Il n’y a ni compte Muqun, ni publicité, ni suivi publicitaire. Les services facultatifs d’IA et de transcription traitent les données comme indiqué ci-dessous.",
+      "Cette politique couvre l’application mobile Muqun, Muqun Desktop et le site web. Muqun se connecte à un Gateway que vous contrôlez. Il n’y a ni compte Muqun, ni publicité, ni suivi publicitaire. Les services facultatifs d’IA et de transcription traitent les données comme indiqué ci-dessous.",
     sections: [
       {
         title: "Données sur votre appareil",
@@ -476,6 +554,19 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
         ],
       },
       {
+        title: "Muqun Desktop",
+        paragraphs: [
+          "Muqun Desktop fonctionne par l’intermédiaire du Gateway de votre ordinateur et des Gateway des ordinateurs que vous jumelez avec lui. Il s’y connecte directement, via votre propre réseau ou un réseau privé tel que Tailscale, sans relais Osuki. Le jumelage transmet le nom d’appareil “Muqun Desktop” et un identifiant de requête généré sur votre ordinateur ; le Gateway renvoie un jeton d’accès et, avec le chiffrement du transport, une clé d’appareil. Desktop les conserve dans un fichier de son dossier de données que seul votre compte utilisateur peut lire. Les sessions, prompts, pièces jointes, entrées et sorties du terminal, réglages des agents et résultats d’outils circulent entre Desktop et ces Gateway de la même manière que pour l’application, et les agents peuvent envoyer du contenu à leurs fournisseurs comme indiqué ci-dessus.",
+          "Sur votre ordinateur, Desktop conserve : vos préférences ; la disposition des fenêtres, les brouillons de messages, les modèles et dossiers récents, les sessions épinglées et la liste des onglets de terminal qu’il a ouverts (identifiant, ordinateur, dossier et titre de chaque onglet) ; un historique de ses 200 derniers événements d’application (l’action, son résultat, les versions et l’horodatage) pour Réglages → Diagnostic ; et un cache des images et fichiers qu’il a affichés, y compris ceux récupérés depuis vos autres ordinateurs, ainsi que des aperçus de thèmes. Ces données restent jusqu’à ce que vous les effaciez dans Réglages → Stockage ou supprimiez les dossiers de Desktop. Les terminaux eux-mêmes et leurs sorties sont conservés par le Gateway, pas par Desktop.",
+          "Un fichier ou une image situé sur un autre ordinateur jumelé n’est récupéré auprès du Gateway de cet ordinateur que lorsqu’une session y fait référence, dans la limite de 25 MiB. Desktop n’interroge que les ordinateurs sur lesquels la session a travaillé, sauf si vous choisissez de chercher sur les autres.",
+          "Desktop contacte lui-même muqun.dev : pour vérifier son canal de publication au démarrage, toutes les six heures pendant son exécution et lorsque vous ouvrez Réglages → À propos ; pour télécharger une mise à jour de Desktop ou du Gateway, ou le Gateway au premier lancement, après que vous l’avez choisi, en vérifiant chaque téléchargement avec sa somme de contrôle SHA-256 publiée ; et pour lister, prévisualiser et télécharger des thèmes depuis la galerie de thèmes. Ces requêtes indiquent le canal de publication ou le thème demandé, et les requêtes de thèmes incluent la version de Desktop. Cloudflare les sert et traite les adresses IP et les métadonnées des requêtes. Importer un thème depuis un lien contacte l’hôte de ce lien. Installer l’environnement d’exécution Bun pour les extensions le télécharge depuis GitHub, et installer une extension la récupère depuis la source que vous indiquez.",
+          "Desktop ne comporte ni télémétrie, ni analyse d’usage, ni rapport de plantage et n’envoie pas ses diagnostics ; “Copier le diagnostic” ne fait que les placer dans votre presse-papiers. Les notifications sont affichées par votre système sur le même ordinateur ; aucun service push n’est utilisé.",
+          "La saisie vocale de Desktop n’enregistre depuis votre microphone que pendant que vous dictez et envoie l’audio directement au service de transcription que vous configurez, avec sa clé API. Desktop conserve cette clé dans le service de secrets du système sous Linux et, ailleurs, y compris sous macOS, dans un fichier que seul votre compte utilisateur peut lire.",
+          "Les extensions sont des programmes que vous choisissez d’installer. Elles s’exécutent avec les autorisations de votre compte utilisateur, et un panneau d’extension peut recevoir votre langue, votre système d’exploitation, la version de Desktop, le thème et le dossier du projet en cours. Le panneau Navigateur charge les sites que vous y ouvrez, dans une session de navigation privée.",
+          "Sous macOS, Desktop ne demande le microphone que pour la saisie vocale. Le terminal du Gateway apparaît sous le nom “Muqun Terminal” : macOS demande une fois pour chaque emplacement avant qu’une commande puisse ouvrir votre dossier Documents, Bureau ou Téléchargements ou un disque externe, et vous pouvez répondre dans Réglages → Ordinateurs de Desktop, ou plus tard dans Réglages Système → Confidentialité et sécurité.",
+        ],
+      },
+      {
         title: "Conservation, suppression et vos choix",
         paragraphs: [
           "Retirez les Gateway et hôtes SSH enregistrés et effacez la configuration vocale pour supprimer leurs fiches de connexion. Réglages → Stockage permet de vider les caches d’images et copies temporaires pris en charge, mais pas toutes les données, fiches d’agents, identifiants ou thèmes installés. Gérez les thèmes dans la bibliothèque. Préférences et enregistrements locaux restent jusqu’à leur modification ou suppression via la fonction concernée ou la gestion des données de l’application. Ne comptez pas uniquement sur la désinstallation pour effacer les identifiants sécurisés iOS.",
@@ -492,7 +583,7 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
   },
   es: {
     intro:
-      "Esta política cubre la aplicación móvil Muqun y su sitio web. Muqun se conecta a un Gateway que tú controlas. No hay cuenta de Muqun, publicidad ni seguimiento publicitario. Los servicios opcionales de IA y voz procesan los datos como se explica a continuación.",
+      "Esta política cubre la aplicación móvil Muqun, Muqun Desktop y el sitio web. Muqun se conecta a un Gateway que tú controlas. No hay cuenta de Muqun, publicidad ni seguimiento publicitario. Los servicios opcionales de IA y voz procesan los datos como se explica a continuación.",
     sections: [
       {
         title: "Datos en tu dispositivo",
@@ -545,6 +636,19 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
         ],
       },
       {
+        title: "Muqun Desktop",
+        paragraphs: [
+          "Muqun Desktop funciona a través del Gateway de tu ordenador y de los Gateway de los ordenadores que vinculas con él. Se conecta a ellos directamente, por tu propia red o una red privada como Tailscale, sin un intermediario de Osuki. La vinculación envía el nombre de dispositivo “Muqun Desktop” y un identificador de solicitud generado en tu ordenador; el Gateway devuelve un token de acceso y, con cifrado de transporte, una clave de dispositivo. Desktop los guarda en un archivo de su carpeta de datos que solo tu cuenta de usuario puede leer. Las sesiones, instrucciones, adjuntos, entradas y salidas del terminal, ajustes de agentes y resultados de herramientas circulan entre Desktop y esos Gateway del mismo modo que con la aplicación, y los agentes pueden enviar contenido a sus proveedores como se explica arriba.",
+          "En tu ordenador, Desktop guarda: tus preferencias; la disposición de las ventanas, los borradores de mensajes, los modelos y carpetas recientes, las sesiones fijadas y la lista de pestañas de terminal que abrió (identificador, ordenador, carpeta y título de cada pestaña); un registro de sus últimos 200 eventos de la aplicación (la acción, su resultado, versiones y tiempos) para Ajustes → Diagnóstico; y una caché de las imágenes y archivos que ha mostrado, incluidos los obtenidos de tus otros ordenadores, y de las vistas previas de temas. Permanecen hasta que los borres en Ajustes → Almacenamiento o elimines las carpetas de Desktop. Los terminales en sí y su salida los conserva el Gateway, no Desktop.",
+          "Un archivo o imagen que está en otro ordenador vinculado solo se obtiene del Gateway de ese ordenador cuando una sesión hace referencia a él, hasta 25 MiB. Desktop consulta solo los ordenadores en los que trabajó la sesión, salvo que elijas buscar en los demás.",
+          "Desktop contacta por sí mismo con muqun.dev: para comprobar su canal de versiones al iniciarse, cada seis horas mientras se ejecuta y cuando abres Ajustes → Acerca de; para descargar una actualización de Desktop o del Gateway, o el Gateway en el primer inicio, después de que lo elijas, comprobando cada descarga con su suma de verificación SHA-256 publicada; y para listar, previsualizar y descargar temas de la galería de temas. Estas solicitudes indican el canal de versiones o el tema solicitado, y las de temas incluyen la versión de Desktop. Cloudflare las atiende y procesa direcciones IP y metadatos de solicitud. Importar un tema desde un enlace contacta con el servidor de ese enlace. Instalar el entorno de ejecución Bun para complementos lo descarga de GitHub, e instalar un complemento lo obtiene de la fuente que indiques.",
+          "Desktop no tiene telemetría, analíticas ni informes de fallos y no sube sus diagnósticos; “Copiar diagnóstico” solo los pone en tu portapapeles. Las notificaciones las muestra tu sistema en el mismo ordenador; no se usa ningún servicio push.",
+          "La entrada de voz de Desktop graba con tu micrófono solo mientras dictas y envía el audio directamente al servicio de transcripción que configures, con su clave API. Desktop guarda esa clave en el servicio de secretos del sistema en Linux y, en los demás sistemas, incluido macOS, en un archivo que solo tu cuenta de usuario puede leer.",
+          "Los complementos son programas que eliges instalar. Se ejecutan con los permisos de tu cuenta de usuario, y un panel de complemento puede recibir tu idioma, sistema operativo, versión de Desktop, tema y la carpeta del proyecto actual. El panel Navegador carga los sitios que abras en él, en una sesión de navegación privada.",
+          "En macOS, Desktop solo pide el micrófono para la entrada de voz. El terminal del Gateway aparece como “Muqun Terminal”: macOS pregunta una vez por cada lugar antes de que un comando pueda abrir tu carpeta Documentos, Escritorio o Descargas o un disco externo, y puedes responder en Ajustes → Ordenadores de Desktop o más tarde en Ajustes del Sistema → Privacidad y seguridad.",
+        ],
+      },
+      {
         title: "Conservación, eliminación y tus opciones",
         paragraphs: [
           "Elimina los Gateway y servidores SSH guardados y borra la configuración de voz para quitar sus registros de conexión. Ajustes → Almacenamiento borra las cachés de imágenes y copias temporales admitidas, pero no todos los datos, registros de agentes, credenciales o temas instalados. Gestiona los temas en la biblioteca. Las preferencias y registros locales permanecen hasta cambiarlos o borrarlos mediante la función correspondiente o los controles de datos de la aplicación. No dependas solo de desinstalar para borrar credenciales seguras de iOS.",
@@ -561,76 +665,89 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
   },
   pt: {
     intro:
-      "Esta política abrange a aplicação móvel Muqun e o site. O Muqun liga-se a um Gateway que controlas. Não há conta Muqun, publicidade ou rastreio publicitário. Os serviços opcionais de IA e voz tratam dados conforme descrito abaixo.",
+      "Esta política abrange o aplicativo móvel Muqun, o Muqun Desktop e o site. O Muqun se conecta a um Gateway que você controla. Não há conta Muqun, publicidade nem rastreamento publicitário. Os serviços opcionais de IA e voz tratam dados conforme descrito abaixo.",
     sections: [
       {
-        title: "Dados no teu dispositivo",
+        title: "Dados no seu dispositivo",
         paragraphs: [
-          "O Muqun guarda nomes, endereços, dados de emparelhamento e credenciais dos Gateway; ligações SSH configuradas e credenciais; preferências e comandos rápidos; informações de agentes e projetos, listas de sessões e registos de tarefas; temas, tipos de letra e recursos descarregados. Durante a utilização, conversas e conteúdo do terminal também ficam em memória. Ficheiros, imagens e gravações podem gerar cópias locais temporárias.",
-          "As credenciais de Gateway e SSH são cifradas no armazenamento seguro do sistema operativo. As definições de voz, incluindo a chave API, também usam esse armazenamento, com acesso limitado ao dispositivo no iOS. Outras preferências, registos e ficheiros usam armazenamento normal da aplicação; as cópias de segurança dependem do sistema. Nem todos são protegidos ou eliminados da mesma forma que as credenciais.",
+          "O Muqun guarda nomes, endereços, dados de pareamento e credenciais dos Gateways; conexões SSH configuradas e credenciais; preferências e comandos rápidos; informações de agentes e projetos, listas de sessões e registros de tarefas; temas, fontes e recursos baixados. Durante o uso, conversas e conteúdo do terminal também ficam na memória. Arquivos, imagens e gravações podem gerar cópias locais temporárias.",
+          "As credenciais de Gateway e SSH são criptografadas no armazenamento seguro do sistema operacional. As configurações de voz, incluindo a chave de API, também usam esse armazenamento, com acesso limitado ao dispositivo no iOS. Outras preferências, registros e arquivos usam o armazenamento comum do aplicativo; os backups dependem do sistema. Nem todos são protegidos ou excluídos da mesma forma que as credenciais.",
         ],
       },
       {
-        title: "O teu Gateway, agentes e fornecedores de IA",
+        title: "Seu Gateway, agentes e provedores de IA",
         paragraphs: [
-          "As ligações do terminal e dos agentes vão para o Gateway emparelhado, sem retransmissão da Osuki. O Gateway recebe credenciais, identificadores de espaço e sessão, comandos, instruções, anexos e outros conteúdos necessários às tuas ações, e devolve saídas do terminal, conversas e resultados de ferramentas. Se usares SSH, o servidor SSH configurado também trata a ligação.",
-          "Um agente no computador pode enviar instruções, ficheiros, código, contexto de conversa e resultados de ferramentas ao fornecedor de modelos de IA configurado ou a outros serviços ligados. Os destinatários dependem da configuração do Gateway e do agente; o software do agente não é necessariamente o fornecedor final. Consulta as condições de privacidade e conservação antes de partilhares informação pessoal ou confidencial. Usa HTTPS ou uma rede privada cifrada de confiança, como Tailscale. HTTP por si só não cifra o tráfego.",
-          "O emparelhamento envia ao Gateway o nome do dispositivo e um identificador de instalação gerado localmente. Com a cifra de transporte Gateway ativa, chaves por dispositivo protegem pedidos e respostas suportados entre aplicação e Gateway; este continua a ler o conteúdo. O operador pode desativá-la e emparelhamentos antigos podem não a ter. Não protege as ligações seguintes a serviços de IA ou voz. No emparelhamento por endereço manual, o código enviado não é protegido pela cifra baseada nesse código; usa HTTPS ou uma ligação cifrada de confiança como SSH ou Tailscale.",
-          "Quando suportado, abrir os detalhes da conta do agente ou atualizar limites pede ao Gateway uma imagem do uso da conta configurada no computador. A aplicação mostra uso, limites, reposições, plano ou créditos reportados, sem pedir credenciais de início de sessão do fornecedor para esta função. São imagens de toda a conta que o Gateway pode guardar brevemente em cache, não registos completos de faturação.",
+          "As conexões do terminal e dos agentes vão para o Gateway pareado, sem retransmissão da Osuki. O Gateway recebe credenciais, identificadores de espaço e sessão, comandos, instruções, anexos e outros conteúdos necessários às suas ações, e devolve saídas do terminal, conversas e resultados de ferramentas. Se você usar SSH, o servidor SSH configurado também trata a conexão.",
+          "Um agente no computador pode enviar instruções, arquivos, código, contexto de conversa e resultados de ferramentas ao provedor de modelos de IA configurado ou a outros serviços conectados. Os destinatários dependem da configuração do Gateway e do agente; o software do agente não é necessariamente o provedor final. Consulte as condições de privacidade e retenção antes de compartilhar informações pessoais ou confidenciais. Use HTTPS ou uma rede privada criptografada de confiança, como Tailscale. HTTP por si só não criptografa o tráfego.",
+          "O pareamento envia ao Gateway o nome do dispositivo e um identificador de instalação gerado localmente. Com a criptografia de transporte do Gateway ativada, chaves por dispositivo protegem solicitações e respostas compatíveis entre o aplicativo e o Gateway; este continua podendo ler o conteúdo. O operador pode desativá-la, e pareamentos antigos podem não tê-la. Ela não protege as conexões seguintes a serviços de IA ou voz. No pareamento por endereço manual, o código enviado não é protegido pela criptografia baseada nesse código; use HTTPS ou uma conexão criptografada de confiança, como SSH ou Tailscale.",
+          "Quando houver suporte, abrir os detalhes da conta do agente ou atualizar limites pede ao Gateway um instantâneo do uso da conta configurada no computador. O aplicativo mostra uso, limites, redefinições, plano ou créditos informados, sem pedir credenciais de login do provedor para esta função. São instantâneos de toda a conta que o Gateway pode manter brevemente em cache, não registros completos de faturamento.",
         ],
       },
       {
-        title: "Câmara, fotografias e ficheiros",
+        title: "Câmera, fotos e arquivos",
         paragraphs: [
-          "Ao ler o QR de emparelhamento, as imagens são processadas no dispositivo e não são guardadas nem enviadas. Também podes introduzir o endereço do Gateway manualmente.",
-          "Tirar uma fotografia para anexar ou escolher fotografias e ficheiros funciona de outra forma: após a seleção, o Muqun começa a enviá-los ao Gateway escolhido antes de enviares a mensagem. São incluídos conteúdo, nome e tipo do ficheiro. Remover um anexo do rascunho não recupera um envio já recebido. Ao enviar a mensagem, o agente pode usar o anexo e transmiti-lo aos fornecedores configurados.",
-          "Ver imagens de conversas pode carregar miniaturas, pré-visualizações ou originais do Gateway. Abrir ou guardar uma imagem pode descarregar o original conforme o suporte do Gateway; imagens escolhidas para envio também podem ser redimensionadas. Imagens mostradas ou decifradas podem ficar em memória, caches ou ficheiros temporários: cifrar o transporte não exclui cópias locais. Guardar em Fotografias, Ficheiros ou num destino de partilha cria uma cópia fora da cache da aplicação, que deves gerir nesse local.",
+          "Ao ler o QR de pareamento, as imagens são processadas no dispositivo e não são salvas nem enviadas. Você também pode inserir o endereço do Gateway manualmente.",
+          "Tirar uma foto para anexar ou escolher fotos e arquivos funciona de outra forma: após a seleção, o Muqun começa a enviá-los ao Gateway escolhido antes de você enviar a mensagem. São incluídos conteúdo, nome e tipo do arquivo. Remover um anexo do rascunho não recupera um envio já recebido. Ao enviar a mensagem, o agente pode usar o anexo e transmiti-lo aos provedores configurados.",
+          "Ver imagens de conversas pode carregar miniaturas, pré-visualizações ou originais do Gateway. Abrir ou salvar uma imagem pode baixar o original conforme o suporte do Gateway; imagens escolhidas para envio também podem ser redimensionadas. Imagens exibidas ou descriptografadas podem ficar na memória, em caches ou em arquivos temporários: criptografar o transporte não exclui cópias locais. Salvar em Fotos, Arquivos ou em um destino de compartilhamento cria uma cópia fora do cache do aplicativo, que você deve gerenciar nesse local.",
         ],
       },
       {
         title: "Transcrição de voz opcional",
         paragraphs: [
-          "O áudio só é enviado quando configuras um serviço de transcrição nas Definições e usas ativamente a entrada de voz com permissão de microfone. As predefinições apontam para a OpenAI; podes escolher um serviço próprio compatível. No modo ficheiro, a gravação temporária é enviada diretamente ao serviço quando terminas de gravar. No modo em tempo real, o áudio é transmitido diretamente durante a gravação. Modelo, idioma e chave API são incluídos conforme a configuração. A ligação não passa pelo Gateway nem por retransmissão da Osuki.",
-          "A transcrição é colocada no rascunho para edição antes do envio. O áudio já foi partilhado nessa altura. Cancelar interrompe novas gravações e pedidos, mas não recupera áudio transmitido. O Muqun tenta apagar a gravação temporária ao concluir ou cancelar; uma limpeza interrompida pode deixar uma cópia local. Podes deixar de usar a voz, apagar a configuração ou revogar a permissão do microfone no sistema. A conservação e eliminação pelo fornecedor seguem as suas condições.",
+          "O áudio só é enviado quando você configura um serviço de transcrição nas Configurações e usa ativamente a entrada de voz com permissão de microfone. As predefinições apontam para a OpenAI; você pode escolher um serviço próprio compatível. No modo arquivo, a gravação temporária é enviada diretamente ao serviço quando você termina de gravar. No modo em tempo real, o áudio é transmitido diretamente durante a gravação. Modelo, idioma e chave de API são incluídos conforme a configuração. A conexão não passa pelo Gateway nem por retransmissão da Osuki.",
+          "A transcrição é colocada no rascunho para edição antes do envio. O áudio já foi compartilhado nesse momento. Cancelar interrompe novas gravações e solicitações, mas não recupera áudio transmitido. O Muqun tenta apagar a gravação temporária ao concluir ou cancelar; uma limpeza interrompida pode deixar uma cópia local. Você pode deixar de usar a voz, apagar a configuração ou revogar a permissão do microfone no sistema. A retenção e a exclusão pelo provedor seguem as condições dele.",
         ],
       },
       {
-        title: "Bloqueio da aplicação",
+        title: "Bloqueio do aplicativo",
         paragraphs: [
-          "Quando o bloqueio está ativo, o sistema operativo efetua a autenticação biométrica ou por código. O Muqun recebe o resultado, não os dados biométricos nem o código.",
+          "Quando o bloqueio está ativado, o sistema operacional faz a autenticação biométrica ou por código. O Muqun recebe o resultado, não os dados biométricos nem o código.",
         ],
       },
       {
         title: "Notificações opcionais",
         paragraphs: [
-          "Ao ativar notificações, o Muqun regista um token push Expo e envia-o ao Gateway com o nome do dispositivo, plataforma e idioma. Expo e os serviços push da Apple ou Google tratam o token, conteúdo e metadados de entrega. O conteúdo gerado pelo Gateway pode incluir informação de espaços ou tarefas. Desativar tenta remover o token do Gateway e cancela o registo push da aplicação; um Gateway inacessível pode manter o registo. Também podes desativar notificações no sistema.",
+          "Ao ativar notificações, o Muqun registra um token push Expo e o envia ao Gateway com o nome do dispositivo, plataforma e idioma. A Expo e os serviços push da Apple ou do Google tratam o token, o conteúdo e os metadados de entrega. O conteúdo gerado pelo Gateway pode incluir informações de espaços ou tarefas. Desativar tenta remover o token do Gateway e cancela o registro push do aplicativo; um Gateway inacessível pode manter o registro. Você também pode desativar notificações no sistema.",
         ],
       },
       {
-        title: "Atualizações, temas e pedidos web",
+        title: "Atualizações, temas e solicitações web",
         paragraphs: [
-          "As versões com atualizações online contactam updates.muqun.dev para verificar e descarregar atualizações e notas. Os pedidos incluem informação técnica como plataforma, canal, compatibilidade da compilação e identificadores de versão; os pedidos de notas incluem o idioma escolhido. A identificação de compatibilidade descreve a compilação, não uma impressão digital biométrica. A Cloudflare aloja esta infraestrutura e o site e pode tratar endereços IP e metadados necessários aos pedidos.",
-          "Explorar ou importar temas e recursos remotos contacta muqun.dev, GitHub ou a fonte escolhida. Esses servidores recebem o endereço pedido e metadados normais de ligação. Os recursos são guardados localmente. O site guarda a preferência de aparência no armazenamento local do navegador; podes apagá-la com os dados do site. Estes pedidos são separados das ligações do terminal e agentes.",
+          "As versões com atualizações online se conectam a updates.muqun.dev para verificar e baixar atualizações e notas. As solicitações incluem informações técnicas como plataforma, canal, compatibilidade da compilação e identificadores de versão; as solicitações de notas incluem o idioma escolhido. A identificação de compatibilidade descreve a compilação, não uma impressão digital biométrica. A Cloudflare hospeda esta infraestrutura e o site e pode tratar endereços IP e metadados necessários às solicitações.",
+          "Explorar ou importar temas e recursos remotos se conecta a muqun.dev, GitHub ou à fonte escolhida. Esses servidores recebem o endereço solicitado e metadados comuns de conexão. Os recursos são salvos localmente. O site guarda a preferência de aparência no armazenamento local do navegador; você pode apagá-la com os dados do site. Essas solicitações são separadas das conexões do terminal e dos agentes.",
         ],
       },
       {
-        title: "Conservação, eliminação e escolhas",
+        title: "Muqun Desktop",
         paragraphs: [
-          "Remove os Gateway e servidores SSH guardados e apaga a configuração de voz para eliminar os respetivos registos de ligação. Definições → Armazenamento limpa caches de imagens e cópias temporárias suportadas, mas não todos os dados, registos de agentes, credenciais ou temas instalados. Gere os temas na biblioteca. Preferências e registos locais ficam até serem alterados ou apagados pela função correspondente ou pelos controlos de dados da aplicação. Não dependas apenas da desinstalação para remover credenciais seguras do iOS.",
-          "Apagar registos ou caches locais ou desinstalar não elimina dados do Gateway, agente ou fornecedores de IA, transcrição ou notificações. Pedidos suportados de eliminação de sessões são enviados ao Gateway, sem garantir a eliminação nos fornecedores ou cópias de segurança. Gere ficheiros remotos, históricos e acesso com o operador do Gateway e solicita a eliminação conforme as políticas dos fornecedores. Revoga tokens e chaves API na origem para os invalidar. O Muqun não define nem garante os prazos de conservação desses serviços.",
+          "O Muqun Desktop funciona por meio do Gateway do seu computador e dos Gateways dos computadores que você parear com ele. Ele se conecta a eles diretamente, pela sua própria rede ou por uma rede privada como Tailscale, sem retransmissão da Osuki. O pareamento envia o nome de dispositivo “Muqun Desktop” e um identificador de solicitação gerado no seu computador; o Gateway devolve um token de acesso e, com a criptografia de transporte, uma chave de dispositivo. O Desktop guarda esses dados em um arquivo na pasta de dados dele que só a sua conta de usuário pode ler. Sessões, instruções, anexos, entrada e saída do terminal, configurações de agentes e resultados de ferramentas trafegam entre o Desktop e esses Gateways da mesma forma que no aplicativo, e os agentes podem enviar conteúdo aos provedores deles conforme descrito acima.",
+          "No seu computador, o Desktop guarda: suas preferências; o layout das janelas, rascunhos de mensagens, modelos e pastas recentes, sessões fixadas e a lista de abas de terminal que ele abriu (identificador, computador, pasta e título de cada aba); um registro dos últimos 200 eventos do aplicativo (a ação, o resultado, versões e horários) para Configurações → Diagnóstico; e um cache das imagens e arquivos que ele exibiu, incluindo os obtidos dos seus outros computadores, e das pré-visualizações de temas. Esses dados permanecem até você limpá-los em Configurações → Armazenamento ou remover as pastas do Desktop. Os terminais em si e a saída deles ficam no Gateway, não no Desktop.",
+          "Um arquivo ou imagem que está em outro computador pareado só é obtido do Gateway desse computador quando uma sessão faz referência a ele, até 25 MiB. O Desktop consulta apenas os computadores em que a sessão trabalhou, a menos que você opte por procurar nos outros.",
+          "O próprio Desktop se conecta a muqun.dev: para verificar seu canal de versões ao iniciar, a cada seis horas enquanto está em execução e quando você abre Configurações → Sobre; para baixar uma atualização do Desktop ou do Gateway, ou o Gateway na primeira execução, depois que você optar por isso, conferindo cada download com a soma de verificação SHA-256 publicada; e para listar, pré-visualizar e baixar temas da galeria de temas. Essas solicitações indicam o canal de versões ou o tema solicitado, e as solicitações de temas levam a versão do Desktop. A Cloudflare atende essas solicitações e trata endereços IP e metadados de solicitação. Importar um tema de um link se conecta ao host desse link. Instalar o runtime Bun para plugins o baixa do GitHub, e instalar um plugin o obtém da fonte que você indicar.",
+          "O Desktop não tem telemetria, análises nem relatórios de falhas e não envia seus diagnósticos; “Copiar diagnóstico” apenas os coloca na sua área de transferência. As notificações são exibidas pelo seu sistema no mesmo computador; nenhum serviço push é usado.",
+          "A entrada de voz do Desktop grava do seu microfone apenas enquanto você dita e envia o áudio diretamente ao serviço de transcrição que você configurar, com a chave de API dele. O Desktop guarda essa chave no serviço de segredos do sistema no Linux e, nos demais sistemas, incluindo o macOS, em um arquivo que só a sua conta de usuário pode ler.",
+          "Plugins são programas que você escolhe instalar. Eles são executados com as permissões da sua conta de usuário, e um painel de plugin pode receber seu idioma, sistema operacional, versão do Desktop, tema e a pasta do projeto atual. O painel Navegador carrega os sites que você abre nele, em uma sessão de navegação privada.",
+          "No macOS, o Desktop pede o microfone apenas para a entrada de voz. O terminal do Gateway aparece como “Muqun Terminal”: o macOS pergunta uma vez para cada local antes que um comando possa abrir sua pasta Documentos, Mesa ou Downloads ou um disco externo, e você pode responder em Configurações → Computadores do Desktop ou depois em Ajustes do Sistema → Privacidade e Segurança.",
         ],
       },
       {
-        title: "Apoio, alterações e contacto",
+        title: "Retenção, exclusão e escolhas",
         paragraphs: [
-          "Se contactares a Osuki, usamos as informações fornecidas para responder. Não envies tokens, código privado ou registos sem ocultar dados sensíveis. Podemos rever esta política quando mudam funcionalidades ou serviços; a data está acima. Para questões de privacidade, contacta:",
+          "Remova os Gateways e servidores SSH salvos e apague a configuração de voz para excluir os respectivos registros de conexão. Configurações → Armazenamento limpa caches de imagens e cópias temporárias compatíveis, mas não todos os dados, registros de agentes, credenciais ou temas instalados. Gerencie os temas na biblioteca. Preferências e registros locais permanecem até serem alterados ou apagados pela função correspondente ou pelos controles de dados do aplicativo. Não dependa apenas da desinstalação para remover credenciais seguras do iOS.",
+          "Apagar registros ou caches locais ou desinstalar não exclui dados do Gateway, do agente ou dos provedores de IA, transcrição ou notificações. Solicitações compatíveis de exclusão de sessões são enviadas ao Gateway, sem garantir a exclusão nos provedores ou nos backups. Gerencie arquivos remotos, históricos e acesso com o operador do Gateway e solicite a exclusão conforme as políticas dos provedores. Revogue tokens e chaves de API na origem para invalidá-los. O Muqun não define nem garante os prazos de retenção desses serviços.",
+        ],
+      },
+      {
+        title: "Suporte, alterações e contato",
+        paragraphs: [
+          "Se você entrar em contato com a Osuki, usamos as informações fornecidas para responder. Não envie tokens, código privado ou registros sem ocultar dados sensíveis. Podemos revisar esta política quando funcionalidades ou serviços mudarem; a data está acima. Para questões de privacidade, entre em contato:",
         ],
       },
     ],
   },
   ru: {
     intro:
-      "Эта политика распространяется на мобильное приложение Muqun и сайт. Muqun подключается к Gateway под вашим управлением. В приложении нет аккаунта Muqun, рекламы и рекламного отслеживания. Необязательные сервисы ИИ и распознавания речи обрабатывают данные, как описано ниже.",
+      "Эта политика распространяется на мобильное приложение Muqun, Muqun Desktop и сайт. Muqun подключается к Gateway под вашим управлением. В приложении нет аккаунта Muqun, рекламы и рекламного отслеживания. Необязательные сервисы ИИ и распознавания речи обрабатывают данные, как описано ниже.",
     sections: [
       {
         title: "Данные на устройстве",
@@ -683,6 +800,19 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
         ],
       },
       {
+        title: "Muqun Desktop",
+        paragraphs: [
+          "Muqun Desktop работает через Gateway на вашем компьютере и Gateway компьютеров, сопряжённых с ним. Он подключается к ним напрямую — через вашу собственную сеть или частную сеть, например Tailscale, — без ретрансляции Osuki. При сопряжении передаются имя устройства “Muqun Desktop” и идентификатор запроса, созданный на вашем компьютере; Gateway возвращает токен доступа и, при шифровании транспорта, ключ устройства. Desktop хранит их в файле в своей папке данных, который может читать только ваша учётная запись. Сессии, запросы, вложения, ввод и вывод терминала, настройки агентов и результаты инструментов передаются между Desktop и этими Gateway так же, как для приложения, а агенты могут отправлять содержимое своим поставщикам, как описано выше.",
+          "На вашем компьютере Desktop хранит: ваши настройки; расположение окон, черновики сообщений, недавние модели и папки, закреплённые сессии и список открытых им вкладок терминала (идентификатор, компьютер, папка и заголовок каждой вкладки); журнал последних 200 событий приложения (действие, его результат, версии и время) для раздела Настройки → Диагностика; а также кеш показанных им изображений и файлов, включая полученные с других ваших компьютеров, и превью тем. Эти данные хранятся, пока вы не очистите их в разделе Настройки → Хранилище или не удалите папки Desktop. Сами терминалы и их вывод хранит Gateway, а не Desktop.",
+          "Файл или изображение, находящиеся на другом сопряжённом компьютере, загружаются с Gateway этого компьютера только тогда, когда на них ссылается сессия, и размером не более 25 MiB. Desktop обращается только к компьютерам, на которых работала сессия, если вы не решите искать и на остальных.",
+          "Desktop сам обращается к muqun.dev: чтобы проверить свой канал выпусков при запуске, каждые шесть часов во время работы и при открытии раздела Настройки → О приложении; чтобы после вашего выбора загрузить обновление Desktop или Gateway либо Gateway при первом запуске, сверяя каждую загрузку с опубликованной контрольной суммой SHA-256; а также чтобы получать список тем из галереи тем, их предпросмотр и загружать их. В этих запросах указывается запрошенный канал выпусков или тема, а запросы тем содержат версию Desktop. Их обслуживает Cloudflare, обрабатывая IP-адреса и метаданные запросов. Импорт темы по ссылке обращается к хосту из этой ссылки. Установка среды выполнения Bun для плагинов загружает её с GitHub, а установка плагина получает его из указанного вами источника.",
+          "В Desktop нет телеметрии, аналитики и отчётов о сбоях, и он не выгружает свою диагностику; «Копировать диагностику» лишь помещает её в ваш буфер обмена. Уведомления показывает ваша система на том же компьютере; push-сервисы не используются.",
+          "Голосовой ввод в Desktop записывает с микрофона только во время диктовки и отправляет аудио напрямую настроенному вами сервису распознавания вместе с его API-ключом. Desktop хранит этот ключ в системной службе секретов в Linux, а в остальных системах, включая macOS, — в файле, который может читать только ваша учётная запись.",
+          "Плагины — это программы, которые вы сами решаете установить. Они работают с правами вашей учётной записи, а панель плагина может получать ваш язык, операционную систему, версию Desktop, тему и текущую папку проекта. Панель «Браузер» загружает сайты, которые вы в ней открываете, в приватном сеансе просмотра.",
+          "В macOS Desktop запрашивает доступ к микрофону только для голосового ввода. Терминал Gateway отображается как “Muqun Terminal”: macOS спрашивает один раз для каждого места, прежде чем команда сможет открыть вашу папку «Документы», «Рабочий стол» или «Загрузки» либо внешний диск, и вы можете ответить в разделе Настройки → Компьютеры в Desktop или позже в разделе Системные настройки → Конфиденциальность и безопасность.",
+        ],
+      },
+      {
         title: "Хранение, удаление и ваш выбор",
         paragraphs: [
           "Удалите сохранённые Gateway и SSH-серверы в приложении и очистите настройки голоса, чтобы удалить соответствующие записи соединений. Настройки → Хранилище очищает поддерживаемые кеши изображений и временные копии, но не все данные, записи агентов, учётные данные или установленные темы. Темами можно управлять в библиотеке. Локальные настройки и записи остаются до изменения или удаления соответствующей функцией либо средствами управления данными приложения. Не полагайтесь только на удаление приложения для очистки защищённых учётных данных iOS.",
@@ -699,7 +829,7 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
   },
   vi: {
     intro:
-      "Chính sách này áp dụng cho ứng dụng di động Muqun và trang web. Muqun kết nối với Gateway do bạn quản lý. Không có tài khoản Muqun, quảng cáo hay theo dõi quảng cáo. Các dịch vụ AI và giọng nói tùy chọn xử lý dữ liệu như mô tả dưới đây.",
+      "Chính sách này áp dụng cho ứng dụng di động Muqun, Muqun Desktop và trang web. Muqun kết nối với Gateway do bạn quản lý. Không có tài khoản Muqun, quảng cáo hay theo dõi quảng cáo. Các dịch vụ AI và giọng nói tùy chọn xử lý dữ liệu như mô tả dưới đây.",
     sections: [
       {
         title: "Dữ liệu trên thiết bị",
@@ -752,6 +882,19 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
         ],
       },
       {
+        title: "Muqun Desktop",
+        paragraphs: [
+          "Muqun Desktop hoạt động thông qua Gateway trên máy tính của bạn và Gateway của các máy tính bạn ghép nối với nó. Desktop kết nối trực tiếp tới các Gateway này, qua mạng của chính bạn hoặc mạng riêng như Tailscale, không qua máy chủ chuyển tiếp Osuki. Ghép nối gửi tên thiết bị “Muqun Desktop” và mã yêu cầu được tạo trên máy tính của bạn; Gateway trả về token truy cập và, khi có mã hóa truyền tải, một khóa thiết bị. Desktop lưu các thông tin này trong một tệp thuộc thư mục dữ liệu của nó mà chỉ tài khoản người dùng của bạn đọc được. Phiên, lời nhắc, tệp đính kèm, đầu vào và đầu ra terminal, cài đặt tác nhân và kết quả công cụ được truyền giữa Desktop và các Gateway đó giống như với ứng dụng, và tác nhân có thể gửi nội dung tới nhà cung cấp của chúng như mô tả ở trên.",
+          "Trên máy tính của bạn, Desktop lưu: tùy chọn của bạn; bố cục cửa sổ, bản nháp tin nhắn, mô hình và thư mục gần đây, phiên đã ghim và danh sách thẻ terminal mà nó đã mở (mã, máy tính, thư mục và tiêu đề của từng thẻ); bản ghi 200 sự kiện ứng dụng gần nhất (thao tác, kết quả, phiên bản và thời gian) cho Cài đặt → Chẩn đoán; và bộ đệm của các ảnh và tệp đã hiển thị, kể cả những tệp lấy từ các máy tính khác của bạn, cùng bản xem trước giao diện. Chúng được giữ tới khi bạn xóa trong Cài đặt → Bộ nhớ hoặc xóa các thư mục của Desktop. Bản thân các terminal và đầu ra của chúng do Gateway lưu giữ, không phải Desktop.",
+          "Tệp hoặc ảnh nằm trên một máy tính khác đã ghép nối chỉ được lấy từ Gateway của máy đó khi một phiên tham chiếu tới nó, tối đa 25 MiB. Desktop chỉ hỏi các máy tính mà phiên đã làm việc trên đó, trừ khi bạn chọn tìm trên các máy khác.",
+          "Bản thân Desktop kết nối muqun.dev: để kiểm tra kênh phát hành khi khởi động, sáu giờ một lần trong lúc chạy và khi bạn mở Cài đặt → Giới thiệu; để tải xuống bản cập nhật Desktop hoặc Gateway, hoặc tải Gateway khi khởi chạy lần đầu, sau khi bạn chọn làm vậy, đối chiếu từng bản tải với tổng kiểm tra SHA-256 đã công bố; và để liệt kê, xem trước và tải giao diện từ thư viện giao diện. Các yêu cầu này nêu kênh phát hành hoặc giao diện được yêu cầu, và yêu cầu giao diện kèm phiên bản Desktop. Cloudflare phục vụ các yêu cầu này và xử lý địa chỉ IP cùng siêu dữ liệu yêu cầu. Nhập giao diện từ một liên kết sẽ kết nối tới máy chủ trong liên kết đó. Việc cài môi trường chạy Bun cho plugin sẽ tải nó từ GitHub, và việc cài một plugin sẽ lấy nó từ nguồn bạn chỉ định.",
+          "Desktop không có đo từ xa, phân tích hay báo cáo sự cố và không tải lên thông tin chẩn đoán; “Sao chép thông tin chẩn đoán” chỉ đưa chúng vào bộ nhớ tạm của bạn. Thông báo do hệ thống của bạn hiển thị trên cùng máy tính; không dùng dịch vụ đẩy nào.",
+          "Nhập giọng nói trong Desktop chỉ ghi âm từ micro khi bạn đọc chính tả và gửi âm thanh trực tiếp tới dịch vụ chuyển giọng nói bạn cấu hình, cùng khóa API của dịch vụ đó. Desktop lưu khóa này trong dịch vụ bí mật của hệ thống trên Linux, còn trên các hệ thống khác, kể cả macOS, thì trong một tệp chỉ tài khoản người dùng của bạn đọc được.",
+          "Plugin là chương trình bạn chọn cài. Chúng chạy với quyền của tài khoản người dùng của bạn, và bảng plugin có thể nhận ngôn ngữ, hệ điều hành, phiên bản Desktop, giao diện và thư mục dự án hiện tại của bạn. Bảng Trình duyệt tải các trang bạn mở trong đó, trong một phiên duyệt web riêng tư.",
+          "Trên macOS, Desktop chỉ xin dùng micro cho nhập giọng nói. Terminal của Gateway hiển thị là “Muqun Terminal”: macOS hỏi một lần cho mỗi vị trí trước khi một lệnh có thể mở thư mục Tài liệu, Màn hình nền hoặc Tải về của bạn hay một ổ đĩa ngoài, và bạn có thể trả lời trong Cài đặt → Máy tính của Desktop hoặc sau này trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật.",
+        ],
+      },
+      {
         title: "Lưu giữ, xóa và lựa chọn của bạn",
         paragraphs: [
           "Xóa Gateway và máy chủ SSH đã lưu trong ứng dụng, đồng thời xóa cấu hình giọng nói để bỏ các bản ghi kết nối tương ứng. Cài đặt → Bộ nhớ có thể xóa bộ đệm ảnh và bản sao tạm được hỗ trợ, nhưng không xóa mọi dữ liệu, bản ghi tác nhân, thông tin xác thực hay giao diện đã cài. Quản lý giao diện trong thư viện. Tùy chọn và bản ghi cục bộ còn tới khi được đổi hoặc xóa bằng chức năng tương ứng hoặc công cụ quản lý dữ liệu ứng dụng. Không chỉ dựa vào gỡ cài đặt để xóa thông tin xác thực an toàn trên iOS.",
@@ -768,7 +911,7 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
   },
   th: {
     intro:
-      "นโยบายนี้ครอบคลุมแอปมือถือ Muqun และเว็บไซต์ Muqun เชื่อมต่อกับ Gateway ที่คุณดูแลเอง ไม่มีบัญชี Muqun โฆษณา หรือการติดตามเพื่อโฆษณา บริการ AI และเสียงที่เลือกใช้จะประมวลผลข้อมูลตามที่อธิบายด้านล่าง",
+      "นโยบายนี้ครอบคลุมแอปมือถือ Muqun, Muqun Desktop และเว็บไซต์ Muqun เชื่อมต่อกับ Gateway ที่คุณดูแลเอง ไม่มีบัญชี Muqun โฆษณา หรือการติดตามเพื่อโฆษณา บริการ AI และเสียงที่เลือกใช้จะประมวลผลข้อมูลตามที่อธิบายด้านล่าง",
     sections: [
       {
         title: "ข้อมูลบนอุปกรณ์",
@@ -818,6 +961,19 @@ export const privacyTranslations: Record<SiteLocale, Policy> = {
         paragraphs: [
           "แอปรุ่นที่เปิดการอัปเดตออนไลน์ติดต่อ updates.muqun.dev เพื่อตรวจสอบและดาวน์โหลดอัปเดตกับบันทึกรุ่น คำขอมีข้อมูลทางเทคนิค เช่น แพลตฟอร์ม ช่องทางอัปเดต ความเข้ากันได้ของบิลด์ และตัวระบุรุ่น คำขอบันทึกรุ่นมีภาษาที่เลือกด้วย ตัวระบุความเข้ากันได้อธิบายบิลด์แอป ไม่ใช่ลายนิ้วมือชีวมิติ Cloudflare ให้บริการโครงสร้างพื้นฐานนี้และเว็บไซต์ และอาจประมวลผลที่อยู่ IP และข้อมูลกำกับคำขอที่จำเป็น",
           "การดูหรือนำเข้าธีมออนไลน์และทรัพยากรภายนอกติดต่อ muqun.dev, GitHub หรือแหล่งที่คุณเลือก โฮสต์เหล่านี้ได้รับที่อยู่ที่ขอและข้อมูลกำกับการเชื่อมต่อทั่วไป ไฟล์ดาวน์โหลดเก็บในอุปกรณ์ เว็บไซต์เก็บการตั้งค่ารูปลักษณ์ในพื้นที่เก็บข้อมูลของเบราว์เซอร์ คุณลบได้ด้วยการล้างข้อมูลเว็บไซต์ คำขอเหล่านี้แยกจากการเชื่อมต่อเทอร์มินัลและเอเจนต์",
+        ],
+      },
+      {
+        title: "Muqun Desktop",
+        paragraphs: [
+          "Muqun Desktop ทำงานผ่าน Gateway บนคอมพิวเตอร์ของคุณและ Gateway ของคอมพิวเตอร์ที่คุณจับคู่ไว้กับ Desktop โดยเชื่อมต่อกับ Gateway เหล่านั้นโดยตรงผ่านเครือข่ายของคุณเองหรือเครือข่ายส่วนตัว เช่น Tailscale โดยไม่ผ่านเซิร์ฟเวอร์ตัวกลางของ Osuki การจับคู่ส่งชื่ออุปกรณ์ “Muqun Desktop” และตัวระบุคำขอที่สร้างบนคอมพิวเตอร์ของคุณ Gateway จะส่งโทเค็นการเข้าถึงกลับมา และเมื่อใช้การเข้ารหัสการรับส่งจะส่งคีย์อุปกรณ์มาด้วย Desktop เก็บข้อมูลเหล่านี้ในไฟล์ภายในโฟลเดอร์ข้อมูลของตน ซึ่งมีเพียงบัญชีผู้ใช้ของคุณที่อ่านได้ เซสชัน พรอมป์ต์ ไฟล์แนบ อินพุตและเอาต์พุตของเทอร์มินัล การตั้งค่าเอเจนต์ และผลเครื่องมือส่งผ่านระหว่าง Desktop กับ Gateway เหล่านั้นแบบเดียวกับแอป และเอเจนต์อาจส่งเนื้อหาไปยังผู้ให้บริการของตนตามที่อธิบายข้างต้น",
+          "บนคอมพิวเตอร์ของคุณ Desktop เก็บสิ่งต่อไปนี้ ได้แก่ การตั้งค่าของคุณ เลย์เอาต์หน้าต่าง ร่างข้อความ โมเดลและโฟลเดอร์ล่าสุด เซสชันที่ปักหมุด และรายการแท็บเทอร์มินัลที่ Desktop เปิด (ตัวระบุ คอมพิวเตอร์ โฟลเดอร์ และชื่อของแต่ละแท็บ) บันทึกเหตุการณ์แอป 200 รายการล่าสุด (การกระทำ ผลลัพธ์ เวอร์ชัน และเวลา) สำหรับ การตั้งค่า → การวินิจฉัย และแคชของรูปภาพและไฟล์ที่เคยแสดง รวมถึงที่ดึงมาจากคอมพิวเตอร์เครื่องอื่นของคุณ และของภาพตัวอย่างธีม ข้อมูลเหล่านี้คงอยู่จนกว่าคุณจะล้างใน การตั้งค่า → พื้นที่เก็บข้อมูล หรือลบโฟลเดอร์ของ Desktop ตัวเทอร์มินัลเองและเอาต์พุตเก็บโดย Gateway ไม่ใช่ Desktop",
+          "ไฟล์หรือรูปภาพที่อยู่บนคอมพิวเตอร์อีกเครื่องที่จับคู่ไว้จะดึงจาก Gateway ของเครื่องนั้นเฉพาะเมื่อเซสชันอ้างถึง โดยมีขนาดไม่เกิน 25 MiB Desktop จะถามเฉพาะคอมพิวเตอร์ที่เซสชันเคยทำงานด้วย เว้นแต่คุณเลือกค้นหาในเครื่องอื่น",
+          "Desktop เองติดต่อ muqun.dev เพื่อตรวจสอบช่องทางการเผยแพร่เมื่อเริ่มทำงาน ทุกหกชั่วโมงระหว่างทำงาน และเมื่อคุณเปิด การตั้งค่า → เกี่ยวกับ เพื่อดาวน์โหลดอัปเดต Desktop หรือ Gateway หรือดาวน์โหลด Gateway เมื่อเปิดครั้งแรก หลังจากคุณเลือกให้ทำ โดยตรวจสอบการดาวน์โหลดแต่ละรายการกับ checksum SHA-256 ที่เผยแพร่ไว้ และเพื่อแสดงรายการ ดูตัวอย่าง และดาวน์โหลดธีมจากแกลเลอรีธีม คำขอเหล่านี้ระบุช่องทางการเผยแพร่หรือธีมที่ขอ และคำขอธีมมีเวอร์ชัน Desktop ด้วย Cloudflare ให้บริการคำขอเหล่านี้และประมวลผลที่อยู่ IP และข้อมูลกำกับคำขอ การนำเข้าธีมจากลิงก์จะติดต่อโฮสต์ในลิงก์นั้น การติดตั้งรันไทม์ Bun สำหรับปลั๊กอินจะดาวน์โหลดจาก GitHub และการติดตั้งปลั๊กอินจะดึงจากแหล่งที่คุณระบุ",
+          "Desktop ไม่มีเทเลเมทรี การวิเคราะห์ หรือการรายงานข้อขัดข้อง และไม่อัปโหลดข้อมูลการวินิจฉัย “คัดลอกข้อมูลการวินิจฉัย” เพียงนำข้อมูลไปไว้ในคลิปบอร์ดของคุณ การแจ้งเตือนแสดงโดยระบบของคุณบนคอมพิวเตอร์เครื่องเดียวกัน ไม่มีการใช้บริการ push",
+          "การป้อนเสียงใน Desktop บันทึกจากไมโครโฟนเฉพาะขณะที่คุณพูดป้อนข้อความ และส่งเสียงตรงไปยังบริการถอดเสียงที่คุณตั้งค่าไว้พร้อมคีย์ API ของบริการนั้น บน Linux Desktop เก็บคีย์นั้นในบริการเก็บความลับของระบบ ส่วนระบบอื่นรวมถึง macOS จะเก็บในไฟล์ที่มีเพียงบัญชีผู้ใช้ของคุณที่อ่านได้",
+          "ปลั๊กอินคือโปรแกรมที่คุณเลือกติดตั้ง ปลั๊กอินทำงานด้วยสิทธิ์ของบัญชีผู้ใช้ของคุณ และแผงปลั๊กอินอาจได้รับภาษา ระบบปฏิบัติการ เวอร์ชัน Desktop ธีม และโฟลเดอร์โครงการปัจจุบันของคุณ แผงเบราว์เซอร์โหลดเว็บไซต์ที่คุณเปิดในแผงนั้นภายในเซสชันการท่องเว็บแบบส่วนตัว",
+          "บน macOS Desktop ขอใช้ไมโครโฟนเฉพาะสำหรับการป้อนเสียง เทอร์มินัลของ Gateway จะปรากฏเป็น “Muqun Terminal” macOS จะถามหนึ่งครั้งสำหรับแต่ละตำแหน่งก่อนที่คำสั่งจะเปิดโฟลเดอร์เอกสาร เดสก์ท็อป หรือดาวน์โหลดของคุณ หรือดิสก์ภายนอกได้ และคุณตอบได้ที่ การตั้งค่า → คอมพิวเตอร์ ของ Desktop หรือภายหลังที่ การตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย",
         ],
       },
       {
