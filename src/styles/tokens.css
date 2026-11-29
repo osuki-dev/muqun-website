@@ -354,6 +354,16 @@
   --mq-term-fg: #d8e1ea;
 }
 
+/* Plex has no Han or Hangul: in these languages every headline -- including
+   the page-specific ones that read the token directly -- takes the body face,
+   so a Latin word in a CJK headline sets in the same face as its neighbours. */
+:root:lang(zh-CN),
+:root:lang(zh-TW),
+:root:lang(ja),
+:root:lang(ko) {
+  --mq-font-display: var(--mq-font-body);
+}
+
 /* ==========================================================================
    5. SURFACE OVERRIDES — the fourth measured rule, made automatic.
    ==========================================================================

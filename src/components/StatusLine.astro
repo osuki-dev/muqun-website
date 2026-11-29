@@ -36,7 +36,8 @@ const { items, label, class: className } = Astro.props;
 ---
 
 <nav class:list={['mq-statusline', className]} aria-label={label} data-statusline>
-  <ul class="mq-statusline__items">
+  <div class="mq-statusline__bar">
+  <ul class="mq-statusline__items" data-statusline-items>
     {
       items.map((item) => (
         <li>
@@ -47,6 +48,7 @@ const { items, label, class: className } = Astro.props;
       ))
     }
   </ul>
+  </div>
 </nav>
 
 <style>
@@ -63,12 +65,23 @@ const { items, label, class: className } = Astro.props;
     --mq-focus-offset: var(--mq-card);
   }
 
-  .mq-statusline__items {
+  /* The bar's surface; the list inside it scrolls when the chapters do not
+     fit, and the progress rule stays put on the surface. */
+  .mq-statusline__bar {
     position: relative;
+    max-inline-size: 100%;
+    pointer-events: auto;
+    background: var(--mq-card);
+    border: 1px solid var(--mq-hairline);
+    border-radius: var(--mq-radius-full);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--mq-text) 10%, transparent);
+    overflow: hidden;
+  }
+
+  .mq-statusline__items {
     display: flex;
     align-items: center;
     gap: 2px;
-    max-inline-size: 100%;
     block-size: var(--mq-statusline-height);
     margin: 0;
     padding: 4px;
@@ -76,12 +89,6 @@ const { items, label, class: className } = Astro.props;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    pointer-events: auto;
-
-    background: var(--mq-card);
-    border: 1px solid var(--mq-hairline);
-    border-radius: var(--mq-radius-full);
-    box-shadow: 0 10px 30px color-mix(in srgb, var(--mq-text) 10%, transparent);
   }
 
   .mq-statusline__items::-webkit-scrollbar {
@@ -90,7 +97,7 @@ const { items, label, class: className } = Astro.props;
 
   /* How far through the page: a coral rule inside the bar's lower edge.
      A transform, so it composites; unset (no script) draws nothing. */
-  .mq-statusline__items::after {
+  .mq-statusline__bar::after {
     content: '';
     position: absolute;
     inset-inline: var(--mq-space-5);
