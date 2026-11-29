@@ -90,13 +90,11 @@ export interface UserGuide {
       lead: string;
       entries: readonly GuideEntry[];
     };
-    /** The Pad keyboard, and what a backend needs to deliver its chords. */
+    /** The Pad keyboard, and the chords the Gateway can deliver. */
     keyboard: {
       heading: string;
       lead: string;
       entries: readonly GuideEntry[];
-      /** Under the tmux commands: how to make them permanent. */
-      persistNote: string;
     };
     note: string;
   };
