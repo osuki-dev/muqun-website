@@ -140,6 +140,15 @@ const { items, label, class: className } = Astro.props;
     color: var(--mq-canvas);
   }
 
+  /* The mini pet sits in the bottom-right corner on small screens; the bar
+     stops short of it. */
+  @media (max-width: 639px) {
+    .mq-statusline {
+      justify-content: flex-start;
+      padding-inline-end: 112px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .mq-statusline__link {
       transition: none;

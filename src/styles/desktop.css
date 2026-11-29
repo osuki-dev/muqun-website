@@ -60,6 +60,8 @@
 }
 .desktop-rail {
   display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
   align-items: center;
   margin: 0;
   padding: 0;

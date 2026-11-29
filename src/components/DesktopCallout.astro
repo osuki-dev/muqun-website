@@ -63,11 +63,23 @@ const computers = [copy.thisComputer, "studio", "laptop"];
 </section>
 
 <style>
+  /* On Home this sits over the 3D world; a soft ground keeps the window and
+     its rail clear of the scenery behind them. */
   .desktop-callout {
     position: relative;
     padding-block: clamp(4rem, 8vw, 7.5rem);
     color: var(--mq-text);
     pointer-events: auto;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--mq-canvas) 14%,
+      var(--mq-canvas) 86%,
+      transparent
+    );
+  }
+  .desktop-callout-copy {
+    min-width: 0;
   }
   .desktop-callout-inner {
     display: grid;
@@ -83,6 +95,8 @@ const computers = [copy.thisComputer, "studio", "laptop"];
     letter-spacing: -0.015em;
     max-width: 14em;
     text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
   h2 + p {
     margin-top: 1.25rem;
@@ -105,6 +119,7 @@ const computers = [copy.thisComputer, "studio", "laptop"];
   }
   .desktop-callout-figure {
     margin: 0;
+    min-width: 0;
   }
   .desktop-callout-figure > a {
     display: block;
@@ -116,6 +131,8 @@ const computers = [copy.thisComputer, "studio", "laptop"];
   /* One line, three computers, joined: the window reaches all of them. */
   .desktop-rail {
     display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
     align-items: center;
     margin: 0;
     padding: 0;
@@ -131,7 +148,7 @@ const computers = [copy.thisComputer, "studio", "laptop"];
   }
   .desktop-rail li + li::before {
     content: "";
-    inline-size: clamp(1.5rem, 6vw, 4.5rem);
+    inline-size: clamp(1rem, 5vw, 4.5rem);
     block-size: 1px;
     margin-inline: 0.875rem;
     background: var(--mq-rule);
@@ -144,7 +161,7 @@ const computers = [copy.thisComputer, "studio", "laptop"];
   }
   @media (max-width: 899px) {
     .desktop-callout-inner {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .desktop-callout-figure {
       order: -1;
