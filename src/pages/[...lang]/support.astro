@@ -10,11 +10,10 @@
  * #troubleshooting, #contact) are deep-linked from inside shipped mobile
  * binaries and must remain immutable.
  *
- * ── Design Language & Register ──────────────────────────────────────────────
- * - Tmux pane bars with indices and meta tags on every major chapter.
- * - Docked status line navigation with real-time active section tracking.
- * - Interactive Chapter Deck in the hero for immediate wayfinding.
- * - High-density parameter matrices, comparison decks, and diagnostic cards.
+ * ── Design ─────────────────────────────────────────────────────────────────
+ * - A chapter deck in the hero, and the floating chapter bar while reading.
+ * - Chapters open with their heading alone; groups inside them are named in
+ *   the reader's language, in sentence case.
  */
 import Layout from '@/layouts/Layout.astro';
 import DesktopCallout from '@/components/DesktopCallout.astro';
@@ -73,21 +72,14 @@ const agentsConfig = [
   '  }',
   '}',
 ].join('\n');
-const tmuxNow = 'tmux set -s extended-keys on\ntmux set -s extended-keys-format csi-u';
-const tmuxConf = 'set -s extended-keys on\nset -s extended-keys-format csi-u';
 
 const privacyPath = localizedPath('/privacy', locale);
 const themesPath = localizedPath('/themes', locale);
 
-/**
- * Localized status line entries mapped directly from the guide's chapter anchors:
- * e.g., 0:start  1:terminal  2:agents  3:opencode  4:gateway  5:themes  6:debug  7:contact
- */
-const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
-  key: String(index),
+/** The chapter bar, one entry per chapter, in the reader's language. */
+const sections: StatusLineItem[] = guide.contents.map((item) => ({
   id: item.id,
-  label: item.nav ?? item.label,
-  srLabel: item.label,
+  label: item.label,
 }));
 
 ---
@@ -97,7 +89,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
   title={guide.metaTitle}
   description={guide.metaDescription}
   sections={sections}
-  version="4.0.0"
 >
   {/* =========================================================================
       HERO: Guide Overview & Interactive Chapter Navigator
@@ -106,7 +97,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
     <div class="mq-guide-hero">
       <div class="mq-guide-badge">
         <span class="mq-guide-badge__pulse" aria-hidden="true"></span>
-        <span class="mq-mono-label">{guide.hero.badge}</span>
+        <span class="mq-label">{guide.hero.badge}</span>
       </div>
 
       <Display level={1} size="display-sm" class="mq-guide-hero__title">
@@ -126,8 +117,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       {/* The Chapter Deck: fast tactile wayfinding into every deep-linked section */}
       <nav class="mq-guide-deck" aria-label={guide.contentsLabel}>
         <div class="mq-guide-deck__bar">
-          <span class="mq-mono-label">{guide.contentsLabel}</span>
-          <span class="mq-guide-deck__counter">{guide.contents.length} chapters · deep-linkable</span>
+          <span class="mq-label">{guide.contentsLabel}</span>
         </div>
         <div class="mq-guide-deck__grid">
           {
@@ -137,7 +127,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
                 <a class="mq-deck-card" href={`#${item.id}`}>
                   <div class="mq-deck-card__top">
                     <span class="mq-deck-card__index">{key}</span>
-                    <span class="mq-deck-card__slug">#{item.id}</span>
                     <span class="mq-deck-card__arrow" aria-hidden="true">↓</span>
                   </div>
                   <h2 class="mq-deck-card__title">{item.label}</h2>
@@ -172,12 +161,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       CHAPTER 01: GET STARTED (#get-started)
       ========================================================================= */}
   <Band tone="recessed" id="get-started">
-    <div class="mq-guide-pane-bar" aria-hidden="true">
-      <span class="mq-guide-pane-bar__dot"></span>
-      <span class="mq-guide-pane-bar__tag"><span class="mq-guide-pane-bar__num">01</span>:get-started</span>
-      <span class="mq-guide-pane-bar__rule"></span>
-      <span class="mq-guide-pane-bar__meta">{guide.contents[0]?.meta}</span>
-    </div>
 
     <SectionHeading eyebrow={guide.getStarted.eyebrow} title={guide.getStarted.heading} level={2}>
       {guide.getStarted.lead}
@@ -185,10 +168,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* Pre-flight checklist before running commands */}
     <div class="mq-guide-preflight">
-      <div class="mq-guide-preflight__header">
-        <span class="mq-mono-label">PRE-FLIGHT REQUIREMENTS</span>
-        <span class="mq-guide-preflight__badge">check before installing</span>
-      </div>
       <FactList items={guide.getStarted.requirements} />
     </div>
 
@@ -205,7 +184,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
                 <div class="mq-guide-start-options">
                   <div class="mq-start-option">
                     <div class="mq-start-option__header">
-                      <span class="mq-mono-label mq-start-option__tag">OPTION A · DIRECT</span>
                       <h4 class="mq-start-option__title">{guide.gateway.modes[0]?.title ?? 'Background Process'}</h4>
                     </div>
                     <Prose size="small">{step.commands[0].detail}</Prose>
@@ -221,7 +199,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
                   <div class="mq-start-option">
                     <div class="mq-start-option__header">
-                      <span class="mq-mono-label mq-start-option__tag">OPTION B · SERVICE</span>
                       <h4 class="mq-start-option__title">{guide.gateway.modes[1]?.title ?? 'Supervisor / Login Daemon'}</h4>
                     </div>
                     <Prose size="small">{step.commands[1].detail}</Prose>
@@ -266,15 +243,9 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
     {/* Pairing Tips */}
     <div class="mq-guide-tips-grid">
       <div class="mq-guide-tip-card">
-        <div class="mq-guide-tip-card__header">
-          <span class="mq-mono-label">MANUAL ADDRESS PAIRING</span>
-        </div>
         <Prose size="small">{guide.getStarted.pairingNote}</Prose>
       </div>
       <div class="mq-guide-tip-card">
-        <div class="mq-guide-tip-card__header">
-          <span class="mq-mono-label">CODE VALIDITY & RETRIES</span>
-        </div>
         <Prose size="small">{guide.getStarted.codeNote}</Prose>
       </div>
     </div>
@@ -283,7 +254,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
     {!isZhCN && guide.getStarted.networkHeading && (
       <div class="mq-guide-network-card">
         <div class="mq-guide-network-card__header">
-          <span class="mq-mono-label">{guide.getStarted.networkBadge}</span>
+          <span class="mq-label">{guide.getStarted.networkBadge}</span>
           <h3 class="mq-subheading">{guide.getStarted.networkHeading}</h3>
         </div>
         <Prose>{guide.getStarted.networkBody}</Prose>
@@ -295,12 +266,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       CHAPTER 02: THE TERMINAL (#terminal)
       ========================================================================= */}
   <Band tone="cream" id="terminal">
-    <div class="mq-guide-pane-bar" aria-hidden="true">
-      <span class="mq-guide-pane-bar__dot"></span>
-      <span class="mq-guide-pane-bar__tag"><span class="mq-guide-pane-bar__num">02</span>:terminal</span>
-      <span class="mq-guide-pane-bar__rule"></span>
-      <span class="mq-guide-pane-bar__meta">{guide.contents[1]?.meta}</span>
-    </div>
 
     <SectionHeading eyebrow={guide.terminal.eyebrow} title={guide.terminal.heading} level={2}>
       {guide.terminal.lead}
@@ -309,9 +274,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
     {/* Split: Hierarchy & phone device shot */}
     <div class="mq-guide-split">
       <div class="mq-guide-split__left">
-        <div class="mq-guide-group-title">
-          <span class="mq-mono-label">WORKSPACE ARCHITECTURE</span>
-        </div>
         <div class="mq-guide-cards-grid">
           {
             guide.terminal.entries.slice(0, 3).map((entry) => (
@@ -330,9 +292,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* Additional terminal features & developer tools */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">CONTROLS, EDITORS & DEVELOPER TOOLS</span>
-      </div>
       <Grid min="19rem">
         {
           guide.terminal.entries.slice(3).map((entry) => (
@@ -347,9 +306,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* The Changes sheet, shared with agent sessions */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">{guide.terminal.changes.heading.toUpperCase()}</span>
-      </div>
+      <h3 class="mq-guide-group-title">{guide.terminal.changes.heading}</h3>
       <Prose>{guide.terminal.changes.lead}</Prose>
       <Grid min="19rem">
         {
@@ -363,11 +320,9 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       </Grid>
     </div>
 
-    {/* The Pad keyboard and what tmux needs for its chords */}
+    {/* The Pad keyboard and the chords the Gateway delivers */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">{guide.terminal.keyboard.heading.toUpperCase()}</span>
-      </div>
+      <h3 class="mq-guide-group-title">{guide.terminal.keyboard.heading}</h3>
       <Prose>{guide.terminal.keyboard.lead}</Prose>
       <Grid min="19rem">
         {
@@ -379,13 +334,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
           ))
         }
       </Grid>
-      <div class="mq-guide-step-code">
-        <CodeBlock copy wrap code={tmuxNow} label="tmux" copyLabel={copyLabel} copiedLabel={copiedLabel} />
-      </div>
-      <div class="mq-guide-step-code">
-        <Prose size="small">{guide.terminal.keyboard.persistNote}</Prose>
-        <CodeBlock copy wrap code={tmuxConf} label="~/.tmux.conf" copyLabel={copyLabel} copiedLabel={copiedLabel} />
-      </div>
     </div>
 
     {/* Terminal observer guarantee */}
@@ -399,12 +347,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       CHAPTER 03: AGENTS (#agents)
       ========================================================================= */}
   <Band tone="recessed" id="agents">
-    <div class="mq-guide-pane-bar" aria-hidden="true">
-      <span class="mq-guide-pane-bar__dot"></span>
-      <span class="mq-guide-pane-bar__tag"><span class="mq-guide-pane-bar__num">03</span>:agents</span>
-      <span class="mq-guide-pane-bar__rule"></span>
-      <span class="mq-guide-pane-bar__meta">{guide.contents[2]?.meta}</span>
-    </div>
 
     <SectionHeading eyebrow={guide.agents.eyebrow} title={guide.agents.heading} level={2}>
       {guide.agents.lead}
@@ -426,15 +368,13 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* Supported agents */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">{guide.agents.supportedHeading.toUpperCase()}</span>
-      </div>
+      <h3 class="mq-guide-group-title">{guide.agents.supportedHeading}</h3>
       <Grid min="18rem">
         {
           guide.agents.supported.map((agent) => (
             <article class="mq-mode-card">
               <div class="mq-mode-card__top">
-                <span class="mq-mono-label mq-mode-card__badge">{agent.id}</span>
+                <span class="mq-label mq-mode-card__badge">{agent.id}</span>
                 <h4 class="mq-mode-card__title">{agent.name}</h4>
               </div>
               <Prose size="small">{agent.detail}</Prose>
@@ -446,9 +386,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* The CLI: the primary way to set them up */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">{guide.agents.cliHeading.toUpperCase()}</span>
-      </div>
+      <h3 class="mq-guide-group-title">{guide.agents.cliHeading}</h3>
       <Prose>{guide.agents.cliBody}</Prose>
       {
         guide.agents.commands.map((command) => (
@@ -476,7 +414,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       <div class="mq-guide-config-panel">
         <div class="mq-guide-config-panel__header">
           <h3 class="mq-subheading">{guide.agents.manualHeading}</h3>
-          <span class="mq-mono-label">CONFIG.JSON</span>
+          <span class="mq-mono">config.json</span>
         </div>
         <Prose>{guide.agents.manualBody}</Prose>
         <div class="mq-guide-config-panel__code">
@@ -497,9 +435,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* What the phone shows */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">{guide.agents.phoneHeading.toUpperCase()}</span>
-      </div>
+      <h3 class="mq-guide-group-title">{guide.agents.phoneHeading}</h3>
       <Grid min="19rem">
         {
           guide.agents.entries.map((entry) => (
@@ -517,12 +453,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       CHAPTER 04: THE OPENCODE AGENT (#opencode)
       ========================================================================= */}
   <Band tone="cream" tight id="opencode">
-    <div class="mq-guide-pane-bar" aria-hidden="true">
-      <span class="mq-guide-pane-bar__dot"></span>
-      <span class="mq-guide-pane-bar__tag"><span class="mq-guide-pane-bar__num">04</span>:opencode</span>
-      <span class="mq-guide-pane-bar__rule"></span>
-      <span class="mq-guide-pane-bar__meta">{guide.contents[3]?.meta}</span>
-    </div>
 
     <SectionHeading eyebrow={guide.opencode.eyebrow} title={guide.opencode.heading} level={2}>
       {guide.opencode.lead}
@@ -531,7 +461,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
     {/* Zero-Account / Local Credential Security Guarantee */}
     <div class="mq-guide-security-claim">
       <div class="mq-guide-security-claim__badge">
-        <span class="mq-mono-label">{guide.opencode.noSignInBadge}</span>
+        <span class="mq-label">{guide.opencode.noSignInBadge}</span>
       </div>
       <h3 class="mq-guide-security-claim__title">{guide.opencode.noSignInHeading}</h3>
       <Prose>{guide.opencode.noSignIn}</Prose>
@@ -540,16 +470,13 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
     {/* Prerequisites */}
     <div class="mq-guide-preflight">
       <div class="mq-guide-preflight__header">
-        <span class="mq-mono-label">{guide.opencode.prerequisitesHeading.toUpperCase()}</span>
+        <span class="mq-label">{guide.opencode.prerequisitesHeading}</span>
       </div>
       <FactList items={guide.opencode.prerequisites} />
     </div>
 
     {/* OpenCode Feature Grid */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">AGENT CAPABILITIES & WORKFLOW</span>
-      </div>
       <Grid min="19rem">
         {
           guide.opencode.entries.map((entry) => (
@@ -573,12 +500,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       CHAPTER 05: CONFIGURING THE GATEWAY (#gateway)
       ========================================================================= */}
   <Band tone="recessed" id="gateway">
-    <div class="mq-guide-pane-bar" aria-hidden="true">
-      <span class="mq-guide-pane-bar__dot"></span>
-      <span class="mq-guide-pane-bar__tag"><span class="mq-guide-pane-bar__num">05</span>:gateway</span>
-      <span class="mq-guide-pane-bar__rule"></span>
-      <span class="mq-guide-pane-bar__meta">{guide.contents[4]?.meta}</span>
-    </div>
 
     <SectionHeading eyebrow={guide.gateway.eyebrow} title={guide.gateway.heading} level={2}>
       {guide.gateway.lead}
@@ -588,7 +509,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
     <div class="mq-guide-config-panel">
       <div class="mq-guide-config-panel__header">
         <h3 class="mq-subheading">{guide.gateway.configHeading}</h3>
-        <span class="mq-mono-label">JSON SCHEMA</span>
       </div>
       <Prose>{guide.gateway.configBody}</Prose>
       <div class="mq-guide-config-panel__code">
@@ -605,9 +525,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* Configuration Keys Matrix */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">CONFIGURATION KEYS REFERENCE</span>
-      </div>
       <div class="mq-guide-keys-matrix">
         {
           guide.gateway.configKeys.map((entry) => (
@@ -626,9 +543,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* Ports Specifications */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">{guide.gateway.portsHeading.toUpperCase()}</span>
-      </div>
+      <h3 class="mq-guide-group-title">{guide.gateway.portsHeading}</h3>
       <Grid min="16rem">
         {
           guide.gateway.portsRows.map((row) => (
@@ -643,15 +558,13 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* Two Ways to Keep it Running: Side-by-Side Comparison */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">{guide.gateway.modesHeading.toUpperCase()}</span>
-      </div>
+      <h3 class="mq-guide-group-title">{guide.gateway.modesHeading}</h3>
       <Grid min="20rem">
         {
           guide.gateway.modes.map((mode) => (
             <article class="mq-mode-card">
               <div class="mq-mode-card__top">
-                <span class="mq-mono-label mq-mode-card__badge">{mode.label.toUpperCase()}</span>
+                <span class="mq-label mq-mode-card__badge">{mode.label}</span>
                 <h4 class="mq-mode-card__title">{mode.title}</h4>
               </div>
               <div class="mq-mode-card__table">
@@ -684,9 +597,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* OpenCode Autostart Sequence */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">{guide.gateway.autostartHeading.toUpperCase()}</span>
-      </div>
+      <h3 class="mq-guide-group-title">{guide.gateway.autostartHeading}</h3>
       <ol class="mq-autostart-sequence">
         {
           guide.gateway.autostartSteps.map((step, index) => (
@@ -719,9 +630,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* Pairing Manager Keymap */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">{guide.gateway.managerHeading.toUpperCase()}</span>
-      </div>
+      <h3 class="mq-guide-group-title">{guide.gateway.managerHeading}</h3>
       <Prose>{guide.gateway.managerBody}</Prose>
       <div class="mq-manager-keymap">
         {
@@ -755,7 +664,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       <div class="mq-guide-config-panel">
         <div class="mq-guide-config-panel__header">
           <h3 class="mq-subheading">{guide.gateway.logsHeading}</h3>
-          <span class="mq-mono-label">DIAGNOSTICS</span>
         </div>
         <Prose>{guide.gateway.logsBody}</Prose>
         <div class="mq-guide-config-panel__code">
@@ -776,12 +684,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       CHAPTER 06: THEMES (#themes)
       ========================================================================= */}
   <Band tone="cream" id="themes">
-    <div class="mq-guide-pane-bar" aria-hidden="true">
-      <span class="mq-guide-pane-bar__dot"></span>
-      <span class="mq-guide-pane-bar__tag"><span class="mq-guide-pane-bar__num">06</span>:themes</span>
-      <span class="mq-guide-pane-bar__rule"></span>
-      <span class="mq-guide-pane-bar__meta">{guide.contents[5]?.meta}</span>
-    </div>
 
     <SectionHeading eyebrow={guide.themes.eyebrow} title={guide.themes.heading} level={2}>
       {guide.themes.lead}
@@ -807,12 +709,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       CHAPTER 07: TROUBLESHOOTING (#troubleshooting)
       ========================================================================= */}
   <Band tone="recessed" id="troubleshooting">
-    <div class="mq-guide-pane-bar" aria-hidden="true">
-      <span class="mq-guide-pane-bar__dot"></span>
-      <span class="mq-guide-pane-bar__tag"><span class="mq-guide-pane-bar__num">07</span>:troubleshooting</span>
-      <span class="mq-guide-pane-bar__rule"></span>
-      <span class="mq-guide-pane-bar__meta">{guide.contents[6]?.meta}</span>
-    </div>
 
     <SectionHeading
       eyebrow={guide.troubleshooting.eyebrow}
@@ -824,9 +720,7 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* Part 1: Quick Checks (Commonest issues) */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">{guide.troubleshooting.checksHeading.toUpperCase()}</span>
-      </div>
+      <h3 class="mq-guide-group-title">{guide.troubleshooting.checksHeading}</h3>
       <Grid min="20rem">
         {
           guide.troubleshooting.checks.map((check) => (
@@ -841,9 +735,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     {/* Part 2: Diagnostic Solutions */}
     <div class="mq-guide-section-block">
-      <div class="mq-guide-group-title">
-        <span class="mq-mono-label">DIAGNOSTIC SOLUTIONS</span>
-      </div>
       <Grid min="20rem">
         {
           guide.troubleshooting.entries.map((entry) => (
@@ -861,12 +752,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       CHAPTER 08: CONTACT & SAFE REPORTING (#contact)
       ========================================================================= */}
   <Band tone="cream" tight id="contact">
-    <div class="mq-guide-pane-bar" aria-hidden="true">
-      <span class="mq-guide-pane-bar__dot"></span>
-      <span class="mq-guide-pane-bar__tag"><span class="mq-guide-pane-bar__num">08</span>:contact</span>
-      <span class="mq-guide-pane-bar__rule"></span>
-      <span class="mq-guide-pane-bar__meta">{guide.contents[7]?.meta}</span>
-    </div>
 
     <SectionHeading eyebrow={guide.contact.eyebrow} title={guide.contact.heading} level={2}>
       {guide.contact.lead}
@@ -874,7 +759,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
 
     <div class="mq-guide-contact-card">
       <div class="mq-guide-contact-card__report">
-        <span class="mq-mono-label">USEFUL REPORT CHECKLIST</span>
         <Prose>{guide.contact.reportHint}</Prose>
       </div>
 
@@ -888,7 +772,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
     {/* Privacy & Safe Reporting */}
     <div class="mq-guide-safety-panel">
       <div class="mq-guide-safety-panel__header">
-        <span class="mq-mono-label">PRIVACY GUARANTEE</span>
         <h3 class="mq-subheading">{guide.contact.safetyHeading}</h3>
       </div>
       <Prose>{guide.contact.safetyBody}</Prose>
@@ -1054,55 +937,6 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
   }
 
   /* =========================================================================
-     TMUX PANE BAR HEADER (Chapter Split Bar)
-     ========================================================================= */
-  .mq-guide-pane-bar {
-    display: flex;
-    align-items: center;
-    gap: var(--mq-space-3);
-    margin-block-end: var(--mq-space-8);
-    padding-block-end: var(--mq-space-3);
-    border-block-end: 1px solid var(--mq-rule);
-    font-family: var(--mq-font-mono);
-    font-size: var(--mq-size-mono-sm);
-    letter-spacing: var(--mq-tracking-mono);
-    line-height: 1;
-  }
-
-  .mq-guide-pane-bar__dot {
-    inline-size: 8px;
-    block-size: 8px;
-    border-radius: var(--mq-radius-full);
-    background: var(--mq-accent);
-    flex: 0 0 auto;
-  }
-
-  .mq-guide-pane-bar__tag {
-    color: var(--mq-text-muted);
-    white-space: nowrap;
-  }
-
-  .mq-guide-pane-bar__num {
-    color: var(--mq-text-accent);
-    font-weight: var(--mq-weight-strong);
-  }
-
-  .mq-guide-pane-bar__rule {
-    flex: 1 1 auto;
-    block-size: 1px;
-    background: var(--mq-hairline);
-    min-inline-size: var(--mq-space-4);
-  }
-
-  .mq-guide-pane-bar__meta {
-    font-family: var(--mq-font-body);
-    font-size: var(--mq-size-small);
-    letter-spacing: normal;
-    color: var(--mq-text-muted);
-    white-space: nowrap;
-  }
-
-  /* =========================================================================
      CARDS, GROUPS & MATRIX
      ========================================================================= */
   .mq-guide-section-block {
@@ -1110,9 +944,11 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
   }
 
   .mq-guide-group-title {
-    margin-block-end: var(--mq-space-4);
-    padding-block-end: var(--mq-space-2);
-    border-block-end: 1px solid var(--mq-hairline);
+    margin: 0 0 var(--mq-space-4);
+    font-family: var(--mq-font-display);
+    font-size: var(--mq-size-subheading);
+    font-weight: var(--mq-weight-strong);
+    line-height: var(--mq-leading-heading);
   }
 
   .mq-guide-card {
@@ -1648,28 +1484,9 @@ const sections: StatusLineItem[] = guide.contents.map((item, index) => ({
       min-block-size: 48px;
     }
 
-    .mq-guide-pane-bar {
-      flex-wrap: wrap;
-      gap: var(--mq-space-2);
-      padding-block-end: var(--mq-space-2);
-    }
 
-    .mq-guide-pane-bar__tag {
-      font-size: var(--mq-size-mono-sm);
-    }
 
-    .mq-guide-pane-bar__rule {
-      min-inline-size: 8px;
-    }
 
-    .mq-guide-pane-bar__meta {
-      inline-size: 100%;
-      white-space: normal;
-      word-break: break-word;
-      font-size: var(--mq-size-mono-sm);
-      color: var(--mq-text-muted);
-      margin-block-start: 2px;
-    }
   }
 
   @media (max-width: 480px) {

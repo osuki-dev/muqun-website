@@ -3,7 +3,7 @@
  * The page-level layout, in the shape the pages ask for.
  *
  * `BaseLayout` is the design system's own layout and takes the site chrome as
- * arguments -- the status line's items, the version, the skip-link label. The
+ * arguments -- the chapter bar's items and the skip-link label. The
  * pages should not be assembling that: every one of them wants the same
  * navigation, and a page that could pass a different one is a page that can get
  * it wrong. So this owns the chrome and leaves the pages with what actually
@@ -20,12 +20,11 @@
  *
  *   - the header: the wordmark, always a home link, and the light/dark control;
  *   - the footer: the eight languages, the other pages, the copyright;
- *   - the status line, via `BaseLayout`, from the `sections` a page declares.
+ *   - the chapter bar, via `BaseLayout`, from the `sections` a page declares.
  *
  * The language list is in the footer rather than the header on purpose. Eight
  * self-named languages is three wrapped rows at 390px, and a header that tall
- * pushes the aperture -- which is the page's whole argument -- off the first
- * screen on a phone.
+ * pushes the first screen's argument off a phone.
  */
 import MiniPet from '@/components/MiniPet.astro';
 import HeaderLanguage from '@/components/HeaderLanguage.astro';
@@ -55,16 +54,11 @@ interface Props {
   /** The 404 sets this; nothing else should. */
   noindex?: boolean;
   /**
-   * The sections of *this* page, in the order they appear.
-   *
-   * The status line addresses the page the way tmux addresses windows, so its
-   * entries are anchors within the page rather than links to other pages. A
-   * page that passes nothing gets no status line, which is right for the short
-   * ones -- a nav listing one section is furniture, not navigation.
+   * The chapters of *this* page, in the order they appear: anchors within the
+   * page, shown in the floating chapter bar. A page that passes nothing gets
+   * no bar, which is right for the short ones.
    */
   sections?: readonly StatusLineItem[];
-  /** Mono, ASCII. Right-aligned in the status line. */
-  version?: string;
 }
 
 const {
@@ -74,7 +68,6 @@ const {
   ogImage = '/og-muqun.png',
   noindex = false,
   sections = [],
-  version,
 } = Astro.props;
 
 const locale = normalizeSiteLocale(lang);
@@ -109,12 +102,8 @@ const year = new Date().getFullYear();
   description={description}
   canonical={Astro.url}
   skipLabel={chrome.header.aria.menu}
-  homeHref={home}
   nav={sections}
   navLabel={chrome.header.aria.menu}
-  version={version}
-  locales={locales}
-  localeLabel={chrome.header.aria.language}
 >
   <Fragment slot="head">
     <meta property="og:title" content={title} />

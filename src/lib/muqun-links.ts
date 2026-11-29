@@ -17,9 +17,8 @@ import { themesRepoConfig } from './themes-repo';
 const GITHUB_OWNER = 'osuki-dev';
 
 /**
- * The repository, named once. It was `herdr-gateway` until the gateway stopped
- * being for one backend. GitHub redirects the old path, which is precisely the
- * reason above for not publishing it.
+ * The repository, named once. It was renamed once; GitHub redirects the old
+ * path, which is precisely the reason above for not publishing it.
  */
 const GITHUB_REPO = 'muqun-gateway';
 
@@ -112,9 +111,7 @@ export const gatewayInspectCommand = [
  * they are left looking at a terminal with nothing to scan and nothing to
  * type.
  *
- * `manage` belongs to the gateway itself, not to either terminal backend, so
- * it is the same command whether Muqun Gateway is running on tmux or on
- * Herdr — confirmed against the gateway's own source, which prints this
+ * `manage` is confirmed against the gateway's own source, which prints this
  * exact line once setup finishes. Deliberately not shortened: a
  * half-remembered version of it opens nothing and says nothing about why.
  */

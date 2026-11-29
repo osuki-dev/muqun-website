@@ -14,8 +14,8 @@
 }
 
 html {
-  /* Anchors from the status line must not land under the docked bar. */
-  scroll-padding-block-end: calc(var(--mq-statusline-height) + var(--mq-space-6));
+  /* Anchors from the chapter bar must not land under it. */
+  scroll-padding-block-end: calc(var(--mq-statusline-height) + var(--mq-space-8));
   /*
    * Both edges of the chrome are subtracted from the scrollport, so a
    * destination is a destination whichever bar it would otherwise have
@@ -55,8 +55,8 @@ body {
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  /* The docked status line is 32px of chrome the page must not hide behind. */
-  padding-block-end: calc(var(--mq-statusline-height) + env(safe-area-inset-bottom, 0px));
+  /* The floating chapter bar is chrome the page must not hide behind. */
+  padding-block-end: calc(var(--mq-statusline-height) + var(--mq-space-6) + env(safe-area-inset-bottom, 0px));
 }
 
 /*
@@ -159,16 +159,8 @@ ol {
   line-height: var(--mq-leading-display);
   letter-spacing: var(--mq-tracking-display);
   text-wrap: balance;
-  /*
-   * `ch` is the advance of "0", and in the mono display face every character
-   * has that same advance -- so this is 22 characters exactly, which is the
-   * one case where `ch` means what it looks like it means. Two lines of 22
-   * hold the longest English headline on the site.
-   */
-  max-inline-size: 22ch;
-  /* Mono ligatures turn `->` and `!=` into arrows, which is right in a code
-     block and wrong in a sentence. */
-  font-variant-ligatures: none;
+  /* Two lines of this hold the longest English headline on the site. */
+  max-inline-size: 15em;
   /* Reserve the tallest translation's box so switching language does not
      shove the rest of the hero down the page. `--mq-display-lines` is set
      per language below and can be overridden per instance. */
@@ -180,25 +172,18 @@ ol {
 }
 
 /*
- * Section headings take the display face too -- which is now mono.
- *
- * The alternative was mono for the hero only, and that produced a page whose
- * first screen was a terminal and whose remaining five panes were a normal
- * marketing site in a different typeface. A window's panes are set in one
- * face; that is what makes them panes of one window.
- *
- * The CJK rules further down switch this back to the body face for exactly
- * the reason they switch `.mq-display` back: Plex Mono has no Han or Hangul.
+ * Section headings take the display face too, so the page reads in one
+ * voice. The CJK rules further down switch both back to the body face:
+ * Plex has no Han or Hangul.
  */
 .mq-heading {
   font-family: var(--mq-font-display);
   font-weight: var(--mq-weight-strong);
   font-size: var(--mq-size-heading);
   line-height: var(--mq-leading-heading);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
-  font-variant-ligatures: none;
-  max-inline-size: 30ch;
+  max-inline-size: 24em;
 }
 
 .mq-subheading {
@@ -238,14 +223,17 @@ ol {
   letter-spacing: var(--mq-tracking-mono-tight);
 }
 
-.mq-mono-label {
-  font-family: var(--mq-font-mono);
-  font-size: var(--mq-size-mono-sm);
+/*
+ * A small label over a group or a card: the body face, sentence case, the
+ * weight doing the work. It used to be tracked uppercase mono -- the status
+ * bar's register -- and the bar is gone.
+ */
+.mq-label {
+  font-family: var(--mq-font-body);
+  font-size: var(--mq-size-small);
   font-weight: var(--mq-weight-strong);
   line-height: 1.4;
-  letter-spacing: var(--mq-tracking-mono);
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
   color: var(--mq-text-muted);
 }
 

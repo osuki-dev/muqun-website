@@ -344,7 +344,7 @@ export default function ThemesGallery({ locale, copy, repoUrl }: Props) {
   return (
     <div className="themes">
       <div className="themes-toolbar">
-        <p className="themes-count mq-mono-label" role="status" aria-live="polite">{copy.count.replace('{count}', String(visible.length))}</p>
+        <p className="themes-count mq-label" role="status" aria-live="polite">{copy.count.replace('{count}', String(visible.length))}</p>
         <input
           type="search"
           className="themes-search"

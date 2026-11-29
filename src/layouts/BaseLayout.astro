@@ -4,13 +4,13 @@
  *
  * Owns four things and nothing else: the `<html lang>` that drives every
  * `:lang()` rule in the stylesheet, the theme guard that runs before first
- * paint, the skip link, and the docked status line. Page content, metadata
+ * paint, the skip link, and the floating chapter bar. Page content, metadata
  * beyond the basics, and anything locale-aware belongs to the caller --
  * pass it in or fill the `head` slot.
  */
 import SkipLink from '../components/SkipLink.astro';
 import StatusLine from '../components/StatusLine.astro';
-import type { LocaleOption, StatusLineItem } from '../components/types';
+import type { StatusLineItem } from '../components/types';
 import '../styles/global.css';
 // Imported rather than hand-written as a path: these come back as the
 // fingerprinted URLs the stylesheet will also use, so the preload and the
@@ -27,18 +27,10 @@ interface Props {
   canonical?: string | URL;
   /** Translated. The skip link's text. */
   skipLabel?: string;
-  /** Where the status line's wordmark and `PageHeader` point. */
-  homeHref?: string;
-  /** Status-line entries. Omit for a page with no in-page sections. */
+  /** Chapter-bar entries. Omit for a page with no in-page chapters. */
   nav?: readonly StatusLineItem[];
-  /** Translated. The status line's accessible name. */
+  /** Translated. The chapter bar's accessible name. */
   navLabel?: string;
-  /** Mono, ASCII. Right-aligned in the status line. */
-  version?: string;
-  /** The same page in each language, for the bar's language control. */
-  locales?: readonly LocaleOption[];
-  /** Translated. The language control's accessible name. */
-  localeLabel?: string;
   /** Extra classes on `<body>`. */
   class?: string;
 }
@@ -49,12 +41,8 @@ const {
   description,
   canonical,
   skipLabel = 'Skip to content',
-  homeHref = '/',
   nav,
   navLabel = 'Sections',
-  version,
-  locales,
-  localeLabel,
   class: className,
 } = Astro.props;
 ---
@@ -128,20 +116,12 @@ const {
     </main>
     <slot name="footer" />
     {nav && nav.length > 0 && (
-      <StatusLine
-        items={nav}
-        label={navLabel}
-        version={version}
-        homeHref={homeHref}
-        locales={locales}
-        locale={lang}
-        localeLabel={localeLabel}
-      />
+      <StatusLine items={nav} label={navLabel} />
     )}
 
     {/*
       The scroll behaviour: the header's edge, the band reveals, the settle,
-      and the status line's mark and progress rule. Last in the body and
+      and the chapter bar's mark and progress rule. Last in the body and
       module-deferred, because every one of those is an enhancement of a page
       that already works -- and because it must not measure a layout the
       stylesheet above it has not finished describing.
