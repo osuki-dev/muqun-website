@@ -19,7 +19,14 @@
 
 /* ---- hero -------------------------------------------------------------- */
 .desktop-hero {
-  padding-top: clamp(2.5rem, 6vw, 5.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.desktop-hero-copy > .desktop-intro {
+  margin-top: 0;
 }
 .desktop-hero h1 {
   font-family: var(--mq-font-display);
@@ -150,6 +157,9 @@
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
   margin-top: clamp(3rem, 6vw, 5.5rem);
+}
+.desktop-tour-row--reverse {
+  grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 0.75fr);
 }
 .desktop-tour-row--reverse .desktop-tour-copy {
   order: 2;
@@ -334,6 +344,7 @@
 
 /* ---- small screens ----------------------------------------------------- */
 @media (max-width: 899px) {
+  .desktop-hero,
   .desktop-agents,
   .desktop-tour-row,
   .desktop-connection-grid,
@@ -341,6 +352,9 @@
   .desktop-guide-steps,
   .desktop-guide-fixes,
   .desktop-shortcuts {
+    grid-template-columns: 1fr;
+  }
+  .desktop-tour-row--reverse {
     grid-template-columns: 1fr;
   }
   .desktop-tour-row--reverse .desktop-tour-copy {

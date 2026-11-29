@@ -95,10 +95,6 @@ const sections: StatusLineItem[] = guide.contents.map((item) => ({
       ========================================================================= */}
   <Band tone="cream" class="mq-guide-hero-band">
     <div class="mq-guide-hero">
-      <div class="mq-guide-badge">
-        <span class="mq-guide-badge__pulse" aria-hidden="true"></span>
-        <span class="mq-label">{guide.hero.badge}</span>
-      </div>
 
       <Display level={1} size="display-sm" class="mq-guide-hero__title">
         {guide.hero.heading}
@@ -792,24 +788,7 @@ const sections: StatusLineItem[] = guide.contents.map((item) => ({
     gap: var(--mq-space-4);
   }
 
-  .mq-guide-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--mq-space-2);
-    align-self: flex-start;
-    padding: var(--mq-space-1) var(--mq-space-3);
-    border: 1px solid var(--mq-rule);
-    border-radius: var(--mq-radius-full);
-    background: color-mix(in srgb, var(--mq-canvas) 80%, transparent);
-    margin-block-end: var(--mq-space-2);
-  }
 
-  .mq-guide-badge__pulse {
-    inline-size: 6px;
-    block-size: 6px;
-    border-radius: var(--mq-radius-full);
-    background: var(--mq-accent);
-  }
 
   .mq-guide-hero__title {
     margin: 0;

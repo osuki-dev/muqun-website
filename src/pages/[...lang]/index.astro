@@ -281,5 +281,8 @@ const agentsGuideHref = `${localizedPath("/support", locale)}#agents`;
     scroll-margin-top: 6rem;
   }
   .home-film :global(.mq-film) { margin-inline: auto; }
+  /* The giant wordmark sits behind the hero's top edge; the headline starts
+     below it. */
+  .world-hero .hero-copy { padding-top: clamp(40px, 6vw, 72px); }
 
 </style>

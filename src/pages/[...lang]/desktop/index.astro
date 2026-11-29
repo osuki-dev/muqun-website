@@ -58,12 +58,12 @@ const computers = [copy.thisComputer, "studio", "laptop"];
   <div class="desktop-page">
     <Container>
       <section class="desktop-hero" aria-labelledby="desktop-title">
+        <h1 id="desktop-title">
+          {copy.lead}
+          <br />
+          <span>{copy.accent}</span>
+        </h1>
         <div class="desktop-hero-copy">
-          <h1 id="desktop-title">
-            {copy.lead}
-            <br />
-            <span>{copy.accent}</span>
-          </h1>
           <p class="desktop-intro">{copy.intro}</p>
           <p class="desktop-platforms">{copy.platforms}</p>
           <DesktopInstall locale={locale} />

@@ -60,7 +60,7 @@ const { items, label, class: className } = Astro.props;
     padding-inline: var(--mq-space-3);
     pointer-events: none;
 
-    --mq-focus-offset: var(--mq-surface-raised, var(--mq-canvas));
+    --mq-focus-offset: var(--mq-card);
   }
 
   .mq-statusline__items {
@@ -78,7 +78,7 @@ const { items, label, class: className } = Astro.props;
     scrollbar-width: none;
     pointer-events: auto;
 
-    background: color-mix(in srgb, var(--mq-canvas) 92%, var(--mq-text) 0%);
+    background: var(--mq-card);
     border: 1px solid var(--mq-hairline);
     border-radius: var(--mq-radius-full);
     box-shadow: 0 10px 30px color-mix(in srgb, var(--mq-text) 10%, transparent);
