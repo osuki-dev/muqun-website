@@ -1,11 +1,18 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Button from "@/components/Button.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
 import Container from "@/components/Container.astro";
 import DesktopInstall from "@/components/DesktopInstall.astro";
 import DesktopGuide from "@/components/DesktopGuide.astro";
+import DesktopShot from "@/components/DesktopShot.astro";
 import { desktopCopy } from "@/i18n/desktop";
+import { getMuqunCopy } from "@/i18n/muqun";
+import { worldCopy } from "@/i18n/world";
+import { getChrome } from "@/i18n/chrome";
 import { defaultLocale, localizedPath, siteLocaleCodes } from "@/lib/locales";
+import { appStoreUrl, gatewayInstallCommand, playStoreUrl } from "@/lib/muqun-links";
+import { appStoreAvailable } from "@/lib/muqun-release";
 import "@/styles/desktop.css";
 
 export function getStaticPaths() {
@@ -16,6 +23,8 @@ export function getStaticPaths() {
 }
 const { locale } = Astro.props;
 const copy = desktopCopy[locale];
+const world = worldCopy[locale];
+const muqun = getMuqunCopy(locale);
 const desktop = localizedPath("/desktop", locale);
 const guide = `${desktop}#install`;
 const agents = [
@@ -30,182 +39,121 @@ const agents = [
   "Qoder",
   "Pi",
 ];
+/** The tour, in the order a session meets them; each with its real screen. */
+const tour = [
+  { shot: "session-live", entry: copy.features[0] },
+  { shot: "terminals", entry: copy.features[1] },
+  { shot: "remote", entry: copy.features[2] },
+  { shot: "gateway", entry: copy.features[3] },
+];
+const computers = [copy.thisComputer, "studio", "laptop"];
 ---
 
 <Layout
   lang={locale}
   title={`Muqun Desktop — ${copy.lead} ${copy.accent}`}
   description={copy.intro}
-  ogImage="/shots/desktop/review.webp"
+  ogImage="/shots/desktop/session-light.webp"
 >
   <div class="desktop-page">
     <Container>
       <section class="desktop-hero" aria-labelledby="desktop-title">
-        <div class="desktop-eyebrow">
-          <span class="desktop-signal" aria-hidden="true"></span> MUQUN /
-          DESKTOP
-        </div>
-        <div>
+        <div class="desktop-hero-copy">
           <h1 id="desktop-title">
             {copy.lead}
             <br />
             <span>{copy.accent}</span>
           </h1>
           <p class="desktop-intro">{copy.intro}</p>
+          <p class="desktop-platforms">{copy.platforms}</p>
           <DesktopInstall locale={locale} />
         </div>
-        <figure class="desktop-hero-shot">
-          <a
-            href="/shots/desktop/review.webp"
-            target="_blank"
-            rel="noopener"
-            aria-label={copy.features[0][0]}
-          >
-            <img
-              src="/shots/desktop/review.webp"
-              width="1600"
-              height="1000"
-              alt={copy.features[0][0]}
-              fetchpriority="high"
-            />
-          </a>
-        </figure>
       </section>
+    </Container>
+    <Container width="wide">
+      <figure class="desktop-hero-shot">
+        <DesktopShot name="session" alt={copy.features[0][0]} eager />
+        <figcaption>
+          <ol class="desktop-rail">
+            {computers.map((name) => (
+              <li>
+                <span class="desktop-rail-dot" aria-hidden="true" />
+                {name}
+              </li>
+            ))}
+          </ol>
+        </figcaption>
+      </figure>
+    </Container>
+    <Container>
       <section class="desktop-agents" aria-label={copy.agents}>
-        <p class="desktop-mono">{copy.agents}</p>
+        <p>{copy.agents}</p>
         <ul>
           {agents.map((agent) => (
             <li>{agent}</li>
           ))}
         </ul>
       </section>
-      <section
-        id="workspace"
-        class="desktop-workspace"
-        aria-labelledby="workspace-title"
-      >
-        <div class="desktop-section-heading">
-          <p class="desktop-eyebrow">01 / WORKSPACE</p>
-          <h2 id="workspace-title">{copy.workspace}</h2>
-        </div>
-        <div class="desktop-feature-intro">
-          <span class="desktop-feature-index" aria-hidden="true">
-            01
-          </span>
-          <h3>{copy.features[0][0]}</h3>
-          <p>{copy.features[0][1]}</p>
-        </div>
-        <div class="desktop-feature-row">
-          <div class="desktop-feature-copy">
-            <span class="desktop-feature-index" aria-hidden="true">
-              02
-            </span>
-            <h3>{copy.features[1][0]}</h3>
-            <p>{copy.features[1][1]}</p>
-            <span class="desktop-keyhint" aria-hidden="true">
-              <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>\</kbd>
-            </span>
-          </div>
-          <figure class="desktop-detail-shot">
-            <a
-              href="/shots/desktop/workspace.webp"
-              target="_blank"
-              rel="noopener"
-              aria-label={copy.features[1][0]}
-            >
-              <img
-                src="/shots/desktop/workspace.webp"
-                width="1600"
-                height="1000"
-                alt={copy.features[1][0]}
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-          </figure>
-        </div>
-        <div class="desktop-feature-row desktop-feature-row--reverse">
-          <div class="desktop-feature-copy">
-            <span class="desktop-feature-index" aria-hidden="true">
-              03
-            </span>
-            <h3>{copy.features[2][0]}</h3>
-            <p>{copy.features[2][1]}</p>
-            <a class="desktop-text-link" href={`${desktop}#shortcuts`}>
-              {copy.shortcuts} →
-            </a>
-          </div>
-          <figure class="desktop-detail-shot">
-            <a
-              href="/shots/desktop/commands.webp"
-              target="_blank"
-              rel="noopener"
-              aria-label={copy.features[2][0]}
-            >
-              <img
-                src="/shots/desktop/commands.webp"
-                width="1600"
-                height="1000"
-                alt={copy.features[2][0]}
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-          </figure>
-        </div>
-      </section>
-    </Container>
-    <section class="desktop-routine" aria-labelledby="routine-title">
-      <Container>
-        <div class="desktop-section-heading">
-          <p class="desktop-eyebrow">02 / EVERYDAY</p>
-          <h2 id="routine-title">{copy.routine}</h2>
-        </div>
-        <ol class="desktop-steps">
-          {copy.steps.map(([title, body], index) => (
-            <li>
-              <span class="desktop-mono">0{index + 1}</span>
+      <section id="workspace" class="desktop-tour" aria-labelledby="workspace-title">
+        <h2 id="workspace-title" class="desktop-section-title">{copy.workspace}</h2>
+        {tour.map(({ shot, entry: [title, body] }, index) => (
+          <article class:list={["desktop-tour-row", index % 2 === 1 && "desktop-tour-row--reverse"]}>
+            <div class="desktop-tour-copy">
               <h3>{title}</h3>
               <p>{body}</p>
-            </li>
-          ))}
-        </ol>
-      </Container>
-    </section>
-    <Container>
+            </div>
+            <figure class="desktop-tour-shot">
+              <DesktopShot name={shot} alt={title} />
+            </figure>
+          </article>
+        ))}
+      </section>
       <section class="desktop-connections" aria-labelledby="connection-title">
-        <div class="desktop-section-heading">
-          <p class="desktop-eyebrow">03 / YOUR COMPUTERS</p>
-          <h2 id="connection-title">{copy.connection}</h2>
-        </div>
+        <h2 id="connection-title" class="desktop-section-title">{copy.connection}</h2>
         <div class="desktop-connection-grid">
-          {[copy.local, copy.remote].map(([title, body], index) => (
+          {[copy.local, copy.remote].map(([title, body]) => (
             <article>
-              <div class="desktop-connection-line" aria-hidden="true">
-                <span>DESKTOP</span>
-                <span>{index === 0 ? "→" : "↔"}</span>
-                <span>{index === 0 ? "LOCAL AGENTS" : "GATEWAY"}</span>
-              </div>
               <h3>{title}</h3>
               <p>{body}</p>
             </article>
           ))}
         </div>
       </section>
+      <section class="desktop-set" aria-labelledby="set-title">
+        <h2 id="set-title" class="desktop-section-title">{copy.set.heading}</h2>
+        <div class="desktop-set-grid">
+          <article>
+            <h3>Muqun Desktop</h3>
+            <p>{copy.set.desktop}</p>
+            <a class="desktop-text-link" href="#install">{copy.guide}</a>
+          </article>
+          <article>
+            <h3>Muqun Gateway</h3>
+            <p>{copy.set.gateway}</p>
+            <CodeBlock
+              code={gatewayInstallCommand}
+              label="macOS · Linux"
+              copy
+              wrap
+              copyLabel={world.copyLabel}
+              copiedLabel={muqun.hero.copiedLabel}
+            />
+          </article>
+          <article>
+            <h3>{getChrome(locale).site.name}</h3>
+            <p>{copy.set.app}</p>
+            <p class="desktop-set-links">
+              {appStoreAvailable && <a class="desktop-text-link" href={appStoreUrl}>App Store ↗</a>}
+              <a class="desktop-text-link" href={playStoreUrl}>Google Play ↗</a>
+            </p>
+          </article>
+        </div>
+      </section>
       <DesktopGuide locale={locale} />
       <section class="desktop-next" aria-labelledby="next-title">
-        <img
-          src="/app-icon-512.png"
-          width="64"
-          height="64"
-          alt=""
-          loading="lazy"
-        />
-        <div>
-          <p class="desktop-eyebrow">MUQUN DESKTOP</p>
-          <h2 id="next-title">{copy.ready}</h2>
-        </div>
-        <Button href={guide} variant="primary" size="lg" arrow>
+        <img src="/app-icon-512.png" width="64" height="64" alt="" loading="lazy" />
+        <h2 id="next-title">{copy.ready}</h2>
+        <Button href={guide} variant="primary" size="lg">
           {copy.guide}
         </Button>
       </section>

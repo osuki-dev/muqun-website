@@ -3,7 +3,7 @@ import type { MuqunCopy } from './types';
 export const copy: MuqunCopy = {
   "meta": {
     "title": "Muqun — 어디서나, 내 에이전트와 함께",
-    "description": "자리를 비운 사이 코딩 에이전트가 멈춰 서서 권한을 묻습니다. Muqun은 그 답을 휴대폰에 올려 둡니다. 진짜 터미널, 잠금 화면에서 하는 승인, 그리고 주머니에서 시작하는 새 작업까지. 내 Mac 또는 Linux 머신으로 곧장 연결됩니다."
+    "description": "Linux와 macOS용 Muqun Desktop, 휴대폰과 태블릿용 Muqun 앱. 직접 실행하는 Gateway를 통해 내 컴퓨터의 코딩 에이전트를 한곳에서. 유지되는 터미널, 어디서나 승인, 계정도 중계도 없습니다."
   },
   "hero": {
     "installLabel": "그다음, 내 컴퓨터에서:",

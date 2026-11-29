@@ -1,0 +1,70 @@
+---
+/**
+ * A real Muqun Desktop screenshot, in the page's colour scheme.
+ *
+ * Each shot exists twice, rendered by Desktop itself in its light and dark
+ * themes (`scripts/shots.ts`). Both are in the markup and the page's theme
+ * decides which one shows, so the manual light/dark switch is followed, not
+ * only the system setting. A hidden lazy image is never fetched, so only the
+ * visible one costs a download; the eager hero pays for both, which is two
+ * small AVIFs.
+ */
+interface Props {
+  /** `session`, `terminals`, `remote` or `gateway`: public/shots/desktop/<name>-<scheme>. */
+  name: string;
+  alt: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { name, alt, eager = false, class: className } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<span class:list={['mq-desktop-shot', className]}>
+  {
+    (['light', 'dark'] as const).map((scheme) => (
+      <picture class={`mq-desktop-shot__${scheme}`}>
+        <source srcset={`/shots/desktop/${name}-${scheme}.avif`} type="image/avif" />
+        <img
+          src={`/shots/desktop/${name}-${scheme}.webp`}
+          width="1600"
+          height="1000"
+          alt={alt}
+          loading={loading}
+          decoding="async"
+          fetchpriority={eager && scheme === 'light' ? 'high' : undefined}
+        />
+      </picture>
+    ))
+  }
+</span>
+
+<style>
+  .mq-desktop-shot {
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--mq-text) 6%, transparent),
+      0 24px 60px -20px color-mix(in srgb, var(--mq-text) 28%, transparent);
+  }
+
+  .mq-desktop-shot img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .mq-desktop-shot__dark {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .mq-desktop-shot__light {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .mq-desktop-shot__dark {
+    display: block;
+  }
+</style>

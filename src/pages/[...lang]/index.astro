@@ -33,6 +33,7 @@ const copy = getMuqunCopy(locale),
   world = worldCopy[locale];
 const features = getFeatures(locale);
 const help = gatewayHelp[locale];
+const desktopInstall = `${localizedPath("/desktop", locale)}#install`;
 const release = releaseHome[locale];
 const agents = { ...agentsHome[locale], facts: [...agentsHome[locale].facts.slice(1, 4), release.credentials] };
 const fresh = features.filter((feature) => feature.group === "new");
@@ -53,7 +54,7 @@ const featuredAgents = ['Codex', 'OpenCode'];
 const agentsGuideHref = `${localizedPath("/support", locale)}#agents`;
 ---
 
-<Layout lang={locale} title={copy.meta.title} description={world.intro} version="4.0.0">
+<Layout lang={locale} title={copy.meta.title} description={world.intro}>
   <div id="world-story" class="world-story">
     <div class="world-stage">
       <PocketWorld client:load />
@@ -61,18 +62,18 @@ const agentsGuideHref = `${localizedPath("/support", locale)}#agents`;
     <div class="world-content">
       <section class="world-hero story-chapter" id="pocket">
         <div class="hero-copy">
-          <p class="world-eyebrow">
-            <span class="signal-dot"></span> MUQUN / 4.0.0
-          </p>
           <h1>
             <span class="hero-title-lead">{world.title}</span>{" "}
             <span class="hero-title-accent">{world.accent}</span>
           </h1>
           <p class="world-intro">{world.intro}</p>
           <div class="world-actions">
+            <a class="world-button primary" href={desktopInstall}>
+              {world.desktopCta}
+            </a>
             {appStoreAvailable ? (
-              <a class="world-button primary" href={appStoreUrl} data-tip={storePromoActive ? world.appStoreTip : undefined}>
-                <span aria-hidden="true">↗</span> App Store
+              <a class="world-button secondary" href={appStoreUrl} data-tip={storePromoActive ? world.appStoreTip : undefined}>
+                App Store <span aria-hidden="true">↗</span>
               </a>
             ) : (
               <p>{copy.review.status}</p>
@@ -90,20 +91,22 @@ const agentsGuideHref = `${localizedPath("/support", locale)}#agents`;
             ))}
           </div>
         </div>
-        <a class="hero-coordinate hero-scroll" href="#connect">
+        <a class="hero-coordinate hero-scroll" href="#desktop">
           {world.explore} <span aria-hidden="true">↓</span>
         </a>
         <div class="hero-wordmark" aria-hidden="true">
           muqun<span>®</span>
         </div>
       </section>
+      {/* Desktop is the centre of the product now, so it is the first thing
+          after the pitch: the real window, and the computers it reaches. */}
+      <DesktopCallout locale={locale} id="desktop" />
       {/* The intro film, cut for 3.0 and not yet re-shot for 4.0: labelled as
           the film, not as a version, so the page does not carry two numbers. */}
       <section id="film" class="home-film" aria-label={copy.footer.heading}>
         <p class="world-eyebrow">MUQUN / FILM · 0:20</p>
         <FilmPanel src={introVideoSrc} poster={introVideoPoster} portraitSrc={introVideoPortraitSrc} portraitPoster={introVideoPortraitPoster} alt={copy.footer.heading} playLabel={copy.hero.videoPlayLabel} length="0:20" />
       </section>
-      <DesktopCallout locale={locale} />
       {/* How it works, straight after the film: the half of the setup a
           visitor does not expect is the one command on their own computer,
           so it is the first thing after the pitch rather than the sixth. */}
@@ -117,10 +120,7 @@ const agentsGuideHref = `${localizedPath("/support", locale)}#agents`;
               <div>
                 <h3>{world.how1Title}</h3>
                 <p>{world.how1Body}</p>
-                <p class="world-step-links">
-                  {appStoreAvailable && <a class="text-link" href={appStoreUrl}>App Store ↗</a>}
-                  <a class="text-link" href={playStoreUrl}>Google Play ↗</a>
-                </p>
+                <CodeBlock copy wrap code={gatewayInstallCommand} label={copy.hero.installLabel} copyLabel={world.copyLabel} copiedLabel={copy.hero.copiedLabel} />
               </div>
             </li>
             <li>
@@ -128,7 +128,11 @@ const agentsGuideHref = `${localizedPath("/support", locale)}#agents`;
               <div>
                 <h3>{world.how2Title}</h3>
                 <p>{world.how2Body}</p>
-                <CodeBlock copy wrap code={gatewayInstallCommand} label={copy.hero.installLabel} copyLabel={world.copyLabel} copiedLabel={copy.hero.copiedLabel} />
+                <p class="world-step-links">
+                  <a class="text-link" href={desktopInstall}>{world.desktopCta} ↗</a>
+                  {appStoreAvailable && <a class="text-link" href={appStoreUrl}>App Store ↗</a>}
+                  <a class="text-link" href={playStoreUrl}>Google Play ↗</a>
+                </p>
               </div>
             </li>
             <li>
@@ -246,8 +250,11 @@ const agentsGuideHref = `${localizedPath("/support", locale)}#agents`;
           <p class="world-eyebrow">07 / MUQUN</p>
           <h2>{world.end}</h2>
           <div class="world-actions">
+            <a class="world-button primary" href={desktopInstall}>
+              {world.desktopCta}
+            </a>
             {appStoreAvailable && (
-              <a class="world-button primary" href={appStoreUrl} data-tip={storePromoActive ? world.appStoreTip : undefined}>
+              <a class="world-button secondary" href={appStoreUrl} data-tip={storePromoActive ? world.appStoreTip : undefined}>
                 {copy.footer.appStore} ↗
               </a>
             )}
@@ -274,4 +281,5 @@ const agentsGuideHref = `${localizedPath("/support", locale)}#agents`;
     scroll-margin-top: 6rem;
   }
   .home-film :global(.mq-film) { margin-inline: auto; }
+
 </style>
