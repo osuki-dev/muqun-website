@@ -292,6 +292,12 @@
     let trigger: ReturnType<typeof ScrollTrigger.create> | undefined;
     const state = { progress: 0, parallax: 0 };
     const aim = new T.Vector3();
+    const videoHint = document.createElement("span");
+    videoHint.className = "scene-video-hint";
+    videoHint.setAttribute("aria-hidden", "true");
+    videoHint.textContent = "▷";
+    story.appendChild(videoHint);
+    const screenCenter = new T.Vector3();
     const render = () => {
       if (!active || disposed || document.hidden) return;
       const value = Math.max(0, Math.min(endpoints.length - 1, state.progress)),
@@ -342,6 +348,12 @@
       }
       packets.instanceMatrix.needsUpdate = true;
       renderer.render(scene, camera);
+      appSurface.getWorldPosition(screenCenter).project(camera);
+      const bounds = canvas.getBoundingClientRect();
+      videoHint.hidden =
+        !appScreen.visible || screenCenter.z < -1 || screenCenter.z > 1;
+      videoHint.style.left = `${bounds.left + ((screenCenter.x + 1) * bounds.width) / 2}px`;
+      videoHint.style.top = `${bounds.top + ((1 - screenCenter.y) * bounds.height) / 2}px`;
       if (import.meta.env.DEV) {
         story.dataset.drawCalls = String(renderer.info.render.calls);
         story.dataset.triangles = String(renderer.info.render.triangles);
@@ -357,6 +369,8 @@
       videoFrame = requestAnimationFrame(videoTick);
     };
     const syncPlayback = () => {
+      story.dataset.videoPlaying = String(!appVideo.paused);
+      videoHint.textContent = appVideo.paused ? "▷" : "Ⅱ";
       if (playButton) {
         playButton.setAttribute("aria-pressed", String(!appVideo.paused));
         const glyph = playButton.querySelector("[data-video-glyph]");
@@ -368,11 +382,13 @@
     const toggleVideo = async () => {
       if (!appVideo.paused) {
         appVideo.pause();
+        syncPlayback();
         return;
       }
       if (!appVideo.src) appVideo.src = introVideoPortraitSrc;
       try {
         await appVideo.play();
+        syncPlayback();
       } catch {
         cleanup();
       }
@@ -382,6 +398,51 @@
     appVideo.addEventListener("playing", syncPlayback);
     appVideo.addEventListener("pause", syncPlayback);
     appVideo.addEventListener("ended", syncPlayback);
+    const videoRay = new T.Raycaster();
+    const pointer = new T.Vector2();
+    const hitsVideo = (event: MouseEvent) => {
+      if (!appScreen.visible || disposed || !active) return false;
+      if (
+        event.target instanceof Element &&
+        event.target.closest(
+          "a, button, input, select, textarea, summary, .scene-copy, .scene-theme-list",
+        )
+      )
+        return false;
+      const bounds = canvas.getBoundingClientRect();
+      pointer.set(
+        ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
+        1 - ((event.clientY - bounds.top) / bounds.height) * 2,
+      );
+      videoRay.setFromCamera(pointer, camera);
+      return videoRay.intersectObject(appSurface, false).length > 0;
+    };
+    let press: { x: number; y: number; scroll: number } | undefined;
+    const pressVideo = (event: PointerEvent) => {
+      press = { x: event.clientX, y: event.clientY, scroll: scrollY };
+    };
+    const cancelPress = () => {
+      press = undefined;
+    };
+    const clickVideo = (event: MouseEvent) => {
+      const start = press;
+      press = undefined;
+      if (
+        !start ||
+        Math.hypot(event.clientX - start.x, event.clientY - start.y) > 12 ||
+        Math.abs(scrollY - start.scroll) > 12 ||
+        !hitsVideo(event)
+      )
+        return;
+      void toggleVideo();
+    };
+    const leaveVideo = () => {
+      delete story.dataset.videoHover;
+    };
+    story.addEventListener("pointerdown", pressVideo);
+    story.addEventListener("pointercancel", cancelPress);
+    story.addEventListener("click", clickVideo);
+    story.addEventListener("pointerleave", leaveVideo);
     const advance = gsap.quickTo(state, "progress", {
       duration: 0.7,
       ease: "power2.out",
@@ -447,6 +508,7 @@
     visibility.observe(story);
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
+      story.dataset.videoHover = String(hitsVideo(event));
       gsap.to(state, {
         parallax: (event.clientX / innerWidth - 0.5) * 0.22,
         duration: 1,
@@ -469,6 +531,13 @@
       appVideo.pause();
       cancelAnimationFrame(videoFrame);
       playButton?.removeEventListener("click", toggleVideo);
+      story.removeEventListener("pointerdown", pressVideo);
+      story.removeEventListener("pointercancel", cancelPress);
+      story.removeEventListener("click", clickVideo);
+      story.removeEventListener("pointerleave", leaveVideo);
+      delete story.dataset.videoHover;
+      delete story.dataset.videoPlaying;
+      videoHint.remove();
       appVideo.removeAttribute("src");
       appVideo.load();
       appVideo.remove();

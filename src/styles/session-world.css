@@ -257,6 +257,33 @@
   color: #d5f7fb;
   cursor: pointer;
 }
+.session-story[data-video-hover="true"] {
+  cursor: pointer;
+}
+.scene-video-hint {
+  position: fixed;
+  z-index: 3;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid #b5f5fb99;
+  border-radius: 50%;
+  background: #0c101ed9;
+  color: #d5f7fb;
+  font: 28px/1 var(--mq-font-body);
+  box-shadow: 0 8px 32px #0006;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.scene-video-hint[hidden] {
+  display: none;
+}
+.session-story[data-video-playing="true"]:not([data-video-hover="true"])
+  .scene-video-hint {
+  opacity: 0;
+}
 .session-story[data-world="ready"] .scene-video-control {
   display: inline-flex;
 }
