@@ -17,32 +17,19 @@ import { themesRepoConfig } from './themes-repo';
 const GITHUB_OWNER = 'osuki-dev';
 
 /**
- * The repository, named once. It was `herdr-gateway` until the gateway stopped
- * being for one backend. GitHub redirects the old path, which is precisely the
- * reason above for not publishing it.
+ * The repository, named once. It holds the Gateway and Desktop. It was
+ * `herdr-gateway`, then `muqun-gateway`, and became `muqun-desktop` on
+ * 2026-12-21; GitHub redirects the old paths, which is precisely the reason
+ * above for not publishing them.
  */
-const GITHUB_REPO = 'muqun-gateway';
-
-export const gatewayRepoUrl = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
+const GITHUB_REPO = 'muqun-desktop';
 
 /**
- * The app itself. What the footer's GitHub link means.
- *
- * It used to point at the gateway, because for a while the gateway was the
- * only half of Muqun anyone could read. Now that the app is open too, a
- * visitor who clicks "GitHub" under an app's marketing page expects that app,
- * and the gateway has its own link in the setup block where it is actually
- * relevant.
- *
- * ── ORDERING, AND IT IS THE WHOLE NOTE ──────────────────────────────────────
- * This repository must be public before this site is deployed. While it is
- * private the link is a 404 for every visitor and a sign-in wall for anyone
- * with a GitHub session, which is worse than the gateway link it replaced.
- * The same rule `muqun-release.ts` applies to the App Store button applies
- * here for the same reason: publish the destination first, then the link.
- * ────────────────────────────────────────────────────────────────────────────
+ * The header and footer "GitHub" links. Gateway and Desktop are the public
+ * half of Muqun; the app's source is private, and `osuki-dev/muqun-app` holds
+ * only a README and the issue forms (see `feedbackIssueUrl`).
  */
-export const appRepoUrl = `https://github.com/${GITHUB_OWNER}/muqun-app`;
+export const gatewayRepoUrl = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
 
 /**
  * Where the installer actually lives. Both published addresses 302 here.
@@ -133,8 +120,9 @@ export const gatewayManageCommand = 'muqun-gateway manage';
  * binary has its address compiled in, so it keeps receiving reports from
  * everyone on that build no matter what this page says.
  *
- * Same ordering rule as `appRepoUrl` above: the repository has to be public
- * before this site is deployed, or this button is a 404.
+ * `osuki-dev/muqun-app` is a public, issues-only repository: the app's source
+ * moved to the private `muqun-mobile` on 2026-12-21 and a new public
+ * repository took the old name, so this address keeps working.
  */
 export const feedbackIssueUrl = `https://github.com/${GITHUB_OWNER}/muqun-app/issues/new/choose`;
 
@@ -149,8 +137,8 @@ export const feedbackIssueUrl = `https://github.com/${GITHUB_OWNER}/muqun-app/is
  * through the environment; the owner is deliberately not `GITHUB_OWNER` above
  * so that a fork can be pointed at without touching the app's links.
  *
- * Same ordering rule as `appRepoUrl`: while this repository is private the
- * raw host answers 404 and the gallery shows its empty state. The page is
+ * Publish the destination before the link: while this repository is private
+ * the raw host answers 404 and the gallery shows its empty state. The page is
  * built against the public URL shape regardless; `scripts/themes-dev-source.mjs`
  * is how a maintainer sees it populated before the flip.
  */
