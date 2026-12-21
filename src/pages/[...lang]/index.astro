@@ -19,7 +19,6 @@ import { desktopCopy } from "@/i18n/desktop";
 import { getMuqunCopy } from "@/i18n/muqun";
 import { agentsHome } from "@/i18n/agents-home";
 import { worldCopy } from "@/i18n/world";
-import { getFeatures } from "@/lib/features";
 import { localizedPath, siteLocaleCodes, defaultLocale } from "@/lib/locales";
 import { appStoreUrl, playStoreUrl } from "@/lib/muqun-links";
 import { appStoreAvailable } from "@/lib/muqun-release";
@@ -33,7 +32,6 @@ export function getStaticPaths() {
 const { locale } = Astro.props;
 const copy = getMuqunCopy(locale),
   world = worldCopy[locale];
-const features = getFeatures(locale);
 const desktopInstall = "#install";
 const agents = agentsHome[locale];
 
@@ -61,9 +59,9 @@ const agentFeature = featureCopy[locale].agents;
     <nav class="scene-nav" aria-label={world.explore}>
       {[
         ["pocket", "Muqun"],
+        ["app", "App"],
         ["workspace", "Agent Session"],
         ["tools", world.whatsNew],
-        ["app", "App"],
         ["connect", copy.setup.paneLabel],
         ["themes", copy.delight.paneLabel],
         ["anywhere", world.desktopCta],
@@ -98,9 +96,45 @@ const agentFeature = featureCopy[locale].agents;
         <DesktopShot name="session" alt={desk.features[0][0]} eager />
       </figure>
     </section>
+    <section class="scene-chapter scene-app" id="app" data-scene>
+      <div class="scene-copy">
+        <p class="scene-eyebrow">01 / MUQUN APP</p>
+        <h2>{agents.heading}</h2>
+        <p>{desk.set.app}</p>
+        <button
+          class="scene-video-control"
+          data-app-video-play
+          aria-pressed="false"
+        >
+          <span data-video-glyph aria-hidden="true">
+            ▷
+          </span>
+          Muqun App · 0:20
+        </button>
+        <div class="scene-actions">
+          {appStoreAvailable && (
+            <a class="scene-primary" href={appStoreUrl}>
+              App Store ↗
+            </a>
+          )}
+          <a href={playStoreUrl}>Google Play ↗</a>
+        </div>
+      </div>
+      <div class="scene-app-film">
+        <FilmPanel
+          src={introVideoSrc}
+          poster={introVideoPoster}
+          portraitSrc={introVideoPortraitSrc}
+          portraitPoster={introVideoPortraitPoster}
+          alt={agents.heading}
+          playLabel={copy.hero.videoPlayLabel}
+          length="0:20"
+        />
+      </div>
+    </section>
     <section class="scene-chapter" id="workspace" data-scene>
       <div class="scene-copy">
-        <p class="scene-eyebrow">01 / AGENT SESSION</p>
+        <p class="scene-eyebrow">02 / AGENT SESSION</p>
         <h2>{session.heading}</h2>
         <p>{agentFeature[1]}</p>
         <div class="scene-agents">
@@ -118,7 +152,7 @@ const agentFeature = featureCopy[locale].agents;
     </section>
     <section class="scene-chapter scene-right" id="tools" data-scene>
       <div class="scene-copy">
-        <p class="scene-eyebrow">02 / IN THE SESSION</p>
+        <p class="scene-eyebrow">03 / IN THE SESSION</p>
         <h2>{desk.features[0][0]}</h2>
         <p>{desk.features[0][1]}</p>
         <ul class="scene-facts">
@@ -136,39 +170,6 @@ const agentFeature = featureCopy[locale].agents;
       <figure class="scene-fallback">
         <DesktopShot name="session-live" alt={desk.features[0][0]} />
       </figure>
-    </section>
-    <section class="scene-chapter" id="app" data-scene>
-      <div class="scene-copy">
-        <p class="scene-eyebrow">03 / WITH YOU</p>
-        <h2>{agents.heading}</h2>
-        <p>{desk.set.app}</p>
-        <ul class="scene-facts">
-          {features
-            .filter((f) => ["approve", "send", "files"].includes(f.id))
-            .map((f) => (
-              <li>{f.title}</li>
-            ))}
-        </ul>
-        <div class="scene-actions">
-          {appStoreAvailable && (
-            <a class="scene-primary" href={appStoreUrl}>
-              App Store ↗
-            </a>
-          )}
-          <a href={playStoreUrl}>Google Play ↗</a>
-        </div>
-        <div class="scene-mobile-film">
-          <FilmPanel
-            src={introVideoSrc}
-            poster={introVideoPoster}
-            portraitSrc={introVideoPortraitSrc}
-            portraitPoster={introVideoPortraitPoster}
-            alt={copy.footer.heading}
-            playLabel={copy.hero.videoPlayLabel}
-            length="0:20"
-          />
-        </div>
-      </div>
     </section>
     <section class="scene-chapter" id="connect" data-scene>
       <div class="scene-copy">
