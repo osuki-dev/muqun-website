@@ -18,7 +18,7 @@ export const copy: MuqunCopy = {
   },
   "delight": {
     "paneLabel": "make it yours",
-    "heading": "Pick a theme. The terminal changes with it."
+    "heading": "Выберите тему — терминал сменит её вместе с приложением."
   },
   "promise": {
     "paneLabel": "конфиденциальность",
