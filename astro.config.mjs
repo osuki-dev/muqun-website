@@ -90,9 +90,15 @@ export default defineConfig({
       },
       {
         name: 'separate-build-and-preview-caches',
-        config: (_config, { command }) => ({
-          cacheDir: `node_modules/.vite-${command}-${process.argv.includes('check') ? 'check' : 'app'}`,
-        }),
+        config: (_config, { command }) => {
+          // Astro also starts Vite in "serve" mode while building. Isolating
+          // only by Vite's command lets production JSX overwrite the dev cache.
+          const task =
+            process.argv.find((arg) =>
+              ['dev', 'build', 'check', 'sync', 'preview'].includes(arg),
+            ) ?? command;
+          return { cacheDir: `node_modules/.vite-${task}-${command}` };
+        },
       },
     ],
   },
