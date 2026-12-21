@@ -84,7 +84,7 @@ export const gatewayInstallCommand = `curl -fsSL ${gatewayInstallUrl} | sh`;
 
 /** The website build bundles the Desktop installer under its canonical URL. */
 export const desktopInstallUrl = 'https://muqun.dev/desktop.sh';
-export const desktopPreviewInstallCommand = `curl -fsSL ${desktopInstallUrl} | sh -s -- --channel preview`;
+export const desktopInstallCommand = `curl -fsSL ${desktopInstallUrl} | sh`;
 
 /**
  * Download, read, then run — the same file all three times.
