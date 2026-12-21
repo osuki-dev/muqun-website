@@ -217,6 +217,18 @@
     appScreen.position.set(4.8, 2.5, 3);
     appScreen.rotation.y = -0.12;
     appScreen.visible = false;
+    // The phone belongs to the App chapter only: it fades in as that chapter
+    // arrives and out as it leaves. Its materials are its own copies so the
+    // fade does not dim the shared frame lines of the other panels.
+    const appFades: { material: InstanceType<typeof T.Material>; base: number }[] = [];
+    appScreen.traverse((object) => {
+      if (object instanceof T.Mesh || object instanceof T.Line) {
+        const material = (object.material as InstanceType<typeof T.Material>).clone();
+        material.transparent = true;
+        object.material = material;
+        appFades.push({ material, base: material.opacity });
+      }
+    });
     const appSurface = appScreen.children[0] as InstanceType<typeof T.Mesh>;
     const appMaterial = appSurface.material as InstanceType<
       typeof T.MeshBasicMaterial
@@ -327,11 +339,19 @@
       );
       camera.lookAt(aim);
       session.rotation.y = -0.12 + Math.min(value, 1) * 0.12;
-      const appFocus = Math.max(0, 1 - Math.abs(value - 1));
-      appScreen.visible = appFocus > 0.15;
+      // 1 while the App chapter is on screen, 0 before and after it.
+      const appFade = Math.max(
+        0,
+        Math.min(1, (value - 0.6) / 0.3, (1.75 - value) / 0.3),
+      );
+      const appEase = gsap.parseEase("power2.out")(appFade);
+      appScreen.visible = appFade > 0.01;
+      for (const { material, base } of appFades)
+        material.opacity = base * appEase;
+      appScreen.position.y = 2.5 - (1 - appEase) * 0.9;
       appScreen.rotation.y = -0.12 + (value - 1) * 0.2;
-      appScreen.scale.setScalar(0.9 + appFocus * 0.1);
-      if (appFocus < 0.15 && !appVideo.paused) appVideo.pause();
+      appScreen.scale.setScalar(0.9 + appEase * 0.1);
+      if (appFade < 0.5 && !appVideo.paused) appVideo.pause();
       tools.position.z = -3 + Math.max(0, 1 - Math.abs(value - 3)) * 1.2;
       core.rotation.y = -0.15 + value * 0.035;
       gridMaterial.uniforms.progress.value = value;
