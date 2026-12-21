@@ -328,15 +328,95 @@
 .scene-outro .scene-copy {
   width: min(700px, 80vw);
 }
+/* The install command sits on its own solid card so the 3D panels behind it
+   never show through, and reads as one block: title, command, notes. */
 .scene-outro #install {
-  margin: 36px auto 0;
-  text-align: left;
+  margin: 40px auto 0;
   max-width: 560px;
+  padding: 22px 22px 20px;
+  text-align: left;
+  background: #0f1728f2;
+  border: 1px solid #ffffff1c;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px #02050c99;
+  backdrop-filter: blur(14px);
 }
 .scene-outro #install h2 {
-  font-size: 18px;
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: 0;
-  margin-bottom: 14px;
+  margin: 0 0 14px;
+  color: #eff3fc;
+}
+/* One row: the command, then its copy button; the platform caption above. */
+.scene-outro #install .mq-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin: 0;
+  border-radius: 10px;
+  background: #080e1b;
+  border: 1px solid #ffffff1a;
+}
+.scene-outro #install .mq-code__bar {
+  display: contents;
+}
+.scene-outro #install .mq-code__label {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  padding: 10px 14px 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #8796b0;
+}
+.scene-outro #install .mq-code__pre {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  padding: 6px 14px 12px;
+  background: none;
+  border: 0;
+  font-size: 14px;
+}
+.scene-outro #install .mq-code__line:first-child::before {
+  content: "$ ";
+  color: #5f6f8c;
+}
+/* Wrap a long command at its spaces, never inside the URL. */
+.scene-outro #install .mq-code__line {
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.scene-outro #install .mq-code__copy {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  margin-right: 10px;
+}
+@media (max-width: 600px) {
+  .scene-outro #install {
+    padding: 18px 16px 16px;
+  }
+  /* The copy button joins the caption row so the command gets the full width. */
+  .scene-outro #install .mq-code__copy {
+    grid-row: 1;
+    align-self: start;
+    margin: 6px 6px 0 0;
+  }
+  .scene-outro #install .mq-code__pre {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+}
+.scene-outro #install > a {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #8fd9e2;
+}
+.scene-outro #install > p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #a7b2c9;
 }
 html body .session-story .mq-code {
   --mq-code-bg: #151e30;
@@ -354,6 +434,7 @@ html body .session-story .mq-code__copy {
 }
 .scene-outro .scene-actions {
   justify-content: center;
+  margin-top: 28px;
 }
 .scene-outro .scene-link {
   margin-inline: auto;
@@ -540,11 +621,6 @@ body:has(.session-story) .header-language summary {
 }
 .session-story[data-active="false"] .scene-nav {
   visibility: hidden;
-}
-.theme-shelf > p {
-  font: 11px var(--mq-font-mono);
-  color: #a7b2c9;
-  margin-bottom: 20px;
 }
 .theme-shelf ul {
   list-style: none;

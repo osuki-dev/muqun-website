@@ -26,9 +26,6 @@ export default function ThemeShelf({
   }, []);
   return (
     <div className="theme-shelf">
-      {entries.length > 0 && (
-        <p>{copy.count.replace("{count}", String(entries.length))}</p>
-      )}
       <ul>
         {entries
           .filter((entry) => themePreviewUrl(entry))
