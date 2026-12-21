@@ -14,10 +14,6 @@
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     if (reduced.matches) return;
     const T = await import("three");
-    const { RoundedBoxGeometry } =
-      await import("three/addons/geometries/RoundedBoxGeometry.js");
-    const { RoomEnvironment } =
-      await import("three/addons/environments/RoomEnvironment.js");
     let renderer: InstanceType<typeof T.WebGLRenderer>;
     try {
       renderer = new T.WebGLRenderer({
@@ -37,110 +33,69 @@
     const scene = new T.Scene();
     scene.background = new T.Color("#0c101e");
     scene.fog = new T.Fog("#0c101e", 23, 60);
-    const pmrem = new T.PMREMGenerator(renderer),
-      room = new RoomEnvironment();
-    const env = pmrem.fromScene(room, 0.04);
-    scene.environment = env.texture;
-    room.dispose();
-    pmrem.dispose();
-    const camera = new T.PerspectiveCamera(36, 1, 0.1, 100);
+    const camera = new T.PerspectiveCamera(38, 1, 0.1, 100);
     const world = new T.Group();
     scene.add(world);
-    const metal = new T.MeshStandardMaterial({
-      color: 0x33415d,
-      metalness: 0.85,
-      roughness: 0.28,
-    });
-    const black = new T.MeshStandardMaterial({
-      color: 0x10192b,
-      metalness: 0.25,
-      roughness: 0.45,
-    });
-    const ground = new T.MeshStandardMaterial({
-      color: 0x121a2b,
-      metalness: 0.6,
-      roughness: 0.36,
-    });
-    const cyan = new T.MeshStandardMaterial({
-      color: 0x00c9e3,
-      emissive: 0x00c9e3,
-      emissiveIntensity: 1.2,
-    });
-    const rose = new T.MeshStandardMaterial({
-      color: 0xf13c79,
-      emissive: 0xf13c79,
-      emissiveIntensity: 0.8,
-    });
     const textures: InstanceType<typeof T.Texture>[] = [];
-    function block(
-      w: number,
-      h: number,
-      d: number,
-      r: number,
-      material: InstanceType<typeof T.Material>,
+    const cyan = new T.LineBasicMaterial({
+      color: 0x25dff1,
+      transparent: true,
+      opacity: 0.7,
+    });
+    const rose = new T.LineBasicMaterial({
+      color: 0xff477e,
+      transparent: true,
+      opacity: 0.65,
+    });
+    const faint = new T.LineBasicMaterial({
+      color: 0x3c6085,
+      transparent: true,
+      opacity: 0.28,
+    });
+    function line(
+      points: number[][],
+      material = cyan,
+      parent: InstanceType<typeof T.Group> = world,
     ) {
-      return new T.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), material);
-    }
-    function cylinder(
-      radius: number,
-      height: number,
-      material: InstanceType<typeof T.Material>,
-    ) {
-      return new T.Mesh(
-        new T.CylinderGeometry(radius, radius, height, 96),
-        material,
-      );
-    }
-    const floor = new T.Mesh(new T.PlaneGeometry(120, 120), ground);
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.65;
-    world.add(floor);
-    const plinth = cylinder(8, 0.4, black);
-    plinth.position.y = -0.35;
-    world.add(plinth);
-    const rim = cylinder(8.02, 0.035, metal);
-    rim.position.y = -0.12;
-    world.add(rim);
-    for (const radius of [7.8, 6.6, 4.7]) {
-      const track = new T.Mesh(
-        new T.TorusGeometry(radius, 0.014, 6, 128),
-        metal,
-      );
-      track.rotation.x = Math.PI / 2;
-      track.position.y = -0.08;
-      world.add(track);
-    }
-    // Inset route lights link grounded stations; they are physical paths in this same space.
-    function path(points: number[][], mat: InstanceType<typeof T.Material>) {
-      const curve = new T.CatmullRomCurve3(
+      const geometry = new T.BufferGeometry().setFromPoints(
         points.map((p) => new T.Vector3(...(p as [number, number, number]))),
       );
-      const mesh = new T.Mesh(
-        new T.TubeGeometry(curve, 64, 0.018, 6, false),
-        mat,
-      );
-      world.add(mesh);
-      return mesh;
+      const object = new T.Line(geometry, material);
+      parent.add(object);
+      return object;
     }
-    path(
-      [
-        [-5, -0.08, 1],
-        [-4, -0.08, 3],
-        [0, -0.08, 4],
-        [4, -0.08, 3],
-        [5, -0.08, 1],
-      ],
-      cyan,
-    );
-    path(
-      [
-        [0, -0.08, -2],
-        [2, -0.08, -4],
-        [5, -0.08, -3],
-        [5, -0.08, 1],
-      ],
-      rose,
-    );
+    // A perspective coordinate field, anti-aliased in screen space. No solid stage or floor.
+    const gridMaterial = new T.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: T.DoubleSide,
+      uniforms: { progress: { value: 0 } },
+      vertexShader: `varying vec3 positionWorld; void main(){vec4 p=modelMatrix*vec4(position,1.);positionWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
+      fragmentShader: `varying vec3 positionWorld; uniform float progress;
+      void main(){vec2 p=positionWorld.xz;vec2 d=max(fwidth(p),vec2(.001));
+      vec2 g=abs(fract(p-.5)-.5)/d;float minor=1.-min(min(g.x,g.y),1.);
+      vec2 majorGrid=abs(fract(p/5.-.5)-.5)/(d/5.);float major=1.-min(min(majorGrid.x,majorGrid.y),1.);
+      float fade=exp(-length(p)*.045);float wave=exp(-abs(p.y+progress*3.)*.8);
+      vec3 color=mix(vec3(.12,.22,.38),vec3(.05,.62,.75),wave*.6);
+      gl_FragColor=vec4(color,(minor*.22+major*.3)*fade);}`,
+    });
+    const grid = new T.Mesh(new T.PlaneGeometry(150, 150), gridMaterial);
+    grid.rotation.x = -Math.PI / 2;
+    grid.position.y = -2.5;
+    world.add(grid);
+    // Sparse coordinate frames make depth legible without a particle cloud.
+    for (let i = 0; i < 9; i++) {
+      const z = -5 - i * 4;
+      line(
+        [
+          [-18, -2.5, z],
+          [-18, 10, z],
+          [18, 10, z],
+          [18, -2.5, z],
+        ],
+        faint,
+      );
+    }
     const loader = new T.TextureLoader();
     async function texture(url: string) {
       const map = await loader.loadAsync(url);
@@ -149,116 +104,150 @@
       textures.push(map);
       return map;
     }
-    function station(
+    function panel(
       width: number,
       height: number,
       map: InstanceType<typeof T.Texture>,
+      accent = cyan,
     ) {
       const group = new T.Group();
-      const body = block(width + 0.18, height + 0.18, 0.16, 0.07, metal);
-      group.add(body);
-      const border = block(width + 0.07, height + 0.07, 0.05, 0.03, black);
-      border.position.z = 0.1;
-      group.add(border);
       const screen = new T.Mesh(
         new T.PlaneGeometry(width, height),
         new T.MeshBasicMaterial({ map, toneMapped: false }),
       );
-      screen.position.z = 0.135;
       group.add(screen);
-      const stem = block(0.18, 1.15, 0.18, 0.025, metal);
-      stem.position.y = -height / 2 - 0.55;
-      group.add(stem);
-      const base = block(width * 0.7, 0.09, 1.2, 0.04, metal);
-      base.position.y = -height / 2 - 1.1;
-      group.add(base);
+      // Exploded glass layers and registration corners, not monitor hardware.
+      for (const z of [-0.12, -0.35, -0.65])
+        line(
+          [
+            [-width / 2, -height / 2, z],
+            [width / 2, -height / 2, z],
+            [width / 2, height / 2, z],
+            [-width / 2, height / 2, z],
+            [-width / 2, -height / 2, z],
+          ],
+          z === -0.12 ? accent : faint,
+          group,
+        );
+      for (const x of [-1, 1])
+        for (const y of [-1, 1])
+          line(
+            [
+              [x * (width / 2 - 0.35), y * (height / 2 + 0.1), 0.03],
+              [x * (width / 2 + 0.1), y * (height / 2 + 0.1), 0.03],
+              [x * (width / 2 + 0.1), y * (height / 2 - 0.35), 0.03],
+            ],
+            accent,
+            group,
+          );
       world.add(group);
       return group;
     }
     let session: InstanceType<typeof T.Group>,
       tools: InstanceType<typeof T.Group>;
     try {
-      session = station(
-        6.4,
-        4,
+      session = panel(
+        7.2,
+        4.5,
         await texture("/shots/desktop/session-dark.webp"),
       );
-      session.position.set(0, 3.045, -0.8);
-      tools = station(
-        3.84,
-        2.4,
+      session.position.set(2.2, 2.2, 0);
+      tools = panel(
+        4.8,
+        3,
         await texture("/shots/desktop/session-live-dark.webp"),
+        rose,
       );
-      tools.position.set(-5, 2.245, 0.8);
-      tools.rotation.y = 0.48;
+      tools.position.set(-4.3, 1.3, -3);
+      tools.rotation.y = 0.3;
     } catch {
       textures.forEach((t) => t.dispose());
-      env.dispose();
       renderer.dispose();
       return;
     }
-    const mobile = new T.Group();
-    world.add(mobile);
-    mobile.position.set(5, 1.78, 1);
-    mobile.rotation.y = -0.35;
-    const phone = block(1.45, 3, 0.19, 0.12, metal);
-    mobile.add(phone);
-    const glass = block(1.32, 2.86, 0.035, 0.1, black);
-    glass.position.z = 0.115;
-    mobile.add(glass);
+    const core = new T.Group();
+    world.add(core);
+    core.position.set(6.5, 1.6, -6);
+    for (let i = 0; i < 4; i++) {
+      const size = 1.7 + i * 0.45,
+        z = -i * 0.32;
+      line(
+        [
+          [-size, -size, z],
+          [size, -size, z],
+          [size, size, z],
+          [-size, size, z],
+          [-size, -size, z],
+        ],
+        i % 2 ? rose : cyan,
+        core,
+      );
+    }
     try {
       const mark = new T.Mesh(
-        new T.PlaneGeometry(0.98, 0.98),
+        new T.PlaneGeometry(2.5, 2.5),
         new T.MeshBasicMaterial({
           map: await texture("/app-icon-512.png"),
           toneMapped: false,
         }),
       );
-      mark.position.z = 0.14;
-      mobile.add(mark);
+      mark.position.z = 0.05;
+      core.add(mark);
     } catch {
-      /* The physical companion station remains visible. */
+      /* The connected coordinate frame remains visible. */
     }
-    const mobileDock = cylinder(1.1, 0.38, metal);
-    mobileDock.position.set(5, 0.09, 1);
-    world.add(mobileDock);
-    // Rear gateway hubs belong to the same platform, visible in the overhead chapter.
-    for (let i = 0; i < 3; i++) {
-      const x = -3 + i * 3;
-      const hub = block(1.1, 0.65, 1.1, 0.09, black);
-      hub.position.set(x, 0.225, -4.6);
-      world.add(hub);
-      const led = block(0.65, 0.025, 0.025, 0.01, i === 1 ? rose : cyan);
-      led.position.set(x, 0.4, -4.03);
-      world.add(led);
-      path(
-        [
-          [x, -0.08, -4],
-          [x, -0.08, -3],
-          [0, -0.08, -2],
-        ],
-        i === 1 ? rose : cyan,
+    const routes: InstanceType<typeof T.CatmullRomCurve3>[] = [];
+    for (const points of [
+      [
+        [-4.3, -0.4, -3],
+        [-4.3, -1.4, -3],
+        [-1, -1.4, -3],
+        [-1, -1.4, 0],
+        [2.2, -1.4, 0],
+        [2.2, -0.2, 0],
+      ],
+      [
+        [2.2, -0.2, 0],
+        [2.2, -1.9, 0],
+        [6.5, -1.9, 0],
+        [6.5, -1.9, -6],
+        [6.5, -0.3, -6],
+      ],
+      [
+        [-4.3, 3, -3],
+        [-4.3, 5, -3],
+        [2.2, 5, -3],
+        [2.2, 4.6, 0],
+      ],
+    ]) {
+      const curve = new T.CatmullRomCurve3(
+        points.map((p) => new T.Vector3(...(p as [number, number, number]))),
+        false,
+        "catmullrom",
+        0.05,
+      );
+      routes.push(curve);
+      line(
+        curve.getPoints(100).map((p) => p.toArray()),
+        routes.length === 2 ? rose : cyan,
       );
     }
-    const hemi = new T.HemisphereLight(0xcddcff, 0x10182c, 1.6);
-    scene.add(hemi);
-    const key = new T.DirectionalLight(0xffffff, 2.5);
-    key.position.set(-4, 10, 8);
-    scene.add(key);
-    const cyanLight = new T.PointLight(0x00cfe7, 35, 18, 2);
-    cyanLight.position.set(-6, 3, 3);
-    scene.add(cyanLight);
-    const roseLight = new T.PointLight(0xff477e, 26, 16, 2);
-    roseLight.position.set(6, 3, -2);
-    scene.add(roseLight);
+    const packets = new T.InstancedMesh(
+      new T.BoxGeometry(0.07, 0.07, 0.22),
+      new T.MeshBasicMaterial({ color: 0xa5f8ff, toneMapped: false }),
+      18,
+    );
+    world.add(packets);
+    const packetMatrix = new T.Matrix4();
+    const packetPose = new T.Object3D();
     const endpoints = [
-      { p: [11, 7, 15], t: [-2, 1, 0], m: [10, 10, 23], mt: [1, 0, 0] },
-      { p: [6, 4, 9], t: [-2, 2, 0], m: [3, 7, 17], mt: [0, 0, 0] },
-      { p: [-8, 5, 8], t: [2, 1, 0], m: [-9, 8, 18], mt: [0, 0, 0] },
-      { p: [8, 4, 6], t: [2, 1, 0], m: [11, 7, 15], mt: [2, 0, 0] },
-      { p: [0, 13, 12], t: [-2, 0, 0], m: [0, 16, 17], mt: [0, 0, 0] },
-      { p: [-10, 8, 17], t: [2, 1, 0], m: [-9, 11, 23], mt: [0, 0, 0] },
-      { p: [0, 7, 18], t: [0, 1, 0], m: [0, 11, 24], mt: [0, 0, 0] },
+      { p: [8, 4, 17], t: [-1, 1.5, -1], m: [8, 8, 24], mt: [2, 0, -2] },
+      { p: [4, 3, 11], t: [-0.8, 2, 0], m: [5, 7, 20], mt: [2, 0, 0] },
+      { p: [-8, 4, 9], t: [0, 1, -2], m: [-8, 7, 19], mt: [-2, 0, -2] },
+      { p: [10, 3, 5], t: [3, 1.5, -4], m: [11, 7, 16], mt: [4, 0, -4] },
+      { p: [1, 12, 15], t: [-1, 0, -3], m: [1, 15, 22], mt: [1, 0, -3] },
+      { p: [-9, 5, 16], t: [2, 2, -3], m: [-9, 9, 24], mt: [1, 0, -3] },
+      { p: [5, 5, 20], t: [1, 2, -3], m: [5, 10, 27], mt: [1, 0, -3] },
     ];
     const sections = Array.from(
       story.querySelectorAll<HTMLElement>("[data-scene]"),
@@ -301,10 +290,22 @@
         ]),
       );
       camera.lookAt(aim);
-      // The session expands as the camera approaches; it never teleports or changes scenes.
-      session.rotation.y = T.MathUtils.lerp(-0.08, 0.08, Math.min(value, 1));
-      cyanLight.intensity = 35 + Math.sin((value * Math.PI) / 3) * 12;
-      roseLight.intensity = 26 + Math.sin((value * Math.PI) / 2) * 8;
+      session.rotation.y = -0.12 + Math.min(value, 1) * 0.12;
+      tools.position.z = -3 + Math.max(0, 1 - Math.abs(value - 2)) * 1.2;
+      core.rotation.y = -0.15 + value * 0.035;
+      gridMaterial.uniforms.progress.value = value;
+      for (let i = 0; i < 18; i++) {
+        const route = routes[Math.floor(i / 6)],
+          t = (value * 0.18 + (i % 6) / 6) % 1;
+        packetPose.position.copy(route.getPointAt(t));
+        packetPose.lookAt(
+          packetPose.position.clone().add(route.getTangentAt(t)),
+        );
+        packetPose.updateMatrix();
+        packetMatrix.copy(packetPose.matrix);
+        packets.setMatrixAt(i, packetMatrix);
+      }
+      packets.instanceMatrix.needsUpdate = true;
       renderer.render(scene, camera);
       if (import.meta.env.DEV) {
         story.dataset.drawCalls = String(renderer.info.render.calls);
@@ -404,7 +405,7 @@
       const geometries = new Set<InstanceType<typeof T.BufferGeometry>>(),
         materials = new Set<InstanceType<typeof T.Material>>();
       scene.traverse((o) => {
-        if (o instanceof T.Mesh) {
+        if (o instanceof T.Mesh || o instanceof T.Line) {
           geometries.add(o.geometry);
           for (const m of Array.isArray(o.material) ? o.material : [o.material])
             materials.add(m);
@@ -413,7 +414,6 @@
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
       textures.forEach((t) => t.dispose());
-      env.dispose();
       renderer.dispose();
       delete story.dataset.world;
     };
@@ -440,7 +440,8 @@
       { once: true },
     );
   }
-  startWorld().catch(() => {
+  startWorld().catch((error) => {
+    console.error("Muqun scene unavailable", error);
     /* The ordered DOM chapters and real screenshots remain readable. */
   });
 </script>

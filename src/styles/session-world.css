@@ -2,6 +2,7 @@
 .session-story {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   background: #0c101e;
   color: #eff3fc;
   --mq-canvas: #0c101e;
@@ -61,13 +62,20 @@
   z-index: 2;
   flex-shrink: 0;
 }
+.scene-intro {
+  min-height: calc(100svh - 100px);
+  padding-block: 10svh;
+}
+.scene-intro .scene-copy {
+  width: min(520px, 42vw);
+}
 .scene-copy:before {
   content: "";
   position: absolute;
   inset: -60px -45px;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, #0c101ed9 35%, #0c101e00 74%);
+  background: radial-gradient(ellipse at center, #0c101ef5 45%, #0c101e00 80%);
 }
 .scene-eyebrow {
   font: 500 11px/1.5 var(--mq-font-mono);
@@ -76,7 +84,7 @@
   margin-bottom: 28px;
 }
 .scene-copy h1 {
-  font: 500 clamp(48px, 5.7vw, 84px)/1.08 var(--mq-font-body);
+  font: 500 clamp(48px, 5.2vw, 78px)/1.12 var(--mq-font-body);
   letter-spacing: -0.055em;
   margin: 0 0 28px;
   text-wrap: balance;
@@ -262,6 +270,30 @@
 .scene-outro .scene-copy {
   width: min(700px, 80vw);
 }
+.scene-outro #install {
+  margin: 36px auto 0;
+  text-align: left;
+  max-width: 560px;
+}
+.scene-outro #install h2 {
+  font-size: 18px;
+  letter-spacing: 0;
+  margin-bottom: 14px;
+}
+html body .session-story .mq-code {
+  --mq-code-bg: #151e30;
+  --mq-code-fg: #eff3fc;
+  background: var(--mq-code-bg);
+  color: var(--mq-code-fg);
+  border-color: #ffffff24;
+}
+html body .session-story .mq-code__bar,
+html body .session-story .mq-code__copy {
+  border-color: #ffffff30;
+}
+.scene-outro #install > p {
+  line-height: 1.7;
+}
 .scene-outro .scene-actions {
   justify-content: center;
 }
@@ -274,7 +306,15 @@
 }
 .scene-outro .scene-copy:before {
   inset: -80px;
-  background: radial-gradient(ellipse, #0c101ee8, transparent 72%);
+  background: radial-gradient(ellipse, #0c101ef5 40%, transparent 80%);
+}
+body:has(.session-story) .mq-footer {
+  --mq-canvas: #0c101e;
+  --mq-text: #eff3fc;
+  --mq-text-muted: #a7b2c9;
+  --mq-hairline: #ffffff20;
+  background: #0c101e;
+  color: #eff3fc;
 }
 body:has(.session-story) .mq-page-header {
   background: #0c101eee !important;
@@ -310,6 +350,9 @@ body:has(.session-story) .header-language summary {
   }
 }
 @media (max-width: 760px) {
+  .scene-intro .scene-copy {
+    width: 100%;
+  }
   .scene-chapter {
     min-height: 120svh;
     padding: 52svh 24px 10svh;
