@@ -4,7 +4,7 @@ import { desktopInstallation } from "@/i18n/desktop-installation";
 import { getMuqunCopy } from "@/i18n/muqun";
 import { worldCopy } from "@/i18n/world";
 import type { SiteLocale } from "@/lib/locales";
-import { desktopPreviewInstallCommand } from "@/lib/muqun-links";
+import { desktopPreviewInstallCommand, gatewayRepoUrl } from "@/lib/muqun-links";
 
 interface Props { locale: SiteLocale }
 const { locale } = Astro.props;
@@ -21,7 +21,7 @@ const copy = desktopInstallation[locale];
     copiedLabel={getMuqunCopy(locale).hero.copiedLabel}
     wrap
   />
-  <a data-preview-release data-pending={copy.pending} href="https://github.com/osuki-dev/muqun-gateway/releases">{copy.preview} ↗</a>
+  <a data-preview-release data-pending={copy.pending} href={`${gatewayRepoUrl}/releases`}>{copy.preview} ↗</a>
   <p>{copy.setup}</p>
 </section>
 
