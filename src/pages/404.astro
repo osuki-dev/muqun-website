@@ -14,13 +14,13 @@
  * later, the way to get one is Cloudflare's directory walk (`/ja/404.html`
  * serves `/ja/*`), not a script in this page.
  */
-import Layout from '@/layouts/Layout.astro';
-import Band from '@/components/Band.astro';
-import Button from '@/components/Button.astro';
-import Display from '@/components/Display.astro';
-import Prose from '@/components/Prose.astro';
-import { getChrome, getSiteDescription } from '@/i18n/chrome';
-import { defaultLocale } from '@/lib/locales';
+import Layout from "@/layouts/Layout.astro";
+import Band from "@/components/Band.astro";
+import Button from "@/components/Button.astro";
+import Display from "@/components/Display.astro";
+import Prose from "@/components/Prose.astro";
+import { getChrome, getSiteDescription } from "@/i18n/chrome";
+import { defaultLocale } from "@/lib/locales";
 
 const chrome = getChrome(defaultLocale);
 ---
@@ -32,10 +32,18 @@ const chrome = getChrome(defaultLocale);
   noindex
 >
   <Band tone="cream" contain="narrow">
-    <p class="mq-label">404</p>
-    <Display level={1} size="display-sm" lines={1}>{chrome.error.notFound.title}</Display>
-    <div class="mq-error-body"><Prose size="lead">{chrome.error.notFound.body}</Prose></div>
-    <Button href="/" variant="primary" size="lg" arrow>{chrome.error.home}</Button>
+    <p class="error-coordinate" aria-hidden="true">
+      404
+    </p>
+    <Display level={1} size="display-sm" lines={1}>
+      {chrome.error.notFound.title}
+    </Display>
+    <div class="mq-error-body">
+      <Prose size="lead">{chrome.error.notFound.body}</Prose>
+    </div>
+    <Button href="/" variant="primary" size="lg" arrow>
+      {chrome.error.home}
+    </Button>
   </Band>
 </Layout>
 

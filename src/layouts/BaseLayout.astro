@@ -8,15 +8,15 @@
  * beyond the basics, and anything locale-aware belongs to the caller --
  * pass it in or fill the `head` slot.
  */
-import SkipLink from '../components/SkipLink.astro';
-import StatusLine from '../components/StatusLine.astro';
-import type { StatusLineItem } from '../components/types';
-import '../styles/global.css';
+import SkipLink from "../components/SkipLink.astro";
+import StatusLine from "../components/StatusLine.astro";
+import type { StatusLineItem } from "../components/types";
+import "../styles/global.css";
 // Imported rather than hand-written as a path: these come back as the
 // fingerprinted URLs the stylesheet will also use, so the preload and the
 // `@font-face` point at one file instead of racing two.
-import bodyFontUrl from '../styles/fonts/plex-sans-latin-400.woff2?url';
-import displayFontUrl from '../styles/fonts/plex-sans-condensed-latin-600.woff2?url';
+import bodyFontUrl from "../styles/fonts/plex-sans-latin-400.woff2?url";
+import displayFontUrl from "../styles/fonts/plex-sans-condensed-latin-600.woff2?url";
 
 interface Props {
   /** BCP-47. One of en, zh-TW, ja, ko, de, fr, es, pt. Drives `:lang()`. */
@@ -36,13 +36,13 @@ interface Props {
 }
 
 const {
-  lang = 'en',
+  lang = "en",
   title,
   description,
   canonical,
-  skipLabel = 'Skip to content',
+  skipLabel = "Skip to content",
   nav,
-  navLabel = 'Sections',
+  navLabel = "Sections",
   class: className,
 } = Astro.props;
 ---
@@ -62,48 +62,71 @@ const {
       script below. Regenerate when the app's default icon changes.
     */}
     {[16, 32, 48].map((size) => (
-      <link rel="icon" type="image/png" sizes={`${size}x${size}`}
+      <link
+        rel="icon"
+        type="image/png"
+        sizes={`${size}x${size}`}
         href={`/favicon-${size}.png`}
         data-light-icon={`/favicon-${size}.png`}
-        data-dark-icon={`/favicon-dark-${size}.png`} />
+        data-dark-icon={`/favicon-dark-${size}.png`}
+      />
     ))}
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f3ee" />
+    <meta name="theme-color" content="#f8f9fc" />
     <script is:inline>
       (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        let mode = 'system';
-        try { const saved = localStorage.getItem('muqun-theme'); if (['system', 'light', 'dark'].includes(saved)) mode = saved; } catch {}
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        let mode = "system";
+        try {
+          const saved = localStorage.getItem("muqun-theme");
+          if (["system", "light", "dark"].includes(saved)) mode = saved;
+        } catch {}
         const apply = () => {
-          const theme = mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
+          const theme =
+            mode === "system" ? (media.matches ? "dark" : "light") : mode;
           document.documentElement.dataset.themeMode = mode;
           document.documentElement.dataset.theme = theme;
-          document.querySelectorAll('link[data-light-icon]').forEach((icon) => {
-            icon.href = theme === 'dark' ? icon.dataset.darkIcon : icon.dataset.lightIcon;
+          document.querySelectorAll("link[data-light-icon]").forEach((icon) => {
+            icon.href =
+              theme === "dark" ? icon.dataset.darkIcon : icon.dataset.lightIcon;
           });
-          document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#090b14' : '#f6f3ee';
+          document.querySelector('meta[name="theme-color"]').content =
+            theme === "dark" ? "#0c101e" : "#f8f9fc";
         };
         apply();
-        media.addEventListener('change', apply);
-        window.addEventListener('muqun-theme-change', (event) => {
-          if (!['system', 'light', 'dark'].includes(event.detail)) return;
+        media.addEventListener("change", apply);
+        window.addEventListener("muqun-theme-change", (event) => {
+          if (!["system", "light", "dark"].includes(event.detail)) return;
           mode = event.detail;
-          try { localStorage.setItem('muqun-theme', mode); } catch {}
+          try {
+            localStorage.setItem("muqun-theme", mode);
+          } catch {}
           apply();
         });
       })();
     </script>
-
     {/*
       Two preloads, not nine. Body 400 and the condensed display weight are
       what the first screen needs; the rest arrive with `font-display: swap`
       and nobody sees the difference. `crossorigin` is required even
       same-origin for fonts, or the preload is fetched twice.
     */}
-    <link rel="preload" as="font" type="font/woff2" href={bodyFontUrl} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={displayFontUrl} crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={bodyFontUrl}
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={displayFontUrl}
+      crossorigin
+    />
 
     <slot name="head" />
   </head>
@@ -115,9 +138,7 @@ const {
       <slot />
     </main>
     <slot name="footer" />
-    {nav && nav.length > 0 && (
-      <StatusLine items={nav} label={navLabel} />
-    )}
+    {nav && nav.length > 0 && <StatusLine items={nav} label={navLabel} />}
 
     {/*
       The scroll behaviour: the header's edge, the band reveals, the settle,
@@ -127,7 +148,7 @@ const {
       stylesheet above it has not finished describing.
     */}
     <script>
-      import '@/scripts/scroll';
+      import "@/scripts/scroll";
     </script>
   </body>
 </html>

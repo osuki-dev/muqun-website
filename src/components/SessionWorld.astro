@@ -1,0 +1,446 @@
+<div class="session-world" aria-hidden="true">
+  <canvas></canvas>
+</div>
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+  async function startWorld() {
+    const story = document.querySelector<HTMLElement>(".session-story");
+    const canvas = story?.querySelector<HTMLCanvasElement>(
+      ".session-world canvas",
+    );
+    if (!story || !canvas) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced.matches) return;
+    const T = await import("three");
+    const { RoundedBoxGeometry } =
+      await import("three/addons/geometries/RoundedBoxGeometry.js");
+    const { RoomEnvironment } =
+      await import("three/addons/environments/RoomEnvironment.js");
+    let renderer: InstanceType<typeof T.WebGLRenderer>;
+    try {
+      renderer = new T.WebGLRenderer({
+        canvas,
+        alpha: false,
+        antialias: true,
+        powerPreference: "low-power",
+      });
+    } catch {
+      return;
+    }
+    renderer.setPixelRatio(
+      Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.5),
+    );
+    renderer.outputColorSpace = T.SRGBColorSpace;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    const scene = new T.Scene();
+    scene.background = new T.Color("#0c101e");
+    scene.fog = new T.Fog("#0c101e", 23, 60);
+    const pmrem = new T.PMREMGenerator(renderer),
+      room = new RoomEnvironment();
+    const env = pmrem.fromScene(room, 0.04);
+    scene.environment = env.texture;
+    room.dispose();
+    pmrem.dispose();
+    const camera = new T.PerspectiveCamera(36, 1, 0.1, 100);
+    const world = new T.Group();
+    scene.add(world);
+    const metal = new T.MeshStandardMaterial({
+      color: 0x33415d,
+      metalness: 0.85,
+      roughness: 0.28,
+    });
+    const black = new T.MeshStandardMaterial({
+      color: 0x10192b,
+      metalness: 0.25,
+      roughness: 0.45,
+    });
+    const ground = new T.MeshStandardMaterial({
+      color: 0x121a2b,
+      metalness: 0.6,
+      roughness: 0.36,
+    });
+    const cyan = new T.MeshStandardMaterial({
+      color: 0x00c9e3,
+      emissive: 0x00c9e3,
+      emissiveIntensity: 1.2,
+    });
+    const rose = new T.MeshStandardMaterial({
+      color: 0xf13c79,
+      emissive: 0xf13c79,
+      emissiveIntensity: 0.8,
+    });
+    const textures: InstanceType<typeof T.Texture>[] = [];
+    function block(
+      w: number,
+      h: number,
+      d: number,
+      r: number,
+      material: InstanceType<typeof T.Material>,
+    ) {
+      return new T.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), material);
+    }
+    function cylinder(
+      radius: number,
+      height: number,
+      material: InstanceType<typeof T.Material>,
+    ) {
+      return new T.Mesh(
+        new T.CylinderGeometry(radius, radius, height, 96),
+        material,
+      );
+    }
+    const floor = new T.Mesh(new T.PlaneGeometry(120, 120), ground);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.65;
+    world.add(floor);
+    const plinth = cylinder(8, 0.4, black);
+    plinth.position.y = -0.35;
+    world.add(plinth);
+    const rim = cylinder(8.02, 0.035, metal);
+    rim.position.y = -0.12;
+    world.add(rim);
+    for (const radius of [7.8, 6.6, 4.7]) {
+      const track = new T.Mesh(
+        new T.TorusGeometry(radius, 0.014, 6, 128),
+        metal,
+      );
+      track.rotation.x = Math.PI / 2;
+      track.position.y = -0.08;
+      world.add(track);
+    }
+    // Inset route lights link grounded stations; they are physical paths in this same space.
+    function path(points: number[][], mat: InstanceType<typeof T.Material>) {
+      const curve = new T.CatmullRomCurve3(
+        points.map((p) => new T.Vector3(...(p as [number, number, number]))),
+      );
+      const mesh = new T.Mesh(
+        new T.TubeGeometry(curve, 64, 0.018, 6, false),
+        mat,
+      );
+      world.add(mesh);
+      return mesh;
+    }
+    path(
+      [
+        [-5, -0.08, 1],
+        [-4, -0.08, 3],
+        [0, -0.08, 4],
+        [4, -0.08, 3],
+        [5, -0.08, 1],
+      ],
+      cyan,
+    );
+    path(
+      [
+        [0, -0.08, -2],
+        [2, -0.08, -4],
+        [5, -0.08, -3],
+        [5, -0.08, 1],
+      ],
+      rose,
+    );
+    const loader = new T.TextureLoader();
+    async function texture(url: string) {
+      const map = await loader.loadAsync(url);
+      map.colorSpace = T.SRGBColorSpace;
+      map.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
+      textures.push(map);
+      return map;
+    }
+    function station(
+      width: number,
+      height: number,
+      map: InstanceType<typeof T.Texture>,
+    ) {
+      const group = new T.Group();
+      const body = block(width + 0.18, height + 0.18, 0.16, 0.07, metal);
+      group.add(body);
+      const border = block(width + 0.07, height + 0.07, 0.05, 0.03, black);
+      border.position.z = 0.1;
+      group.add(border);
+      const screen = new T.Mesh(
+        new T.PlaneGeometry(width, height),
+        new T.MeshBasicMaterial({ map, toneMapped: false }),
+      );
+      screen.position.z = 0.135;
+      group.add(screen);
+      const stem = block(0.18, 1.15, 0.18, 0.025, metal);
+      stem.position.y = -height / 2 - 0.55;
+      group.add(stem);
+      const base = block(width * 0.7, 0.09, 1.2, 0.04, metal);
+      base.position.y = -height / 2 - 1.1;
+      group.add(base);
+      world.add(group);
+      return group;
+    }
+    let session: InstanceType<typeof T.Group>,
+      tools: InstanceType<typeof T.Group>;
+    try {
+      session = station(
+        6.4,
+        4,
+        await texture("/shots/desktop/session-dark.webp"),
+      );
+      session.position.set(0, 3.045, -0.8);
+      tools = station(
+        3.84,
+        2.4,
+        await texture("/shots/desktop/session-live-dark.webp"),
+      );
+      tools.position.set(-5, 2.245, 0.8);
+      tools.rotation.y = 0.48;
+    } catch {
+      textures.forEach((t) => t.dispose());
+      env.dispose();
+      renderer.dispose();
+      return;
+    }
+    const mobile = new T.Group();
+    world.add(mobile);
+    mobile.position.set(5, 1.78, 1);
+    mobile.rotation.y = -0.35;
+    const phone = block(1.45, 3, 0.19, 0.12, metal);
+    mobile.add(phone);
+    const glass = block(1.32, 2.86, 0.035, 0.1, black);
+    glass.position.z = 0.115;
+    mobile.add(glass);
+    try {
+      const mark = new T.Mesh(
+        new T.PlaneGeometry(0.98, 0.98),
+        new T.MeshBasicMaterial({
+          map: await texture("/app-icon-512.png"),
+          toneMapped: false,
+        }),
+      );
+      mark.position.z = 0.14;
+      mobile.add(mark);
+    } catch {
+      /* The physical companion station remains visible. */
+    }
+    const mobileDock = cylinder(1.1, 0.38, metal);
+    mobileDock.position.set(5, 0.09, 1);
+    world.add(mobileDock);
+    // Rear gateway hubs belong to the same platform, visible in the overhead chapter.
+    for (let i = 0; i < 3; i++) {
+      const x = -3 + i * 3;
+      const hub = block(1.1, 0.65, 1.1, 0.09, black);
+      hub.position.set(x, 0.225, -4.6);
+      world.add(hub);
+      const led = block(0.65, 0.025, 0.025, 0.01, i === 1 ? rose : cyan);
+      led.position.set(x, 0.4, -4.03);
+      world.add(led);
+      path(
+        [
+          [x, -0.08, -4],
+          [x, -0.08, -3],
+          [0, -0.08, -2],
+        ],
+        i === 1 ? rose : cyan,
+      );
+    }
+    const hemi = new T.HemisphereLight(0xcddcff, 0x10182c, 1.6);
+    scene.add(hemi);
+    const key = new T.DirectionalLight(0xffffff, 2.5);
+    key.position.set(-4, 10, 8);
+    scene.add(key);
+    const cyanLight = new T.PointLight(0x00cfe7, 35, 18, 2);
+    cyanLight.position.set(-6, 3, 3);
+    scene.add(cyanLight);
+    const roseLight = new T.PointLight(0xff477e, 26, 16, 2);
+    roseLight.position.set(6, 3, -2);
+    scene.add(roseLight);
+    const endpoints = [
+      { p: [11, 7, 15], t: [-2, 1, 0], m: [10, 10, 23], mt: [1, 0, 0] },
+      { p: [6, 4, 9], t: [-2, 2, 0], m: [3, 7, 17], mt: [0, 0, 0] },
+      { p: [-8, 5, 8], t: [2, 1, 0], m: [-9, 8, 18], mt: [0, 0, 0] },
+      { p: [8, 4, 6], t: [2, 1, 0], m: [11, 7, 15], mt: [2, 0, 0] },
+      { p: [0, 13, 12], t: [-2, 0, 0], m: [0, 16, 17], mt: [0, 0, 0] },
+      { p: [-10, 8, 17], t: [2, 1, 0], m: [-9, 11, 23], mt: [0, 0, 0] },
+      { p: [0, 7, 18], t: [0, 1, 0], m: [0, 11, 24], mt: [0, 0, 0] },
+    ];
+    const sections = Array.from(
+      story.querySelectorAll<HTMLElement>("[data-scene]"),
+    );
+    const links = Array.from(
+      story.querySelectorAll<HTMLAnchorElement>(".scene-nav a"),
+    );
+    let offsets: number[] = [],
+      active = true,
+      disposed = false;
+    let initializing = true;
+    let trigger: ReturnType<typeof ScrollTrigger.create> | undefined;
+    const state = { progress: 0, parallax: 0 };
+    const aim = new T.Vector3();
+    const render = () => {
+      if (!active || disposed || document.hidden) return;
+      const value = Math.max(0, Math.min(endpoints.length - 1, state.progress)),
+        index = Math.min(endpoints.length - 2, Math.floor(value));
+      const blend = gsap.parseEase("power1.inOut")(value - index),
+        a = endpoints[index],
+        b = endpoints[index + 1];
+      const narrow = innerWidth < 760,
+        ap = narrow ? a.m : a.p,
+        bp = narrow ? b.m : b.p,
+        at = narrow ? a.mt : a.t,
+        bt = narrow ? b.mt : b.t;
+      camera.position.set(
+        ...(ap.map((v, i) => T.MathUtils.lerp(v, bp[i], blend)) as [
+          number,
+          number,
+          number,
+        ]),
+      );
+      camera.position.x += state.parallax;
+      aim.set(
+        ...(at.map((v, i) => T.MathUtils.lerp(v, bt[i], blend)) as [
+          number,
+          number,
+          number,
+        ]),
+      );
+      camera.lookAt(aim);
+      // The session expands as the camera approaches; it never teleports or changes scenes.
+      session.rotation.y = T.MathUtils.lerp(-0.08, 0.08, Math.min(value, 1));
+      cyanLight.intensity = 35 + Math.sin((value * Math.PI) / 3) * 12;
+      roseLight.intensity = 26 + Math.sin((value * Math.PI) / 2) * 8;
+      renderer.render(scene, camera);
+      if (import.meta.env.DEV) {
+        story.dataset.drawCalls = String(renderer.info.render.calls);
+        story.dataset.triangles = String(renderer.info.render.triangles);
+      }
+    };
+    const advance = gsap.quickTo(state, "progress", {
+      duration: 0.7,
+      ease: "power2.out",
+      onUpdate: render,
+    });
+    const measure = () => {
+      offsets = sections.map(
+        (section) => section.getBoundingClientRect().top + scrollY,
+      );
+    };
+    const update = () => {
+      const y = scrollY;
+      let index = 0;
+      while (index < offsets.length - 1 && y >= offsets[index + 1]) index++;
+      const span =
+        (offsets[index + 1] ?? offsets[index] + innerHeight) - offsets[index];
+      const value = Math.min(
+        endpoints.length - 1,
+        index + Math.max(0, (y - offsets[index]) / span),
+      );
+      if (initializing) state.progress = value;
+      else advance(value);
+      links.forEach((link, i) => {
+        if (i === Math.round(value)) link.setAttribute("aria-current", "step");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    const resize = () => {
+      const { width, height } = canvas.getBoundingClientRect();
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      trigger?.refresh();
+      measure();
+      update();
+      render();
+    };
+    measure();
+    resize();
+    initializing = false;
+    story.dataset.world = "ready";
+    trigger = ScrollTrigger.create({
+      trigger: story,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: update,
+      onRefresh: () => {
+        measure();
+        update();
+      },
+    });
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    observer.observe(story);
+    const visibility = new IntersectionObserver(([entry]) => {
+      active = entry.isIntersecting;
+      story.dataset.active = String(active);
+      if (active) {
+        update();
+        render();
+      }
+    });
+    visibility.observe(story);
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      gsap.to(state, {
+        parallax: (event.clientX / innerWidth - 0.5) * 0.22,
+        duration: 1,
+        overwrite: "auto",
+        onUpdate: render,
+      });
+    };
+    story.addEventListener("pointermove", move);
+    const show = () => {
+      if (!document.hidden) {
+        update();
+        render();
+      }
+    };
+    document.addEventListener("visibilitychange", show);
+    const cleanup = () => {
+      if (disposed) return;
+      disposed = true;
+      trigger?.kill();
+      advance.tween.kill();
+      gsap.killTweensOf(state);
+      observer.disconnect();
+      visibility.disconnect();
+      story.removeEventListener("pointermove", move);
+      document.removeEventListener("visibilitychange", show);
+      const geometries = new Set<InstanceType<typeof T.BufferGeometry>>(),
+        materials = new Set<InstanceType<typeof T.Material>>();
+      scene.traverse((o) => {
+        if (o instanceof T.Mesh) {
+          geometries.add(o.geometry);
+          for (const m of Array.isArray(o.material) ? o.material : [o.material])
+            materials.add(m);
+        }
+      });
+      geometries.forEach((g) => g.dispose());
+      materials.forEach((m) => m.dispose());
+      textures.forEach((t) => t.dispose());
+      env.dispose();
+      renderer.dispose();
+      delete story.dataset.world;
+    };
+    canvas.addEventListener(
+      "webglcontextlost",
+      (event) => {
+        event.preventDefault();
+        cleanup();
+      },
+      { once: true },
+    );
+    reduced.addEventListener(
+      "change",
+      () => {
+        if (reduced.matches) cleanup();
+      },
+      { once: true },
+    );
+    window.addEventListener(
+      "pagehide",
+      (event) => {
+        if (!event.persisted) cleanup();
+      },
+      { once: true },
+    );
+  }
+  startWorld().catch(() => {
+    /* The ordered DOM chapters and real screenshots remain readable. */
+  });
+</script>
