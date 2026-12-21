@@ -27,13 +27,34 @@ export default defineConfig({
   site: 'https://muqun.dev',
   integrations: [react()],
   trailingSlash: 'always',
-  redirects: Object.fromEntries(siteLocaleCodes.map((locale) => [
-    localizedPath('/desktop/guide', locale),
-    `${localizedPath('/desktop', locale)}#install`,
-  ])),
+  redirects: Object.fromEntries(
+    siteLocaleCodes.flatMap((locale) => [
+      [
+        localizedPath('/desktop', locale),
+        `${localizedPath('/', locale)}#install`,
+      ],
+      [
+        localizedPath('/desktop/guide', locale),
+        `${localizedPath('/support', locale)}#desktop`,
+      ],
+    ]),
+  ),
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'ru', 'vi', 'th'],
+    locales: [
+      'en',
+      'zh-CN',
+      'zh-TW',
+      'ja',
+      'ko',
+      'de',
+      'fr',
+      'es',
+      'pt',
+      'ru',
+      'vi',
+      'th',
+    ],
     routing: {
       prefixDefaultLocale: false,
     },

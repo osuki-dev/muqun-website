@@ -26,7 +26,6 @@
  * self-named languages is three wrapped rows at 390px, and a header that tall
  * pushes the first screen's argument off a phone.
  */
-import "@/styles/redesign.css";
 import HeaderLanguage from "@/components/HeaderLanguage.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Button from "@/components/Button.astro";
@@ -76,8 +75,8 @@ const chrome = getChrome(locale);
 const home = localizedPath("/", locale);
 const themes = localizedPath("/themes", locale);
 const support = localizedPath("/support", locale);
-const desktop = localizedPath("/desktop", locale);
-const desktopGuide = `${desktop}#install`;
+const desktop = `${home}#install`;
+const desktopGuide = `${support}#desktop`;
 const privacy = localizedPath("/privacy", locale);
 
 /**
@@ -193,3 +192,19 @@ const year = new Date().getFullYear();
     </Fragment>
   </SiteFooter>
 </BaseLayout>
+
+<script>
+  document
+    .querySelectorAll<HTMLDetailsElement>(".compact-navigation")
+    .forEach((menu) => {
+      menu.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest("a"))
+          menu.open = false;
+      });
+      menu.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      });
+    });
+</script>

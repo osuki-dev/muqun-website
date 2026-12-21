@@ -26,9 +26,8 @@ const keys = [
 ];
 ---
 
-<section id="guide" class="desktop-guide" aria-labelledby="desktop-guide-title">
+<section id="guide" class="desktop-guide" aria-label={copy.guideTitle}>
   <header class="desktop-guide-header">
-    <h2 id="desktop-guide-title" class="desktop-section-title">{copy.guideTitle}</h2>
     <nav class="desktop-guide-chapters" aria-label={copy.guide}>
       {sections.map(({ id, label }) => (
         <a href={`#${id}`}>{label}</a>
@@ -46,7 +45,10 @@ const keys = [
           </li>
         ))}
       </ol>
-      <a class="desktop-text-link" href={`${localizedPath("/support", locale)}#gateway`}>
+      <a
+        class="desktop-text-link"
+        href={`${localizedPath("/support", locale)}#gateway`}
+      >
         Gateway ↗
       </a>
     </section>

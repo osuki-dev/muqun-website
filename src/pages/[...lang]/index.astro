@@ -7,6 +7,7 @@ import {
   introVideoPortraitPoster,
 } from "@/lib/muqun-assets";
 import Layout from "@/layouts/Layout.astro";
+import DesktopInstall from "@/components/DesktopInstall.astro";
 import SessionWorld from "@/components/SessionWorld.astro";
 import ThemeShelf from "@/components/themes/theme-shelf";
 import { themesCopy } from "@/i18n/themes";
@@ -33,7 +34,7 @@ const { locale } = Astro.props;
 const copy = getMuqunCopy(locale),
   world = worldCopy[locale];
 const features = getFeatures(locale);
-const desktopInstall = `${localizedPath("/desktop", locale)}#install`;
+const desktopInstall = "#install";
 const agents = agentsHome[locale];
 
 /** Every agent the 4.0 Gateway ships a native adapter for, as the app names them. */
@@ -84,7 +85,7 @@ const agentFeature = featureCopy[locale].agents;
         <p>{session.intro}</p>
         <div class="scene-actions">
           <a class="scene-primary" href={desktopInstall}>
-            {world.desktopCta} ↗
+            {world.desktopCta} ↓
           </a>
           <a href="#app">App ↓</a>
         </div>
@@ -107,8 +108,8 @@ const agentFeature = featureCopy[locale].agents;
             <span>{name}</span>
           ))}
         </div>
-        <a class="scene-link" href={localizedPath("/desktop", locale)}>
-          {world.desktopCta} ↗
+        <a class="scene-link" href={desktopInstall}>
+          {world.desktopCta} ↓
         </a>
       </div>
       <figure class="scene-fallback">
@@ -213,15 +214,16 @@ const agentFeature = featureCopy[locale].agents;
         />
         <p class="scene-eyebrow">{session.eyebrow}</p>
         <h2>{world.end}</h2>
+        <DesktopInstall locale={locale} />
         <div class="scene-actions">
-          <a class="scene-primary" href={desktopInstall}>
-            {world.desktopCta} ↗
+          <a
+            class="scene-primary"
+            href={localizedPath("/support", locale) + "#desktop"}
+          >
+            {world.guideLink} ↗
           </a>
           <a href="#app">App ↑</a>
         </div>
-        <a class="scene-link" href={localizedPath("/support", locale)}>
-          {world.guideLink} ↗
-        </a>
       </div>
     </section>
   </div>

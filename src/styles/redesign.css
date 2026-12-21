@@ -314,6 +314,25 @@ html .desktop-next {
 .page-themes .mq-themes-gallery {
   margin-top: 56px;
 }
+.desktop-terminal-note {
+  border-top: 1px solid var(--mq-hairline);
+  padding-top: 24px;
+}
+.page-support .desktop-guide {
+  padding-top: 24px;
+}
+.page-support .desktop-guide-chapters {
+  margin-top: 0;
+}
+.desktop-terminal-note summary {
+  cursor: pointer;
+  color: var(--mq-text);
+  font-weight: 600;
+  padding-block: 12px;
+}
+.desktop-terminal-note[open] summary {
+  margin-bottom: 18px;
+}
 .page-themes-preview > .mq-band:first-child {
   border-bottom: 1px solid var(--mq-hairline);
   padding-block: 56px;

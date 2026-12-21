@@ -15,6 +15,11 @@
  * - Chapters open with their heading alone; groups inside them are named in
  *   the reader's language, in sentence case.
  */
+import DesktopGuide from "@/components/DesktopGuide.astro";
+import DesktopInstall from "@/components/DesktopInstall.astro";
+import DesktopShot from "@/components/DesktopShot.astro";
+import { desktopCopy } from "@/i18n/desktop";
+import "@/styles/desktop.css";
 import Layout from "@/layouts/Layout.astro";
 import Band from "@/components/Band.astro";
 import Button from "@/components/Button.astro";
@@ -93,6 +98,9 @@ const themesPath = localizedPath("/themes", locale);
     <aside class="docs-sidebar">
       <p class="overline">MUQUN / GUIDE</p>
       <nav aria-label={guide.contentsLabel}>
+        <a href="#desktop">
+          <span>↗</span>Desktop
+        </a>
         {guide.contents.map((item, i) => (
           <a href={`#${item.id}`}>
             <span>{String(i + 1).padStart(2, "0")}</span>
@@ -129,6 +137,24 @@ const themesPath = localizedPath("/themes", locale);
         </div>
       </Band>
 
+      <Band tone="cream" id="desktop">
+        <SectionHeading
+          eyebrow="MUQUN / DESKTOP"
+          title={desktopCopy[locale].guideTitle}
+          level={2}
+        />
+        <Prose>{desktopCopy[locale].intro}</Prose>
+        <DesktopInstall locale={locale} />
+        <DesktopGuide locale={locale} />
+        <details class="desktop-terminal-note">
+          <summary>{desktopCopy[locale].features[1][0]}</summary>
+          <Prose>{desktopCopy[locale].features[1][1]}</Prose>
+          <DesktopShot
+            name="terminals"
+            alt={desktopCopy[locale].features[1][0]}
+          />
+        </details>
+      </Band>
       <Band tone="cream" id="release-4">
         <SectionHeading
           eyebrow="MUQUN / 4.0.0"
