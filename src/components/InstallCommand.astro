@@ -1,0 +1,214 @@
+---
+/**
+ * One install command per platform behind a two-way switch.
+ *
+ * Both commands are in the HTML, so a reader without JavaScript still gets
+ * the macOS and Linux one and the switch still works with it. On load the
+ * switch follows the visitor's own OS, and picking a side flips every install
+ * block on the page: the Desktop and Gateway blocks on the guide must not
+ * disagree about which computer the reader is sitting at.
+ */
+import CodeBlock from "@/components/CodeBlock.astro";
+import type { InstallPlatform } from "@/lib/muqun-links";
+
+interface Props {
+  unix: string;
+  windows: string;
+  unixLabel: string;
+  windowsLabel: string;
+  copyLabel: string;
+  copiedLabel: string;
+}
+const { unix, windows, unixLabel, windowsLabel, copyLabel, copiedLabel } =
+  Astro.props;
+const sides: { platform: InstallPlatform; name: string; code: string; label: string }[] = [
+  { platform: "unix", name: "macOS · Linux", code: unix, label: unixLabel },
+  { platform: "windows", name: "Windows", code: windows, label: windowsLabel },
+];
+---
+
+<div class="install-command" data-install-command>
+  <div class="install-command__switch" role="group">
+    <span class="install-command__thumb" aria-hidden="true"></span>
+    {
+      sides.map(({ platform, name }) => (
+        <button
+          type="button"
+          data-install-platform={platform}
+          aria-pressed={platform === "unix" ? "true" : "false"}
+        >
+          {name}
+        </button>
+      ))
+    }
+  </div>
+  {
+    sides.map(({ platform, code, label }) => (
+      <CodeBlock
+        data-install-code={platform}
+        hidden={platform !== "unix"}
+        code={code}
+        label={label}
+        copy
+        copyLabel={copyLabel}
+        copiedLabel={copiedLabel}
+        wrap
+      />
+    ))
+  }
+</div>
+
+<script>
+  import gsap from "gsap";
+  import type { InstallPlatform } from "@/lib/muqun-links";
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const roots = [
+    ...document.querySelectorAll<HTMLElement>("[data-install-command]"),
+  ];
+  const running = new WeakMap<HTMLElement, gsap.core.Timeline>();
+
+  /** Slides the highlight under the pressed side; jumps there when told to. */
+  function place(root: HTMLElement, animate: boolean) {
+    const thumb = root.querySelector<HTMLElement>(".install-command__thumb");
+    const on = root.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!thumb || !on) return;
+    const to = { x: on.offsetLeft, width: on.offsetWidth, autoAlpha: 1 };
+    if (animate && !still.matches) {
+      gsap.to(thumb, { ...to, duration: 0.45, ease: "power3.out" });
+    } else {
+      gsap.set(thumb, to);
+    }
+  }
+
+  function show(platform: InstallPlatform, animate: boolean) {
+    for (const root of roots) {
+      // A click mid-transition first lands the last one, so what follows
+      // always starts from a settled state.
+      running.get(root)?.progress(1).kill();
+      for (const button of root.querySelectorAll<HTMLButtonElement>(
+        "[data-install-platform]",
+      )) {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.installPlatform === platform),
+        );
+      }
+      place(root, animate);
+      const blocks = [
+        ...root.querySelectorAll<HTMLElement>("[data-install-code]"),
+      ];
+      const next = blocks.find((b) => b.dataset.installCode === platform);
+      const prev = blocks.find((b) => !b.hidden && b !== next);
+      if (!next || !prev) continue;
+      if (!animate || still.matches) {
+        prev.hidden = true;
+        next.hidden = false;
+        continue;
+      }
+      const timeline = gsap
+        .timeline()
+        .to(prev, {
+          autoAlpha: 0,
+          y: -6,
+          duration: 0.16,
+          ease: "power1.in",
+          onComplete: () => {
+            prev.hidden = true;
+            gsap.set(prev, { clearProps: "opacity,visibility,transform" });
+            next.hidden = false;
+          },
+        })
+        .fromTo(
+          next,
+          { autoAlpha: 0, y: 8 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.34,
+            ease: "power2.out",
+            clearProps: "opacity,visibility,transform",
+          },
+        );
+      running.set(root, timeline);
+    }
+  }
+
+  const agent = navigator as Navigator & {
+    userAgentData?: { platform?: string };
+  };
+  const own = agent.userAgentData?.platform ?? navigator.userAgent;
+  if (/windows|win32|win64/i.test(own)) show("windows", false);
+
+  // The highlight takes over from the pressed button's own background once
+  // it is in place, and follows the buttons when fonts or widths change.
+  for (const root of roots) {
+    const group = root.querySelector<HTMLElement>(".install-command__switch");
+    if (!group) continue;
+    place(root, false);
+    root.dataset.motion = "";
+    new ResizeObserver(() => place(root, false)).observe(group);
+  }
+
+  document.addEventListener("click", (event) => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
+      "[data-install-command] [data-install-platform]",
+    );
+    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    const platform = button.dataset.installPlatform;
+    if (platform === "unix" || platform === "windows") show(platform, true);
+  });
+</script>
+
+<style>
+  .install-command {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .install-command__switch {
+    --install-thumb: color-mix(in srgb, var(--mq-text) 12%, transparent);
+    position: relative;
+    display: inline-flex;
+    justify-self: start;
+    padding: 2px;
+    border: 1px solid var(--mq-hairline);
+    border-radius: 999px;
+  }
+  .install-command__thumb {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 0;
+    border-radius: 999px;
+    background: var(--install-thumb);
+    visibility: hidden;
+  }
+  .install-command__switch button {
+    position: relative;
+    padding: 0.3rem 0.85rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--mq-text-muted);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: color 240ms ease;
+  }
+  .install-command__switch button:hover {
+    color: var(--mq-text);
+  }
+  /* Before the script runs (or without it) the button carries the highlight. */
+  .install-command__switch button[aria-pressed="true"] {
+    background: var(--install-thumb);
+    color: var(--mq-text);
+  }
+  .install-command[data-motion] .install-command__switch button {
+    background: transparent;
+  }
+  /* `!important`: page skins lay the block out with `display: grid` under an
+     id selector, and the side not picked must stay gone whatever they say. */
+  .install-command > :global([hidden]) {
+    display: none !important;
+  }
+</style>

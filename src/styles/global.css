@@ -63,7 +63,7 @@ html:lang(th) {
   --mq-font-display: var(--mq-font-body);
   --mq-leading-heading: 1.45;
 }
-html:lang(th) :is(h1, h2, h3, h4, .mq-display, .world-eyebrow, .mq-mono-label) {
+html:lang(th) :is(h1, h2, h3, h4, .mq-display, .world-eyebrow, .mq-label) {
   letter-spacing: normal;
   line-height: 1.45;
   word-break: normal;

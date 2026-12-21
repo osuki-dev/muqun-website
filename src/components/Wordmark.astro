@@ -18,12 +18,14 @@ interface Props {
   class?: string;
 }
 
-const { href = '/', label, class: className } = Astro.props;
+const { href = "/", label, class: className } = Astro.props;
 ---
 
-<a class:list={['mq-wordmark', className]} href={href} aria-label={label}>
-  <span class="mq-wordmark__mark" aria-hidden="true">muqun</span>
-
+<a class:list={["mq-wordmark", className]} href={href} aria-label={label}>
+  <img src="/muqun-mark.png" width="34" height="34" alt="" />
+  <span class="mq-wordmark__mark" aria-hidden="true">
+    muqun
+  </span>
 </a>
 
 <style>

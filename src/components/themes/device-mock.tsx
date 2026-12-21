@@ -396,40 +396,11 @@ const SERVERS: Server[] = [
       { name: 'nvim', status: 'idle' },
     ],
   },
-  { name: 'build-box', reachability: 'offline', panes: [{ name: 'tmux · main', status: 'idle' }] },
+  { name: 'build-box', reachability: 'offline', panes: [{ name: 'Terminal', status: 'idle' }] },
 ];
 
 /** `reachabilityLabel` from `i18n/labels.ts`. */
 const REACHABILITY = { live: 'ONLINE', offline: 'OFFLINE', unknown: 'NOT CONNECTED' } as const;
-
-/**
- * `ServerAgentRows`: a name, a caption where there is something to say, and a
- * chevron. No dot: the app took the per-pane light away and kept only the
- * server's own. `blocked` is the one status that still earns a word, and it
- * is said only while the statuses are current (the server is reachable).
- */
-function PaneRows({ paint, server, selected, compact, minHeight, style }: { paint: Paint; server: Server; selected?: string; compact: boolean; minHeight: number; style?: CSSProperties }) {
-  const { colors } = paint;
-  const current = server.reachability === 'live';
-  return (
-    <ul className={`dm-panes ${compact ? 'dm-panes--compact' : ''}`} style={style}>
-      {server.panes.map((pane) => {
-        const active = selected === pane.name;
-        const blocked = current && pane.status === 'blocked';
-        const caption = blocked ? 'Blocked' : compact ? undefined : pane.cwd;
-        return (
-          <li key={pane.name} className="dm-pane" style={{ minHeight }}>
-            <span className="dm-pane__copy">
-              <span className="dm-pane__name" style={{ color: active ? colors.primary : colors.text, fontWeight: active ? 600 : undefined }}>{pane.name}</span>
-              {caption && <span className="dm-pane__caption" style={{ color: blocked ? colors.warning : colors.textSubtle }}>{caption}</span>}
-            </span>
-            <Glyph paint={paint} name="home.arrow" size={15} color={active ? colors.primary : colors.textMuted} fallback={ICON.chevronRight} />
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 /**
  * `HomeComputerCard` (4.0): the computer as an entry point, not a pane list
@@ -479,7 +450,7 @@ function ServerCard({ paint, server, layout }: { paint: Paint; server: Server; l
         </div>
       ) : (
         <span className="dm-card__tasks-line" style={{ color: colors.textSubtle, marginTop: layout.listGap - 8 }}>
-          Last known activity · tmux · main
+          Last known activity · Terminal
         </span>
       )}
     </Surface>

@@ -27,13 +27,34 @@ export default defineConfig({
   site: 'https://muqun.dev',
   integrations: [react()],
   trailingSlash: 'always',
-  redirects: Object.fromEntries(siteLocaleCodes.map((locale) => [
-    localizedPath('/desktop/guide', locale),
-    `${localizedPath('/desktop', locale)}#install`,
-  ])),
+  redirects: Object.fromEntries(
+    siteLocaleCodes.flatMap((locale) => [
+      [
+        localizedPath('/desktop', locale),
+        `${localizedPath('/', locale)}#install`,
+      ],
+      [
+        localizedPath('/desktop/guide', locale),
+        `${localizedPath('/support', locale)}#desktop`,
+      ],
+    ]),
+  ),
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'ru', 'vi', 'th'],
+    locales: [
+      'en',
+      'zh-CN',
+      'zh-TW',
+      'ja',
+      'ko',
+      'de',
+      'fr',
+      'es',
+      'pt',
+      'ru',
+      'vi',
+      'th',
+    ],
     routing: {
       prefixDefaultLocale: false,
     },
@@ -47,6 +68,38 @@ export default defineConfig({
     // The second plugin is dev-only by construction: it serves the theme
     // gallery's data from a fixture or through a token while the themes
     // repository is private, and defines its one constant `null` for a build.
-    plugins: [tailwindcss(), muqunThemesDevSource()],
+    plugins: [
+      tailwindcss(),
+      muqunThemesDevSource(),
+      {
+        name: 'theme-detail-dev-routes',
+        configureServer(server) {
+          // Match the production Worker's gallery rewrite for direct links.
+          server.middlewares.use((req, _res, next) => {
+            const url = new URL(req.url ?? '/', 'http://localhost');
+            const detail =
+              /^((?:\/[a-z]{2}(?:-[A-Z]{2})?)?\/themes)\/([a-z][a-z0-9-]*)\/?$/.exec(
+                url.pathname,
+              );
+            if (detail && detail[2] !== 'preview') {
+              req.url = `${detail[1]}/${url.search}`;
+            }
+            next();
+          });
+        },
+      },
+      {
+        name: 'separate-build-and-preview-caches',
+        config: (_config, { command }) => {
+          // Astro also starts Vite in "serve" mode while building. Isolating
+          // only by Vite's command lets production JSX overwrite the dev cache.
+          const task =
+            process.argv.find((arg) =>
+              ['dev', 'build', 'check', 'sync', 'preview'].includes(arg),
+            ) ?? command;
+          return { cacheDir: `node_modules/.vite-${task}-${command}` };
+        },
+      },
+    ],
   },
 });

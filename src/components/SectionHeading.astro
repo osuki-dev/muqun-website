@@ -1,18 +1,16 @@
 ---
 /**
- * A section's opening: an optional mono eyebrow, then the heading, then an
+ * A section's opening: an optional eyebrow, then the heading, then an
  * optional lead paragraph.
  *
- * The eyebrow is uppercase and letter-spaced, which is only safe because it
- * is mono and mono is the machine register -- an untranslated ASCII string.
- * Pass it a command, a path, a flag, a version. Do not pass it a translated
- * word; that belongs in the heading, which is proportional and has no
- * transform on it.
+ * The eyebrow is set as code, because it is one: the command, file or path
+ * the section is about (`muqun-gateway`, `config.json`). It is never a
+ * translated word; that belongs in the heading.
  */
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends Omit<HTMLAttributes<'header'>, 'title'> {
-  /** Mono, uppercase, ASCII. Machine register. Optional. */
+  /** A command, file or path, set as code. Optional. */
   eyebrow?: string;
   /** Proportional, translated. */
   title: string;
@@ -40,7 +38,7 @@ const titleClass = size === 'display' ? 'mq-display mq-display--sm' : 'mq-headin
 ---
 
 <header class:list={['mq-section-heading', className]} {...rest}>
-  {eyebrow && <p class="mq-mono-label mq-section-heading__eyebrow">{eyebrow}</p>}
+  {eyebrow && <p class="mq-mono mq-section-heading__eyebrow">{eyebrow}</p>}
   <Tag class={titleClass} id={id}>{title}</Tag>
   {
     Astro.slots.has('default') && (
@@ -60,11 +58,8 @@ const titleClass = size === 'display' ? 'mq-display mq-display--sm' : 'mq-headin
   }
 
   .mq-section-heading__eyebrow {
-    /* Sits on the baseline grid with the heading rather than floating; the
-       hairline under it is the only decoration in the block. */
-    padding-block-end: var(--mq-space-3);
-    border-block-end: 1px solid var(--mq-hairline);
-    margin-block-end: var(--mq-space-1);
+    color: var(--mq-text-accent);
+    margin-block-end: calc(-1 * var(--mq-space-2));
   }
 
   .mq-section-heading__lead {

@@ -3,7 +3,7 @@
  * The page-level layout, in the shape the pages ask for.
  *
  * `BaseLayout` is the design system's own layout and takes the site chrome as
- * arguments -- the status line's items, the version, the skip-link label. The
+ * arguments -- the chapter bar's items and the skip-link label. The
  * pages should not be assembling that: every one of them wants the same
  * navigation, and a page that could pass a different one is a page that can get
  * it wrong. So this owns the chrome and leaves the pages with what actually
@@ -20,31 +20,29 @@
  *
  *   - the header: the wordmark, always a home link, and the light/dark control;
  *   - the footer: the eight languages, the other pages, the copyright;
- *   - the status line, via `BaseLayout`, from the `sections` a page declares.
+ *   - the chapter bar, via `BaseLayout`, from the `sections` a page declares.
  *
  * The language list is in the footer rather than the header on purpose. Eight
  * self-named languages is three wrapped rows at 390px, and a header that tall
- * pushes the aperture -- which is the page's whole argument -- off the first
- * screen on a phone.
+ * pushes the first screen's argument off a phone.
  */
-import MiniPet from '@/components/MiniPet.astro';
-import HeaderLanguage from '@/components/HeaderLanguage.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import Button from '@/components/Button.astro';
-import LocaleMenu from '@/components/LocaleMenu.astro';
-import PageHeader from '@/components/PageHeader.astro';
-import SiteFooter from '@/components/SiteFooter.astro';
+import HeaderLanguage from "@/components/HeaderLanguage.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Button from "@/components/Button.astro";
+import LocaleMenu from "@/components/LocaleMenu.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
 
-import type { LocaleOption, StatusLineItem } from '@/components/types';
-import { getChrome } from '@/i18n/chrome';
-import { desktopCopy } from '@/i18n/desktop';
-import { gatewayRepoUrl } from '@/lib/muqun-links';
+import type { LocaleOption, StatusLineItem } from "@/components/types";
+import { getChrome } from "@/i18n/chrome";
+import { desktopCopy } from "@/i18n/desktop";
+import { gatewayRepoUrl } from "@/lib/muqun-links";
 import {
   localizedPath,
   normalizeSiteLocale,
   normalizeSitePath,
   siteLanguages,
-} from '@/lib/locales';
+} from "@/lib/locales";
 
 interface Props {
   lang: string;
@@ -55,37 +53,31 @@ interface Props {
   /** The 404 sets this; nothing else should. */
   noindex?: boolean;
   /**
-   * The sections of *this* page, in the order they appear.
-   *
-   * The status line addresses the page the way tmux addresses windows, so its
-   * entries are anchors within the page rather than links to other pages. A
-   * page that passes nothing gets no status line, which is right for the short
-   * ones -- a nav listing one section is furniture, not navigation.
+   * The chapters of *this* page, in the order they appear: anchors within the
+   * page, shown in the floating chapter bar. A page that passes nothing gets
+   * no bar, which is right for the short ones.
    */
   sections?: readonly StatusLineItem[];
-  /** Mono, ASCII. Right-aligned in the status line. */
-  version?: string;
 }
 
 const {
   lang,
   title,
   description,
-  ogImage = '/og-muqun.png',
+  ogImage = "/og-muqun.png",
   noindex = false,
   sections = [],
-  version,
 } = Astro.props;
 
 const locale = normalizeSiteLocale(lang);
 const chrome = getChrome(locale);
 
-const home = localizedPath('/', locale);
-const themes = localizedPath('/themes', locale);
-const support = localizedPath('/support', locale);
-const desktop = localizedPath('/desktop', locale);
-const desktopGuide = `${desktop}#install`;
-const privacy = localizedPath('/privacy', locale);
+const home = localizedPath("/", locale);
+const themes = localizedPath("/themes", locale);
+const support = localizedPath("/support", locale);
+const desktop = `${home}#install`;
+const desktopGuide = `${support}#desktop`;
+const privacy = localizedPath("/privacy", locale);
 
 /**
  * The same page in each of the eight, built from the path being read rather
@@ -93,7 +85,8 @@ const privacy = localizedPath('/privacy', locale);
  * `normalizeSitePath` strips whatever language segment the current URL carries
  * first, so the switcher can never compound one.
  */
-const here = normalizeSitePath(Astro.url.pathname);
+const requestedPath = normalizeSitePath(Astro.url.pathname);
+const here = requestedPath === "/404" ? "/" : requestedPath;
 const locales: LocaleOption[] = siteLanguages.map((language) => ({
   code: language.code,
   label: language.label,
@@ -109,12 +102,8 @@ const year = new Date().getFullYear();
   description={description}
   canonical={Astro.url}
   skipLabel={chrome.header.aria.menu}
-  homeHref={home}
   nav={sections}
   navLabel={chrome.header.aria.menu}
-  version={version}
-  locales={locales}
-  localeLabel={chrome.header.aria.language}
 >
   <Fragment slot="head">
     <meta property="og:title" content={title} />
@@ -129,33 +118,93 @@ const year = new Date().getFullYear();
   </Fragment>
 
   <PageHeader slot="header" homeHref={home} homeLabel={chrome.site.name}>
-    <HeaderLanguage locales={locales} current={locale} label={chrome.header.aria.language} />
-    <Button href={desktop} variant="quiet">Desktop</Button>
+    <details class="compact-navigation">
+      <summary aria-label={chrome.header.aria.menu}>☰</summary>
+      <nav>
+        <a href={home}>{chrome.site.name}</a>
+        <a href={desktop}>Desktop</a>
+        <a href={themes}>{chrome.nav.themes}</a>
+        <a href={support}>{chrome.nav.support}</a>
+        <a href={privacy}>{chrome.nav.privacy}</a>
+      </nav>
+    </details>
+    <HeaderLanguage
+      locales={locales}
+      current={locale}
+      label={chrome.header.aria.language}
+    />
+    <Button href={desktop} variant="quiet" class="header-desktop">
+      Desktop
+    </Button>
     {/* Hidden under 600px along with Support and the GitHub link (`site-theme.css`):
         with it the controls overrun a 390px viewport in every Latin locale
         and the page scrolls sideways. The footer carries it everywhere. */}
-    <Button href={themes} variant="quiet" class="mq-header-themes">{chrome.nav.themes}</Button>
-    <Button href={support} variant="quiet" class="mq-header-support">{chrome.nav.support}</Button>
-    <Button href={gatewayRepoUrl} variant="quiet">GitHub ↗</Button>
+    <Button href={themes} variant="quiet" class="mq-header-themes">
+      {chrome.nav.themes}
+    </Button>
+    <Button href={support} variant="quiet" class="mq-header-support">
+      {chrome.nav.support}
+    </Button>
+    <Button href={gatewayRepoUrl} variant="quiet">
+      GitHub ↗
+    </Button>
   </PageHeader>
 
-  <slot />
-  <MiniPet locale={locale} />
+  <div
+    class:list={[
+      "site-page",
+      `page-${here.split("/").filter(Boolean).join("-") || "home"}`,
+    ]}
+  >
+    <slot />
+  </div>
 
   <SiteFooter slot="footer">
-    <LocaleMenu locales={locales} current={locale} label={chrome.header.aria.language} />
+    <LocaleMenu
+      locales={locales}
+      current={locale}
+      label={chrome.header.aria.language}
+    />
 
     <Fragment slot="meta">
-      <Button href={desktop} variant="quiet">Desktop</Button>
-      <Button href={desktopGuide} variant="quiet">{desktopCopy[locale].guide}</Button>
-      <Button href={themes} variant="quiet">{chrome.nav.themes}</Button>
-      <Button href={support} variant="quiet">{chrome.nav.support}</Button>
-      <Button href={privacy} variant="quiet">{chrome.nav.privacy}</Button>
-      <Button href={gatewayRepoUrl} variant="quiet">{chrome.footer.github}</Button>
+      <Button href={desktop} variant="quiet">
+        Desktop
+      </Button>
+      <Button href={desktopGuide} variant="quiet">
+        {desktopCopy[locale].guide}
+      </Button>
+      <Button href={themes} variant="quiet">
+        {chrome.nav.themes}
+      </Button>
+      <Button href={support} variant="quiet">
+        {chrome.nav.support}
+      </Button>
+      <Button href={privacy} variant="quiet">
+        {chrome.nav.privacy}
+      </Button>
+      <Button href={gatewayRepoUrl} variant="quiet">
+        {chrome.footer.github}
+      </Button>
     </Fragment>
 
     <Fragment slot="legal">
-      <p>{chrome.footer.copyright.replace('{year}', String(year))}</p>
+      <p>{chrome.footer.copyright.replace("{year}", String(year))}</p>
     </Fragment>
   </SiteFooter>
 </BaseLayout>
+
+<script>
+  document
+    .querySelectorAll<HTMLDetailsElement>(".compact-navigation")
+    .forEach((menu) => {
+      menu.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest("a"))
+          menu.open = false;
+      });
+      menu.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      });
+    });
+</script>

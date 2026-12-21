@@ -81,7 +81,7 @@ const previewPath = localizedPath('/themes/preview', locale);
     <ol class="mq-steps">
       {copy.making.steps.map((step, index) => (
         <li class="mq-step">
-          <span class="mq-step__index mq-mono-label">{String(index + 1).padStart(2, '0')}</span>
+          <span class="mq-step__index mq-label">{String(index + 1).padStart(2, '0')}</span>
           <h3 class="mq-step__title">{step.title}</h3>
           <p class="mq-step__body">{step.body}</p>
           {index === 0 && (

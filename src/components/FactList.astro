@@ -25,7 +25,7 @@ const { items, caption, class: className } = Astro.props;
 ---
 
 <div class:list={['mq-facts', className]}>
-  {caption && <p class="mq-mono-label mq-facts__caption">{caption}</p>}
+  {caption && <p class="mq-label mq-facts__caption">{caption}</p>}
   <ul class="mq-facts__list">
     {
       items.map((item) => (

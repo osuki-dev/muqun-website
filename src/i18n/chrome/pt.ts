@@ -10,7 +10,7 @@ export const chrome: ChromeCopy = {
   error: {
     notFound: {
       title: 'Página não encontrada',
-      body: 'A página que procuras não está aqui. Pode ter mudado de sítio, ou o link está errado.',
+      body: 'A página que você procura não está aqui. Ela pode ter mudado de lugar, ou o link está errado.',
     },
     home: 'Ir para o início',
   },

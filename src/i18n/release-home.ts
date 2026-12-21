@@ -36,7 +36,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "Start from Home",
-        "Choose a computer, agent, model, mode and folder, attach files, then send a goal straight into a conversation or terminal.",
+        "Choose a computer, agent, model, mode and folder, attach files, then send a goal straight into a conversation.",
       ],
       tasks: [
         "See what needs you",
@@ -90,7 +90,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "从首页开始",
-        "选择电脑、助手、模型、模式和目录，附上文件，再发送目标，直接打开会话或终端。",
+        "选择电脑、助手、模型、模式和目录，附上文件，再发送目标，直接打开会话。",
       ],
       tasks: [
         "看见需要你的工作",
@@ -141,7 +141,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "從首頁開始",
-        "選擇電腦、助手、模型、模式和目錄，附上檔案後送出目標，直接開啟對話或終端機。",
+        "選擇電腦、助手、模型、模式和目錄，附上檔案後送出目標，直接開啟對話。",
       ],
       tasks: [
         "看見需要你的工作",
@@ -192,7 +192,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "ホームから始める",
-        "パソコン、エージェント、モデル、モード、フォルダを選び、ファイルを添えて目標を送ると、会話やターミナルが開きます。",
+        "パソコン、エージェント、モデル、モード、フォルダを選び、ファイルを添えて目標を送ると、会話が開きます。",
       ],
       tasks: [
         "あなたを待つ作業を確認",
@@ -246,7 +246,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "홈에서 시작",
-        "컴퓨터, 에이전트, 모델, 모드와 폴더를 고르고 파일을 첨부해 목표를 보내면 대화 또는 터미널이 바로 열립니다.",
+        "컴퓨터, 에이전트, 모델, 모드와 폴더를 고르고 파일을 첨부해 목표를 보내면 대화가 바로 열립니다.",
       ],
       tasks: [
         "나를 기다리는 작업 보기",
@@ -300,7 +300,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "Auf Home anfangen",
-        "Rechner, Agent, Modell, Modus und Ordner wählen, Dateien anhängen und ein Ziel direkt in eine Unterhaltung oder ein Terminal senden.",
+        "Rechner, Agent, Modell, Modus und Ordner wählen, Dateien anhängen und ein Ziel direkt in eine Unterhaltung senden.",
       ],
       tasks: [
         "Sehen, was dich braucht",
@@ -355,7 +355,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "Commencer depuis l’accueil",
-        "Choisissez ordinateur, agent, modèle, mode et dossier, joignez des fichiers puis envoyez un objectif dans une conversation ou un terminal.",
+        "Choisissez ordinateur, agent, modèle, mode et dossier, joignez des fichiers puis envoyez un objectif dans une conversation.",
       ],
       tasks: [
         "Voir ce qui vous attend",
@@ -409,7 +409,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "Empezar desde Inicio",
-        "Elige ordenador, agente, modelo, modo y carpeta, adjunta archivos y envía un objetivo directamente a una conversación o terminal.",
+        "Elige ordenador, agente, modelo, modo y carpeta, adjunta archivos y envía un objetivo directamente a una conversación.",
       ],
       tasks: [
         "Ver qué necesita tu atención",
@@ -463,11 +463,11 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "Começar pela tela inicial",
-        "Escolha computador, agente, modelo, modo e pasta, anexe arquivos e envie um objetivo direto para uma conversa ou terminal.",
+        "Escolha computador, agente, modelo, modo e pasta, anexe arquivos e envie um objetivo direto para uma conversa.",
       ],
       tasks: [
         "Ver o que precisa de você",
-        "Os cartões mostram tarefas ativas, progresso, decisões e trabalho recente. Subtarefas continuam ligadas ao trabalho principal.",
+        "Os cartões mostram tarefas ativas, progresso, decisões e trabalho recente. Subtarefas continuam vinculadas ao trabalho principal.",
       ],
       voice: [
         "Falar e revisar",
@@ -495,7 +495,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
       ],
       stage: [
         "O início como palco",
-        "O Stage transforma a arte do teu tema num mundo 3D que se move com o telemóvel, com o estado dos teus agentes por baixo. Escolhe-o ao lado de Classic e Editorial; o mapa de computadores ganha também uma vista 3D.",
+        "O Stage transforma a arte do seu tema em um mundo 3D que se move com o celular, com o estado dos seus agentes embaixo. Escolha-o ao lado de Classic e Editorial; o mapa de computadores também ganha uma visualização 3D.",
       ],
       pad: [
         "Espaço para todo o trabalho",
@@ -517,7 +517,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "Начать с главного экрана",
-        "Выберите компьютер, агента, модель, режим и папку, прикрепите файлы и отправьте цель прямо в диалог или терминал.",
+        "Выберите компьютер, агента, модель, режим и папку, прикрепите файлы и отправьте цель прямо в диалог.",
       ],
       tasks: [
         "Увидеть, что требует внимания",
@@ -571,7 +571,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "Bắt đầu từ Trang chủ",
-        "Chọn máy tính, trợ lý, mô hình, chế độ và thư mục, đính kèm tệp rồi gửi mục tiêu thẳng vào cuộc trò chuyện hoặc terminal.",
+        "Chọn máy tính, trợ lý, mô hình, chế độ và thư mục, đính kèm tệp rồi gửi mục tiêu thẳng vào cuộc trò chuyện.",
       ],
       tasks: [
         "Thấy việc cần bạn",
@@ -625,7 +625,7 @@ export const releaseHome: Record<SiteLocale, ReleaseHomeCopy> = {
     features: {
       composer: [
         "เริ่มจากหน้าแรก",
-        "เลือกคอมพิวเตอร์ ผู้ช่วย โมเดล โหมด และโฟลเดอร์ แนบไฟล์ แล้วส่งเป้าหมายเข้าสู่บทสนทนาหรือเทอร์มินัลโดยตรง",
+        "เลือกคอมพิวเตอร์ ผู้ช่วย โมเดล โหมด และโฟลเดอร์ แนบไฟล์ แล้วส่งเป้าหมายเข้าสู่บทสนทนาโดยตรง",
       ],
       tasks: [
         "เห็นงานที่ต้องการคุณ",

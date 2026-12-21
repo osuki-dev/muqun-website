@@ -21,6 +21,12 @@ export const introVideoSrc = '/video/muqun-intro.mp4?v=4-editorial';
 export const introVideoPoster = '/video/muqun-intro-poster.webp?v=4-editorial';
 export const introVideoPortraitSrc = '/video/muqun-intro-portrait.mp4?v=4-editorial';
 export const introVideoPortraitPoster = '/video/muqun-intro-portrait-poster.webp?v=4-editorial';
+export const introVideoLength = '0:20';
+
+/** The Desktop film: real Desktop renders under English titles, with music. */
+export const desktopFilmSrc = '/video/muqun-desktop.mp4?v=5';
+export const desktopFilmPoster = '/video/muqun-desktop-poster.webp?v=2';
+export const desktopFilmLength = '0:36';
 
 /**
  * Whether a name built at runtime is a capture that actually exists.

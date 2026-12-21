@@ -90,13 +90,11 @@ export interface UserGuide {
       lead: string;
       entries: readonly GuideEntry[];
     };
-    /** The Pad keyboard, and what a backend needs to deliver its chords. */
+    /** The Pad keyboard, and the chords the Gateway can deliver. */
     keyboard: {
       heading: string;
       lead: string;
       entries: readonly GuideEntry[];
-      /** Under the tmux commands: how to make them permanent. */
-      persistNote: string;
     };
     note: string;
   };
@@ -109,7 +107,7 @@ export interface UserGuide {
     /** Two entries: a terminal, then an agent session. */
     versus: readonly GuideEntry[];
     supportedHeading: string;
-    /** Antigravity, Claude Code, Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI Cursor  FX  Pi Qoder CLI T3 Code, in the Gateway's preference order. */
+    /** The eleven agents the Gateway drives, on-by-default ones first. */
     supported: readonly GuideAgent[];
     cliHeading: string;
     cliBody: string;
@@ -124,7 +122,7 @@ export interface UserGuide {
     entries: readonly GuideEntry[];
   };
 
-  opencode: {
+  sessions: {
     eyebrow: string;
     heading: string;
     lead: string;

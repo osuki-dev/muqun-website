@@ -15,14 +15,14 @@
  * so there is nothing for a server to do and nothing to deploy for a new
  * theme to be previewable.
  */
-import Layout from '@/layouts/Layout.astro';
-import Band from '@/components/Band.astro';
-import Display from '@/components/Display.astro';
-import Prose from '@/components/Prose.astro';
-import ThemePreviewer from '@/components/themes/theme-previewer';
-import { themesCopy } from '@/i18n/themes';
-import { siteLocaleCodes, defaultLocale } from '@/lib/locales';
-import '@/styles/themes.css';
+import Layout from "@/layouts/Layout.astro";
+import Band from "@/components/Band.astro";
+import Display from "@/components/Display.astro";
+import Prose from "@/components/Prose.astro";
+import ThemePreviewer from "@/components/themes/theme-previewer";
+import { themesCopy } from "@/i18n/themes";
+import { siteLocaleCodes, defaultLocale } from "@/lib/locales";
+import "@/styles/themes.css";
 
 export function getStaticPaths() {
   return siteLocaleCodes.map((code) => ({
@@ -35,11 +35,23 @@ const { locale } = Astro.props;
 const copy = themesCopy[locale];
 ---
 
-<Layout lang={locale} title={copy.preview.metaTitle} description={copy.preview.lead} noindex>
+<Layout
+  lang={locale}
+  title={copy.preview.metaTitle}
+  description={copy.preview.lead}
+  noindex
+>
   <Band tone="cream" tight>
-    <div class="mq-themes-eyebrow"><Prose size="small">{copy.eyebrow}</Prose></div>
-    <Display level={1} size="display-sm" lines={1}>{copy.preview.heading}</Display>
-    <div class="mq-themes-lead"><Prose size="lead">{copy.preview.lead}</Prose></div>
+    <div class="mq-themes-eyebrow">
+      <Prose size="small">{copy.eyebrow}</Prose>
+    </div>
+    <p class="overline">MUQUN / THEME STUDIO</p>
+    <Display level={1} size="display-sm" lines={1}>
+      {copy.preview.heading}
+    </Display>
+    <div class="mq-themes-lead">
+      <Prose size="lead">{copy.preview.lead}</Prose>
+    </div>
   </Band>
 
   <Band tone="cream" tight contain="wide">

@@ -9,7 +9,7 @@
  *
  *   1. the header docks and takes an edge once the page has moved
  *   2. each band's content rises as the band arrives
- *   3. the status line marks the window you are in, and draws how far in
+ *   3. the chapter bar marks the chapter you are in, and draws how far in
  *
  * What is deliberately NOT here is anything that moves the scroll itself. See
  * the note below.
@@ -31,7 +31,7 @@
  * the browser a question.
  *
  * ── What survives without this file ─────────────────────────────────────────
- * Everything that matters. The status line is real anchors, the bands are
+ * Everything that matters. The chapter bar is real anchors, the bands are
  * plain sections, `scroll-padding` in `base.css` puts an anchor below the
  * header on its own. With the script absent the page scrolls normally and
  * nothing is hidden -- there is no element left at `opacity: 0` waiting for a
@@ -58,7 +58,7 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
  * this. The polish is in what moves ON the scroll, not in moving the scroll.
  *
  * Section-at-a-time is still here; it is just addressed rather than imposed.
- * The status line's `0:` .. `4:` are one tweened jump to a section each, and
+ * The chapter bar's entries are one tweened jump to a section each, and
  * they are the affordance a reader who wants to move a section at a time
  * actually reaches for.
  */
@@ -212,7 +212,7 @@ function revealBands() {
 }
 
 /**
- * The status line's two scroll jobs: which window you are in, and how far
+ * The chapter bar's two scroll jobs: which chapter you are in, and how far
  * through the page you are.
  *
  * Both come off one handler and neither reads the DOM. The ranges were
@@ -226,12 +226,18 @@ function driveStatusLine() {
   const links = Array.from(bar.querySelectorAll<HTMLAnchorElement>('a[data-section]'));
   let marked: string | null = null;
 
+  const list = bar.querySelector<HTMLElement>('[data-statusline-items]');
   const mark = (id: string | null) => {
     if (id === marked) return;
     marked = id;
     for (const link of links) {
-      if (link.dataset.section === id) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+      if (link.dataset.section === id) {
+        link.setAttribute('aria-current', 'true');
+        // Keep the current chapter in view when the bar scrolls sideways.
+        if (list && list.scrollWidth > list.clientWidth) {
+          list.scrollTo({ left: link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2 });
+        }
+      } else link.removeAttribute('aria-current');
     }
   };
 

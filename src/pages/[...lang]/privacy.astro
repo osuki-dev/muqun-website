@@ -31,7 +31,7 @@ const translated = privacyTranslations[locale];
  * have been revised every time the site is deployed is telling the reader
  * nothing, and telling a reviewer something false.
  */
-const lastUpdated = "October 23, 2026";
+const lastUpdated = "November 30, 2026";
 
 const description = getMuqunCopy(locale).meta.description;
 ---
@@ -43,47 +43,57 @@ const description = getMuqunCopy(locale).meta.description;
 >
   {/* Narrow, because this is the one page on the site that is read rather
       than scanned: 34em of measure and nothing beside it. */}
-  <Band tone="cream" contain="narrow" containerClass="mq-policy-container">
-    <header class="mq-policy-head">
-      <p class="mq-mono-label">{chrome.site.name}</p>
-      <Display level={1} size="display-sm" lines={1}>
-        {chrome.privacy.title}
-      </Display>
-      <Prose size="small">
-        {chrome.privacy.lastUpdatedLabel}: {lastUpdated}
-      </Prose>
-    </header>
+  <div class="policy-layout">
+    <aside class="policy-nav">
+      <p class="overline">MUQUN / PRIVACY</p>
+      <nav>
+        {translated.sections.map((section, i) => (
+          <a href={`#policy-${i}`}>{section.title}</a>
+        ))}
+      </nav>
+    </aside>
+    <Band tone="cream" contain="narrow" containerClass="mq-policy-container">
+      <header class="mq-policy-head">
+        <p class="mq-label">{chrome.site.name}</p>
+        <Display level={1} size="display-sm" lines={1}>
+          {chrome.privacy.title}
+        </Display>
+        <Prose size="small">
+          {chrome.privacy.lastUpdatedLabel}: {lastUpdated}
+        </Prose>
+      </header>
 
-    <Prose as="article" full lang={locale}>
-      <p>{translated.intro}</p>
-      {translated.sections.map((section, sectionIndex) => (
-        <section>
-          <h2>{section.title}</h2>
-          {section.paragraphs.map((paragraph, paragraphIndex) => (
-            <p>
-              {/* Split complete sentences so inline links keep each locale’s own spacing. */}
-              {paragraph
-                .split(/(Tailscale)/u)
-                .map((part) =>
-                  part === "Tailscale" ? (
-                    <a href="https://tailscale.com/">{part}</a>
-                  ) : (
-                    part
-                  ),
-                )}
-              {sectionIndex === translated.sections.length - 1 &&
-                paragraphIndex === section.paragraphs.length - 1 && (
-                  <Fragment>
-                    {" "}
-                    <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
-                  </Fragment>
-                )}
-            </p>
-          ))}
-        </section>
-      ))}
-    </Prose>
-  </Band>
+      <Prose as="article" full lang={locale}>
+        <p>{translated.intro}</p>
+        {translated.sections.map((section, sectionIndex) => (
+          <section id={`policy-${sectionIndex}`}>
+            <h2>{section.title}</h2>
+            {section.paragraphs.map((paragraph, paragraphIndex) => (
+              <p>
+                {/* Split complete sentences so inline links keep each locale’s own spacing. */}
+                {paragraph
+                  .split(/(Tailscale)/u)
+                  .map((part) =>
+                    part === "Tailscale" ? (
+                      <a href="https://tailscale.com/">{part}</a>
+                    ) : (
+                      part
+                    ),
+                  )}
+                {sectionIndex === translated.sections.length - 1 &&
+                  paragraphIndex === section.paragraphs.length - 1 && (
+                    <Fragment>
+                      {" "}
+                      <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+                    </Fragment>
+                  )}
+              </p>
+            ))}
+          </section>
+        ))}
+      </Prose>
+    </Band>
+  </div>
 </Layout>
 
 <style>

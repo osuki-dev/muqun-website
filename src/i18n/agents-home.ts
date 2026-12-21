@@ -100,7 +100,7 @@ export const agentsHome: Record<SiteLocale, AgentsHome> = {
   ja: {
     eyebrow,
     heading: 'コーディングエージェントを、スマホに。',
-    body: 'Muqun には、ターミナルの中のエージェントではなく、コーディングエージェントのための画面があります。Codex、OpenCode、DeepSeek Harness、T3 Code は同じ Gateway に並べられ、それぞれホームに自分のタイルを持ち、セッションは必ず始めたエージェントに戻ります。エージェントが立ち止まって質問するときは、席を外したマシンで点滅するカーソルではなく、タップひとつで答えられる通知として届きます。',
+    body: '牧群 には、ターミナルの中のエージェントではなく、コーディングエージェントのための画面があります。Codex、OpenCode、DeepSeek Harness、T3 Code は同じ Gateway に並べられ、それぞれホームに自分のタイルを持ち、セッションは必ず始めたエージェントに戻ります。エージェントが立ち止まって質問するときは、席を外したマシンで点滅するカーソルではなく、タップひとつで答えられる通知として届きます。',
     cards: [
       { id: 'codex', name: 'Codex', tag: '標準有効', desc: 'PATH 上の常駐 daemon を自動検知・起動し、~/.codex の認証情報を引き継ぎます。' },
       { id: 'opencode', name: 'OpenCode', tag: '設定不要', desc: 'サービスを自動起動。モデル選別・モード切替・Undo・インライン差分に完全対応。' },
@@ -195,12 +195,12 @@ export const agentsHome: Record<SiteLocale, AgentsHome> = {
   pt: {
     eyebrow,
     heading: 'Seus agentes de código, no celular.',
-    body: 'O Muqun tem uma tela feita para agentes de código, e não um terminal com um agente dentro. Codex, OpenCode, DeepSeek Harness e T3 Code podem dividir o mesmo Gateway: cada um tem seu bloco na tela inicial, e uma sessão sempre volta ao agente que a começou. Quando um deles para e pergunta algo, isso chega como um toque, e não como um cursor piscando numa máquina em que você não está sentado.',
+    body: 'O Muqun tem uma tela feita para agentes de código, e não um terminal com um agente dentro. Codex, OpenCode, DeepSeek Harness e T3 Code podem dividir o mesmo Gateway: cada um tem seu bloco na tela inicial, e uma sessão sempre volta ao agente que a começou. Quando um deles para e pergunta algo, isso chega como um toque, e não como um cursor piscando em uma máquina em que você não está sentado.',
     cards: [
       { id: 'codex', name: 'Codex', tag: 'Padrão', desc: 'Detecta o codex no PATH, adota o daemon compartilhado e herda credenciais de ~/.codex.' },
       { id: 'opencode', name: 'OpenCode', tag: 'Sem config', desc: 'Inicia o serviço automaticamente; modos, modelos, desfazer e diffs integrados.' },
       { id: 'deepseek', name: 'DeepSeek Harness', tag: 'Local / Servidor', desc: 'Um comando para vincular predefinições do host e enviar arquivos diretamente à máquina.' },
-      { id: 't3', name: 'T3 Code', tag: 'Persistente', desc: 'Emparelhe uma vez. Suporta aprovações de permissão e reversão de turnos inteiros.' },
+      { id: 't3', name: 'T3 Code', tag: 'Persistente', desc: 'Pareie uma vez. Suporta aprovações de permissão e reversão de turnos inteiros.' },
     ],
     facts: [
       'O Gateway encontra e inicia o Codex e o OpenCode; DeepSeek Harness e T3 Code pedem um comando cada no host.',

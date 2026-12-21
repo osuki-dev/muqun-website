@@ -17,10 +17,10 @@ import { themesRepoConfig } from './themes-repo';
 const GITHUB_OWNER = 'osuki-dev';
 
 /**
- * The repository, named once. It holds the Gateway and Desktop. It was
- * `herdr-gateway`, then `muqun-gateway`, and became `muqun-desktop` on
- * 2026-12-21; GitHub redirects the old paths, which is precisely the reason
- * above for not publishing them.
+ * The repository, named once. It holds the Gateway and Desktop, and was
+ * renamed from `muqun-gateway` to `muqun-desktop` on 2026-12-21; GitHub
+ * redirects the old paths, which is precisely the reason above for not
+ * publishing them.
  */
 const GITHUB_REPO = 'muqun-desktop';
 
@@ -72,7 +72,21 @@ export const gatewayInstallCommand = `curl -fsSL ${gatewayInstallUrl} | sh`;
 
 /** The website build bundles the Desktop installer under its canonical URL. */
 export const desktopInstallUrl = 'https://muqun.dev/desktop.sh';
-export const desktopPreviewInstallCommand = `curl -fsSL ${desktopInstallUrl} | sh -s -- --channel preview`;
+export const desktopInstallCommand = `curl -fsSL ${desktopInstallUrl} | sh`;
+
+/**
+ * The Windows twins, run from PowerShell or cmd. Windows 10 1809 (Build 17763)
+ * or Windows 11, 64-bit: the floor of Win32 ConPTY, which the Gateway's
+ * terminal is built on. `/gateway.ps1` is served like `/gateway.sh`;
+ * `/desktop.ps1` like `/desktop.sh`.
+ */
+export const gatewayInstallCommandWindows =
+  'powershell -c "irm https://muqun.dev/gateway.ps1 | iex"';
+export const desktopInstallCommandWindows =
+  'powershell -c "irm https://muqun.dev/desktop.ps1 | iex"';
+
+/** The install blocks' platform switch, macOS and Linux first. */
+export type InstallPlatform = 'unix' | 'windows';
 
 /**
  * Download, read, then run — the same file all three times.
@@ -99,9 +113,7 @@ export const gatewayInspectCommand = [
  * they are left looking at a terminal with nothing to scan and nothing to
  * type.
  *
- * `manage` belongs to the gateway itself, not to either terminal backend, so
- * it is the same command whether Muqun Gateway is running on tmux or on
- * Herdr — confirmed against the gateway's own source, which prints this
+ * `manage` is confirmed against the gateway's own source, which prints this
  * exact line once setup finishes. Deliberately not shortened: a
  * half-remembered version of it opens nothing and says nothing about why.
  */

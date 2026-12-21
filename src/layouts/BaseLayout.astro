@@ -4,19 +4,20 @@
  *
  * Owns four things and nothing else: the `<html lang>` that drives every
  * `:lang()` rule in the stylesheet, the theme guard that runs before first
- * paint, the skip link, and the docked status line. Page content, metadata
+ * paint, the skip link, and the floating chapter bar. Page content, metadata
  * beyond the basics, and anything locale-aware belongs to the caller --
  * pass it in or fill the `head` slot.
  */
-import SkipLink from '../components/SkipLink.astro';
-import StatusLine from '../components/StatusLine.astro';
-import type { LocaleOption, StatusLineItem } from '../components/types';
-import '../styles/global.css';
+import SkipLink from "../components/SkipLink.astro";
+import StatusLine from "../components/StatusLine.astro";
+import type { StatusLineItem } from "../components/types";
+import "../styles/global.css";
+import "../styles/redesign.css";
 // Imported rather than hand-written as a path: these come back as the
 // fingerprinted URLs the stylesheet will also use, so the preload and the
 // `@font-face` point at one file instead of racing two.
-import bodyFontUrl from '../styles/fonts/plex-sans-latin-400.woff2?url';
-import displayFontUrl from '../styles/fonts/plex-sans-condensed-latin-600.woff2?url';
+import bodyFontUrl from "../styles/fonts/plex-sans-latin-400.woff2?url";
+import displayFontUrl from "../styles/fonts/plex-sans-condensed-latin-600.woff2?url";
 
 interface Props {
   /** BCP-47. One of en, zh-TW, ja, ko, de, fr, es, pt. Drives `:lang()`. */
@@ -27,34 +28,22 @@ interface Props {
   canonical?: string | URL;
   /** Translated. The skip link's text. */
   skipLabel?: string;
-  /** Where the status line's wordmark and `PageHeader` point. */
-  homeHref?: string;
-  /** Status-line entries. Omit for a page with no in-page sections. */
+  /** Chapter-bar entries. Omit for a page with no in-page chapters. */
   nav?: readonly StatusLineItem[];
-  /** Translated. The status line's accessible name. */
+  /** Translated. The chapter bar's accessible name. */
   navLabel?: string;
-  /** Mono, ASCII. Right-aligned in the status line. */
-  version?: string;
-  /** The same page in each language, for the bar's language control. */
-  locales?: readonly LocaleOption[];
-  /** Translated. The language control's accessible name. */
-  localeLabel?: string;
   /** Extra classes on `<body>`. */
   class?: string;
 }
 
 const {
-  lang = 'en',
+  lang = "en",
   title,
   description,
   canonical,
-  skipLabel = 'Skip to content',
-  homeHref = '/',
+  skipLabel = "Skip to content",
   nav,
-  navLabel = 'Sections',
-  version,
-  locales,
-  localeLabel,
+  navLabel = "Sections",
   class: className,
 } = Astro.props;
 ---
@@ -74,48 +63,71 @@ const {
       script below. Regenerate when the app's default icon changes.
     */}
     {[16, 32, 48].map((size) => (
-      <link rel="icon" type="image/png" sizes={`${size}x${size}`}
+      <link
+        rel="icon"
+        type="image/png"
+        sizes={`${size}x${size}`}
         href={`/favicon-${size}.png`}
         data-light-icon={`/favicon-${size}.png`}
-        data-dark-icon={`/favicon-dark-${size}.png`} />
+        data-dark-icon={`/favicon-dark-${size}.png`}
+      />
     ))}
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f3ee" />
+    <meta name="theme-color" content="#f8f9fc" />
     <script is:inline>
       (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        let mode = 'system';
-        try { const saved = localStorage.getItem('muqun-theme'); if (['system', 'light', 'dark'].includes(saved)) mode = saved; } catch {}
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        let mode = "system";
+        try {
+          const saved = localStorage.getItem("muqun-theme");
+          if (["system", "light", "dark"].includes(saved)) mode = saved;
+        } catch {}
         const apply = () => {
-          const theme = mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
+          const theme =
+            mode === "system" ? (media.matches ? "dark" : "light") : mode;
           document.documentElement.dataset.themeMode = mode;
           document.documentElement.dataset.theme = theme;
-          document.querySelectorAll('link[data-light-icon]').forEach((icon) => {
-            icon.href = theme === 'dark' ? icon.dataset.darkIcon : icon.dataset.lightIcon;
+          document.querySelectorAll("link[data-light-icon]").forEach((icon) => {
+            icon.href =
+              theme === "dark" ? icon.dataset.darkIcon : icon.dataset.lightIcon;
           });
-          document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#090b14' : '#f6f3ee';
+          document.querySelector('meta[name="theme-color"]').content =
+            theme === "dark" ? "#0c101e" : "#f8f9fc";
         };
         apply();
-        media.addEventListener('change', apply);
-        window.addEventListener('muqun-theme-change', (event) => {
-          if (!['system', 'light', 'dark'].includes(event.detail)) return;
+        media.addEventListener("change", apply);
+        window.addEventListener("muqun-theme-change", (event) => {
+          if (!["system", "light", "dark"].includes(event.detail)) return;
           mode = event.detail;
-          try { localStorage.setItem('muqun-theme', mode); } catch {}
+          try {
+            localStorage.setItem("muqun-theme", mode);
+          } catch {}
           apply();
         });
       })();
     </script>
-
     {/*
       Two preloads, not nine. Body 400 and the condensed display weight are
       what the first screen needs; the rest arrive with `font-display: swap`
       and nobody sees the difference. `crossorigin` is required even
       same-origin for fonts, or the preload is fetched twice.
     */}
-    <link rel="preload" as="font" type="font/woff2" href={bodyFontUrl} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={displayFontUrl} crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={bodyFontUrl}
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={displayFontUrl}
+      crossorigin
+    />
 
     <slot name="head" />
   </head>
@@ -127,27 +139,17 @@ const {
       <slot />
     </main>
     <slot name="footer" />
-    {nav && nav.length > 0 && (
-      <StatusLine
-        items={nav}
-        label={navLabel}
-        version={version}
-        homeHref={homeHref}
-        locales={locales}
-        locale={lang}
-        localeLabel={localeLabel}
-      />
-    )}
+    {nav && nav.length > 0 && <StatusLine items={nav} label={navLabel} />}
 
     {/*
       The scroll behaviour: the header's edge, the band reveals, the settle,
-      and the status line's mark and progress rule. Last in the body and
+      and the chapter bar's mark and progress rule. Last in the body and
       module-deferred, because every one of those is an enhancement of a page
       that already works -- and because it must not measure a layout the
       stylesheet above it has not finished describing.
     */}
     <script>
-      import '@/scripts/scroll';
+      import "@/scripts/scroll";
     </script>
   </body>
 </html>
