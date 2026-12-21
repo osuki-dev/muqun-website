@@ -32,7 +32,7 @@ export const ru: UserGuide = {
       "label": "Агенты",
       "nav": "Агенты",
       "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
-      "desc": "Сеансы агентов и терминалы, четыре агента, которых поддерживает 4.0, и их настройка на хосте."
+      "desc": "Сеансы агентов и терминалы, поддерживаемые агенты и их настройка на хосте."
     },
     {
       "id": "opencode",

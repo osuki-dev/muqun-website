@@ -32,7 +32,7 @@ export const ko: UserGuide = {
       "label": "에이전트",
       "nav": "에이전트",
       "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
-      "desc": "에이전트 세션과 터미널의 차이, 4.0이 지원하는 네 에이전트, 그리고 호스트에서 각각 설정하는 방법."
+      "desc": "에이전트 세션과 터미널의 차이, 지원하는 에이전트, 그리고 호스트에서 각각 설정하는 방법."
     },
     {
       "id": "opencode",

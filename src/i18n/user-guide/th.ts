@@ -32,7 +32,7 @@ export const th: UserGuide = {
       "label": "ผู้ช่วย AI",
       "nav": "ผู้ช่วย",
       "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
-      "desc": "เซสชันผู้ช่วยต่างจากเทอร์มินัลอย่างไร ผู้ช่วยสี่ตัวที่ 4.0 รองรับ และวิธีตั้งค่าแต่ละตัวบนเครื่องโฮสต์"
+      "desc": "เซสชันผู้ช่วยต่างจากเทอร์มินัลอย่างไร ผู้ช่วยที่รองรับ และวิธีตั้งค่าแต่ละตัวบนเครื่องโฮสต์"
     },
     {
       "id": "opencode",

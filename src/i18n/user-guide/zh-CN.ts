@@ -32,7 +32,7 @@ export const zhCN: UserGuide = {
       "label": "AI 助手",
       "nav": "助手",
       "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
-      "desc": "AI 助手会话和终端的区别、4.0 支持的四个助手，以及在电脑上怎样接入。"
+      "desc": "AI 助手会话和终端的区别、支持哪些助手，以及在电脑上怎样接入。"
     },
     {
       "id": "opencode",

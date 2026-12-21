@@ -32,7 +32,7 @@ export const zhTW: UserGuide = {
       "label": "AI 助手",
       "nav": "助手",
       "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
-      "desc": "AI 助手工作階段與終端機的差別、4.0 支援的四個助手，以及如何在電腦上接上它們。"
+      "desc": "AI 助手工作階段與終端機的差別、支援哪些助手，以及如何在電腦上接上它們。"
     },
     {
       "id": "opencode",

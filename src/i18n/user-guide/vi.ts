@@ -32,7 +32,7 @@ export const vi: UserGuide = {
       "label": "Trợ lý",
       "nav": "Trợ lý",
       "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
-      "desc": "Phiên trợ lý so với terminal, bốn trợ lý mà 4.0 hỗ trợ, và cách thiết lập từng trợ lý trên máy chủ."
+      "desc": "Phiên trợ lý so với terminal, các trợ lý được hỗ trợ, và cách thiết lập từng trợ lý trên máy chủ."
     },
     {
       "id": "opencode",

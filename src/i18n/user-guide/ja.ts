@@ -32,7 +32,7 @@ export const ja: UserGuide = {
       "label": "エージェント",
       "nav": "エージェント",
       "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
-      "desc": "エージェントのセッションとターミナルの違い、4.0 が対応する 4 つのエージェント、ホストでの設定方法。"
+      "desc": "エージェントのセッションとターミナルの違い、対応しているエージェント、ホストでの設定方法。"
     },
     {
       "id": "opencode",

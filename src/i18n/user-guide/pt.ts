@@ -32,7 +32,7 @@ export const pt: UserGuide = {
       "label": "Agentes",
       "nav": "Agentes",
       "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
-      "desc": "Sessões de agente e terminais, os quatro agentes que o 4.0 suporta e como preparar cada um no host."
+      "desc": "Sessões de agente e terminais, os agentes compatíveis e como preparar cada um no host."
     },
     {
       "id": "opencode",
