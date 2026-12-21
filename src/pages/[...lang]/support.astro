@@ -6,7 +6,7 @@
  * A complete developer guide and reference manual for Muqun, the Gateway,
  * and native coding agents (Codex, OpenCode, DeepSeek Harness, T3 Code).
  *
- * Anchor IDs (#get-started, #terminal, #agents, #opencode, #gateway, #themes,
+ * Anchor IDs (#get-started, #terminal, #agents, #sessions, #gateway, #themes,
  * #troubleshooting, #contact) are deep-linked from inside shipped mobile
  * binaries and must remain immutable.
  *
@@ -24,6 +24,7 @@ import Layout from "@/layouts/Layout.astro";
 import Band from "@/components/Band.astro";
 import Button from "@/components/Button.astro";
 import CodeBlock from "@/components/CodeBlock.astro";
+import InstallCommand from "@/components/InstallCommand.astro";
 import Display from "@/components/Display.astro";
 import FactList from "@/components/FactList.astro";
 import Grid from "@/components/Grid.astro";
@@ -36,7 +37,11 @@ import { releaseHome } from "@/i18n/release-home";
 import { getFeatures } from "@/lib/features";
 import { worldCopy } from "@/i18n/world";
 import { getMuqunCopy } from "@/i18n/muqun";
-import { feedbackIssueUrl } from "@/lib/muqun-links";
+import {
+  feedbackIssueUrl,
+  gatewayInstallCommand,
+  gatewayInstallCommandWindows,
+} from "@/lib/muqun-links";
 import { localizedPath, siteLocaleCodes, defaultLocale } from "@/lib/locales";
 
 export function getStaticPaths() {
@@ -236,6 +241,17 @@ const themesPath = localizedPath("/themes", locale);
                         copiedLabel={copiedLabel}
                       />
                     </div>
+                  </div>
+                ) : idx === 0 ? (
+                  <div class="mq-guide-step-code">
+                    <InstallCommand
+                      unix={gatewayInstallCommand}
+                      windows={gatewayInstallCommandWindows}
+                      unixLabel="install"
+                      windowsLabel="PowerShell"
+                      copyLabel={copyLabel}
+                      copiedLabel={copiedLabel}
+                    />
                   </div>
                 ) : (
                   step.commands?.map((command) => (
@@ -469,40 +485,40 @@ const themesPath = localizedPath("/themes", locale);
       </Band>
 
       {/* =========================================================================
-      CHAPTER 04: THE OPENCODE AGENT (#opencode)
+      CHAPTER 04: AGENT SESSIONS (#sessions)
       ========================================================================= */}
-      <Band tone="cream" tight id="opencode">
+      <Band tone="cream" tight id="sessions">
         <SectionHeading
-          eyebrow={guide.opencode.eyebrow}
-          title={guide.opencode.heading}
+          eyebrow={guide.sessions.eyebrow}
+          title={guide.sessions.heading}
           level={2}
         >
-          {guide.opencode.lead}
+          {guide.sessions.lead}
         </SectionHeading>
 
         {/* Zero-Account / Local Credential Security Guarantee */}
         <div class="mq-guide-security-claim">
           <div class="mq-guide-security-claim__badge">
-            <span class="mq-label">{guide.opencode.noSignInBadge}</span>
+            <span class="mq-label">{guide.sessions.noSignInBadge}</span>
           </div>
           <h3 class="mq-guide-security-claim__title">
-            {guide.opencode.noSignInHeading}
+            {guide.sessions.noSignInHeading}
           </h3>
-          <Prose>{guide.opencode.noSignIn}</Prose>
+          <Prose>{guide.sessions.noSignIn}</Prose>
         </div>
 
         {/* Prerequisites */}
         <div class="mq-guide-preflight">
           <div class="mq-guide-preflight__header">
-            <span class="mq-label">{guide.opencode.prerequisitesHeading}</span>
+            <span class="mq-label">{guide.sessions.prerequisitesHeading}</span>
           </div>
-          <FactList items={guide.opencode.prerequisites} />
+          <FactList items={guide.sessions.prerequisites} />
         </div>
 
         {/* OpenCode Feature Grid */}
         <div class="mq-guide-section-block">
           <Grid min="19rem">
-            {guide.opencode.entries.map((entry) => (
+            {guide.sessions.entries.map((entry) => (
               <article class="mq-guide-card">
                 <h3 class="mq-guide-card__title">{entry.term}</h3>
                 <Prose size="small">{entry.detail}</Prose>
@@ -514,7 +530,7 @@ const themesPath = localizedPath("/themes", locale);
         {/* Tool calls note */}
         <div class="mq-guide-guarantee">
           <span class="mq-guide-guarantee__marker">●</span>
-          <Prose>{guide.opencode.note}</Prose>
+          <Prose>{guide.sessions.note}</Prose>
         </div>
       </Band>
 

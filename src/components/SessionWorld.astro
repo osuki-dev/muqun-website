@@ -5,6 +5,10 @@
   import gsap from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
   import {
+    desktopFilmLength,
+    desktopFilmPoster,
+    desktopFilmSrc,
+    introVideoLength,
     introVideoPortraitSrc,
     introVideoPortraitPoster,
   } from "@/lib/muqun-assets";
@@ -148,13 +152,14 @@
       return group;
     }
     let session: InstanceType<typeof T.Group>,
+      sessionStill: InstanceType<typeof T.Texture>,
       tools: InstanceType<typeof T.Group>;
     try {
-      session = panel(
-        7.2,
-        4.5,
-        await texture("/shots/desktop/session-dark.webp"),
-      );
+      // The opening panel is the Desktop film's screen: its poster until
+      // someone presses play, then the film itself.
+      session = panel(7.2, (7.2 * 9) / 16, await texture(desktopFilmPoster));
+      // Past the opening the same panel is the session chapter's screenshot.
+      sessionStill = await texture("/shots/desktop/session-dark.webp");
       session.position.set(2.2, 2.2, 0);
       tools = panel(
         4.8,
@@ -200,15 +205,6 @@
     } catch {
       /* The connected coordinate frame remains visible. */
     }
-    const appVideo = document.createElement("video");
-    appVideo.preload = "none";
-    appVideo.playsInline = true;
-    appVideo.hidden = true;
-    appVideo.dataset.appTexture = "true";
-    canvas.parentElement?.appendChild(appVideo);
-    const videoTexture = new T.VideoTexture(appVideo);
-    videoTexture.colorSpace = T.SRGBColorSpace;
-    textures.push(videoTexture);
     const appScreen = panel(
       2.8,
       (2.8 * 16) / 9,
@@ -220,24 +216,81 @@
     // The phone belongs to the App chapter only: it fades in as that chapter
     // arrives and out as it leaves. Its materials are its own copies so the
     // fade does not dim the shared frame lines of the other panels.
-    const appFades: { material: InstanceType<typeof T.Material>; base: number }[] = [];
-    appScreen.traverse((object) => {
-      if (object instanceof T.Mesh || object instanceof T.Line) {
-        const material = (object.material as InstanceType<typeof T.Material>).clone();
-        material.transparent = true;
-        object.material = material;
-        appFades.push({ material, base: material.opacity });
-      }
-    });
-    const appSurface = appScreen.children[0] as InstanceType<typeof T.Mesh>;
-    const appMaterial = appSurface.material as InstanceType<
-      typeof T.MeshBasicMaterial
-    >;
-    appVideo.addEventListener("loadeddata", () => {
-      appMaterial.map = videoTexture;
-      appMaterial.needsUpdate = true;
-      render();
-    });
+    // The Desktop panels step aside for the same span, so the App chapter
+    // shows the phone alone.
+    function fades(group: InstanceType<typeof T.Group>) {
+      const list: { material: InstanceType<typeof T.Material>; base: number }[] = [];
+      group.traverse((object) => {
+        if (object instanceof T.Mesh || object instanceof T.Line) {
+          const material = (
+            object.material as InstanceType<typeof T.Material>
+          ).clone();
+          material.transparent = true;
+          object.material = material;
+          list.push({ material, base: material.opacity });
+        }
+      });
+      return list;
+    }
+    const appFades = fades(appScreen);
+    const sessionFades = [...fades(session), ...fades(tools)];
+    // A film plays on a panel's own surface: the poster until its first
+    // frame arrives, the video after. Bytes load only on an explicit press.
+    type Film = {
+      video: HTMLVideoElement;
+      surface: InstanceType<typeof T.Mesh>;
+      src: string;
+      hint: HTMLButtonElement;
+      shown: () => boolean;
+      /** Put the right picture on the panel: the film, its poster, or the
+       * still the panel shows once the film's chapter is gone. */
+      paint: () => void;
+    };
+    const films: Film[] = [];
+    function film(
+      group: InstanceType<typeof T.Group>,
+      src: string,
+      label: string,
+      shown: () => boolean,
+      rest?: { map: InstanceType<typeof T.Texture>; when: () => boolean },
+    ) {
+      const surface = group.children[0] as InstanceType<typeof T.Mesh>;
+      const material = surface.material as InstanceType<
+        typeof T.MeshBasicMaterial
+      >;
+      const video = document.createElement("video");
+      video.preload = "none";
+      video.playsInline = true;
+      video.hidden = true;
+      canvas!.parentElement?.appendChild(video);
+      const map = new T.VideoTexture(video);
+      map.colorSpace = T.SRGBColorSpace;
+      textures.push(map);
+      const poster = material.map;
+      let loaded = false;
+      const paint = () => {
+        const want = rest?.when() ? rest.map : loaded ? map : poster;
+        if (material.map === want) return;
+        material.map = want;
+        material.needsUpdate = true;
+      };
+      video.addEventListener("loadeddata", () => {
+        loaded = true;
+        paint();
+        render();
+      });
+      // The round control over the panel is the film's one control: mouse,
+      // touch and keyboard alike.
+      const hint = document.createElement("button");
+      hint.type = "button";
+      hint.className = "scene-video-hint";
+      hint.setAttribute("aria-label", label);
+      hint.setAttribute("aria-pressed", "false");
+      hint.textContent = "▷";
+      hint.hidden = true;
+      story!.appendChild(hint);
+      films.push({ video, surface, src, hint, shown, paint });
+    }
     const routes: InstanceType<typeof T.CatmullRomCurve3>[] = [];
     for (const points of [
       [
@@ -286,7 +339,7 @@
       { p: [8, 4, 17], t: [-1, 1.5, -1], m: [8, 8, 24], mt: [2, 0, -2] },
       { p: [6, 4, 16], t: [0, 2, 0], m: [6, 5, 18], mt: [4.8, 1.2, 3] },
       { p: [4, 3, 11], t: [-0.8, 2, 0], m: [5, 7, 20], mt: [2, 0, 0] },
-      { p: [-8, 4, 9], t: [0, 1, -2], m: [-8, 7, 19], mt: [-2, 0, -2] },
+      { p: [-8, 4, 9], t: [3.6, 1, -2], m: [-8, 7, 19], mt: [-2, 0, -2] },
       { p: [1, 12, 15], t: [-1, 0, -3], m: [1, 15, 22], mt: [1, 0, -3] },
       { p: [-9, 5, 16], t: [2, 2, -3], m: [-9, 9, 24], mt: [1, 0, -3] },
       { p: [5, 5, 20], t: [1, 2, -3], m: [5, 10, 27], mt: [1, 0, -3] },
@@ -304,16 +357,27 @@
     let trigger: ReturnType<typeof ScrollTrigger.create> | undefined;
     const state = { progress: 0, parallax: 0 };
     const aim = new T.Vector3();
-    const videoHint = document.createElement("span");
-    videoHint.className = "scene-video-hint";
-    videoHint.setAttribute("aria-hidden", "true");
-    videoHint.textContent = "▷";
-    story.appendChild(videoHint);
     const screenCenter = new T.Vector3();
+    let value = 0;
+    // The Desktop film owns the opening, the App film its own chapter.
+    film(
+      session,
+      desktopFilmSrc,
+      `Muqun Desktop · ${desktopFilmLength}`,
+      () => value < 0.55,
+      // Swapped while the panel is faded out for the App chapter, never in view.
+      { map: sessionStill, when: () => value > 1.1 },
+    );
+    film(
+      appScreen,
+      introVideoPortraitSrc,
+      `Muqun App · ${introVideoLength}`,
+      () => appScreen.visible && value > 0.75 && value < 1.4,
+    );
     const render = () => {
       if (!active || disposed || document.hidden) return;
-      const value = Math.max(0, Math.min(endpoints.length - 1, state.progress)),
-        index = Math.min(endpoints.length - 2, Math.floor(value));
+      value = Math.max(0, Math.min(endpoints.length - 1, state.progress));
+      const index = Math.min(endpoints.length - 2, Math.floor(value));
       const blend = gsap.parseEase("power1.inOut")(value - index),
         a = endpoints[index],
         b = endpoints[index + 1];
@@ -340,18 +404,28 @@
       camera.lookAt(aim);
       session.rotation.y = -0.12 + Math.min(value, 1) * 0.12;
       // 1 while the App chapter is on screen, 0 before and after it.
-      const appFade = Math.max(
-        0,
-        Math.min(1, (value - 0.6) / 0.3, (1.75 - value) / 0.3),
-      );
+      // The App chapter hands the screen over in turn, never two at once:
+      // the Desktop panels leave (0.55-0.8), the phone arrives (0.6-0.9),
+      // the phone leaves (1.25-1.5) and only then do the panels come back
+      // (1.5-1.8).
+      const clamp = (x: number) => Math.max(0, Math.min(1, x));
+      const appFade = Math.min(clamp((value - 0.6) / 0.3), clamp((1.5 - value) / 0.25));
       const appEase = gsap.parseEase("power2.out")(appFade);
       appScreen.visible = appFade > 0.01;
       for (const { material, base } of appFades)
         material.opacity = base * appEase;
+      const away = Math.min(clamp((value - 0.55) / 0.25), clamp((1.8 - value) / 0.3));
+      const awayEase = gsap.parseEase("power2.inOut")(away);
+      session.visible = tools.visible = awayEase < 0.99;
+      for (const { material, base } of sessionFades)
+        material.opacity = base * (1 - awayEase);
       appScreen.position.y = 2.5 - (1 - appEase) * 0.9;
       appScreen.rotation.y = -0.12 + (value - 1) * 0.2;
       appScreen.scale.setScalar(0.9 + appEase * 0.1);
-      if (appFade < 0.5 && !appVideo.paused) appVideo.pause();
+      for (const f of films) {
+        if (!f.shown() && !f.video.paused) f.video.pause();
+        f.paint();
+      }
       tools.position.z = -3 + Math.max(0, 1 - Math.abs(value - 3)) * 1.2;
       core.rotation.y = -0.15 + value * 0.035;
       gridMaterial.uniforms.progress.value = value;
@@ -368,74 +442,82 @@
       }
       packets.instanceMatrix.needsUpdate = true;
       renderer.render(scene, camera);
-      appSurface.getWorldPosition(screenCenter).project(camera);
       const bounds = canvas.getBoundingClientRect();
-      videoHint.hidden =
-        !appScreen.visible || screenCenter.z < -1 || screenCenter.z > 1;
-      videoHint.style.left = `${bounds.left + ((screenCenter.x + 1) * bounds.width) / 2}px`;
-      videoHint.style.top = `${bounds.top + ((1 - screenCenter.y) * bounds.height) / 2}px`;
+      for (const f of films) {
+        f.surface.getWorldPosition(screenCenter).project(camera);
+        f.hint.hidden =
+          !f.shown() ||
+          screenCenter.z < -1 ||
+          screenCenter.z > 1;
+        f.hint.style.left = `${bounds.left + ((screenCenter.x + 1) * bounds.width) / 2}px`;
+        f.hint.style.top = `${bounds.top + ((1 - screenCenter.y) * bounds.height) / 2}px`;
+      }
       if (import.meta.env.DEV) {
         story.dataset.drawCalls = String(renderer.info.render.calls);
         story.dataset.triangles = String(renderer.info.render.triangles);
       }
     };
     let videoFrame = 0;
-    const playButton = story.querySelector<HTMLButtonElement>(
-      "[data-app-video-play]",
-    );
+    const playing = () => films.some((f) => !f.video.paused && !f.video.ended);
     const videoTick = () => {
-      if (appVideo.paused || appVideo.ended || disposed) return;
+      if (!playing() || disposed) return;
       render();
       videoFrame = requestAnimationFrame(videoTick);
     };
     const syncPlayback = () => {
-      story.dataset.videoPlaying = String(!appVideo.paused);
-      videoHint.textContent = appVideo.paused ? "▷" : "Ⅱ";
-      if (playButton) {
-        playButton.setAttribute("aria-pressed", String(!appVideo.paused));
-        const glyph = playButton.querySelector("[data-video-glyph]");
-        if (glyph) glyph.textContent = appVideo.paused ? "▷" : "Ⅱ";
+      story.dataset.videoPlaying = String(playing());
+      for (const f of films) {
+        f.hint.textContent = f.video.paused ? "▷" : "Ⅱ";
+        f.hint.setAttribute("aria-pressed", String(!f.video.paused));
       }
       cancelAnimationFrame(videoFrame);
-      if (!appVideo.paused) videoTick();
+      if (playing()) videoTick();
     };
-    const toggleVideo = async () => {
-      if (!appVideo.paused) {
-        appVideo.pause();
+    const toggleVideo = async (f: Film) => {
+      if (!f.video.paused) {
+        f.video.pause();
         syncPlayback();
         return;
       }
-      if (!appVideo.src) appVideo.src = introVideoPortraitSrc;
+      // One film at a time.
+      for (const other of films) if (other !== f) other.video.pause();
+      if (!f.video.src) f.video.src = f.src;
       try {
-        await appVideo.play();
+        await f.video.play();
         syncPlayback();
       } catch {
         cleanup();
       }
     };
-    playButton?.addEventListener("click", toggleVideo);
-    appVideo.addEventListener("play", syncPlayback);
-    appVideo.addEventListener("playing", syncPlayback);
-    appVideo.addEventListener("pause", syncPlayback);
-    appVideo.addEventListener("ended", syncPlayback);
+    const unbind: (() => void)[] = [];
+    for (const f of films) {
+      const press = () => void toggleVideo(f);
+      f.hint.addEventListener("click", press);
+      unbind.push(() => f.hint.removeEventListener("click", press));
+      for (const type of ["play", "playing", "pause", "ended"])
+        f.video.addEventListener(type, syncPlayback);
+    }
     const videoRay = new T.Raycaster();
     const pointer = new T.Vector2();
-    const hitsVideo = (event: MouseEvent) => {
-      if (!appScreen.visible || disposed || !active) return false;
+    const filmAt = (event: MouseEvent) => {
+      if (disposed || !active) return undefined;
       if (
         event.target instanceof Element &&
         event.target.closest(
           "a, button, input, select, textarea, summary, .scene-copy, .scene-theme-list",
         )
       )
-        return false;
+        return undefined;
       const bounds = canvas.getBoundingClientRect();
       pointer.set(
         ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
         1 - ((event.clientY - bounds.top) / bounds.height) * 2,
       );
       videoRay.setFromCamera(pointer, camera);
-      return videoRay.intersectObject(appSurface, false).length > 0;
+      return films.find(
+        (f) =>
+          f.shown() && videoRay.intersectObject(f.surface, false).length > 0,
+      );
     };
     let press: { x: number; y: number; scroll: number } | undefined;
     const pressVideo = (event: PointerEvent) => {
@@ -450,11 +532,11 @@
       if (
         !start ||
         Math.hypot(event.clientX - start.x, event.clientY - start.y) > 12 ||
-        Math.abs(scrollY - start.scroll) > 12 ||
-        !hitsVideo(event)
+        Math.abs(scrollY - start.scroll) > 12
       )
         return;
-      void toggleVideo();
+      const f = filmAt(event);
+      if (f) void toggleVideo(f);
     };
     const leaveVideo = () => {
       delete story.dataset.videoHover;
@@ -528,7 +610,7 @@
     visibility.observe(story);
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
-      story.dataset.videoHover = String(hitsVideo(event));
+      story.dataset.videoHover = String(filmAt(event) !== undefined);
       gsap.to(state, {
         parallax: (event.clientX / innerWidth - 0.5) * 0.22,
         duration: 1,
@@ -538,29 +620,72 @@
     };
     story.addEventListener("pointermove", move);
     const show = () => {
-      if (document.hidden) appVideo.pause();
+      if (document.hidden) for (const f of films) f.video.pause();
       if (!document.hidden) {
         update();
         render();
       }
     };
     document.addEventListener("visibilitychange", show);
+    // A link two or more chapters away (Get Desktop from the top, App from
+    // the end) would race the camera through every chapter between, each
+    // panel fading in and out on the way: a flicker, not a journey. Cut
+    // instead: fade the world out, land the camera, fade it back in.
+    let landing: gsap.core.Timeline | undefined;
+    const jump = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
+        'a[href^="#"]',
+      );
+      const target = link && link.hash ? document.getElementById(link.hash.slice(1)) : null;
+      const chapter = target?.closest<HTMLElement>("[data-scene]");
+      const to = chapter ? sections.indexOf(chapter) : -1;
+      if (!target || to < 0 || Math.abs(to - state.progress) < 1.5) return;
+      event.preventDefault();
+      landing?.progress(1).kill();
+      landing = gsap
+        .timeline()
+        .to(story, { autoAlpha: 0, duration: 0.24, ease: "power1.in" })
+        .add(() => {
+          history.pushState(null, "", link!.hash);
+          target.scrollIntoView({ behavior: "instant" });
+          ScrollTrigger.update();
+          measure();
+          // Land the camera outright, and park the easing on the same spot
+          // so it does not pull the camera back toward the old chapter.
+          initializing = true;
+          update();
+          initializing = false;
+          advance(state.progress, state.progress);
+          render();
+        })
+        .to(story, {
+          autoAlpha: 1,
+          duration: 0.5,
+          ease: "power2.out",
+          clearProps: "opacity,visibility",
+        });
+    };
+    story.addEventListener("click", jump);
     const cleanup = () => {
       if (disposed) return;
       disposed = true;
-      appVideo.pause();
       cancelAnimationFrame(videoFrame);
-      playButton?.removeEventListener("click", toggleVideo);
+      unbind.forEach((off) => off());
       story.removeEventListener("pointerdown", pressVideo);
       story.removeEventListener("pointercancel", cancelPress);
       story.removeEventListener("click", clickVideo);
+      story.removeEventListener("click", jump);
+      landing?.kill();
       story.removeEventListener("pointerleave", leaveVideo);
       delete story.dataset.videoHover;
       delete story.dataset.videoPlaying;
-      videoHint.remove();
-      appVideo.removeAttribute("src");
-      appVideo.load();
-      appVideo.remove();
+      for (const f of films) {
+        f.video.pause();
+        f.hint.remove();
+        f.video.removeAttribute("src");
+        f.video.load();
+        f.video.remove();
+      }
       trigger?.kill();
       advance.tween.kill();
       gsap.killTweensOf(state);

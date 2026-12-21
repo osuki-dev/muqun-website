@@ -3,7 +3,7 @@ import type { MuqunCopy } from './types';
 export const copy: MuqunCopy = {
   "meta": {
     "title": "Muqun — Deine Agenten, überall",
-    "description": "Muqun Desktop für Linux und macOS und die Muqun-App für Handy und Tablet: ein Ort für die Coding-Agenten auf deinen eigenen Rechnern, über ein Gateway, das du selbst betreibst. Bleibende Terminals, Freigaben von überall, kein Konto, kein Relais."
+    "description": "Muqun Desktop für macOS, Linux und Windows und die Muqun-App für Handy und Tablet: ein Ort für die Coding-Agenten auf deinen eigenen Rechnern, über ein Gateway, das du selbst betreibst. Bleibende Terminals, Freigaben von überall, kein Konto, kein Relais."
   },
   "hero": {
     "copiedLabel": "Kopiert",

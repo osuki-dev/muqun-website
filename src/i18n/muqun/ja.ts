@@ -3,7 +3,7 @@ import type { MuqunCopy } from './types';
 export const copy: MuqunCopy = {
   "meta": {
     "title": "牧群 — どこでも、エージェントと",
-    "description": "Linux と macOS 向けの牧群 Desktop と、スマートフォン・タブレット向けの牧群アプリ。自分で動かす Gateway を通じて、自分のコンピューターのコーディングエージェントをひとつの場所に。続くターミナル、どこからでも承認、アカウントも中継もなし。"
+    "description": "macOS、Linux、Windows 向けの牧群 Desktop と、スマートフォン・タブレット向けの牧群アプリ。自分で動かす Gateway を通じて、自分のコンピューターのコーディングエージェントをひとつの場所に。続くターミナル、どこからでも承認、アカウントも中継もなし。"
   },
   "hero": {
     "copiedLabel": "コピーしました",

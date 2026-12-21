@@ -3,7 +3,7 @@ import type { MuqunCopy } from './types';
 export const copy: MuqunCopy = {
   "meta": {
     "title": "牧群 — 隨身的遠端工作台",
-    "description": "牧群 Desktop 適用於 Linux 與 macOS，牧群 App 適用於手機與平板：透過你自己執行的 Gateway，在一處管理自己電腦上的程式設計助手。終端機常駐、隨處授權，不需帳號，沒有中繼。"
+    "description": "牧群 Desktop 適用於 macOS、Linux 與 Windows，牧群 App 適用於手機與平板：透過你自己執行的 Gateway，在一處管理自己電腦上的程式設計助手。終端機常駐、隨處授權，不需帳號，沒有中繼。"
   },
   "hero": {
     "copiedLabel": "已複製",

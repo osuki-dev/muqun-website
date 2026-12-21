@@ -2,11 +2,11 @@ import type { UserGuide } from './types';
 
 export const es: UserGuide = {
   "metaTitle": "Guía de usuario y referencia de Muqun",
-  "metaDescription": "Guía completa para instalar el Gateway, emparejar tu teléfono, espacios de trabajo, barra de teclas del terminal, agentes de código (Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI, T3 Code), temas y resolución de problemas.",
+  "metaDescription": "Guía completa para instalar el Gateway, emparejar tu teléfono, espacios de trabajo, barra de teclas del terminal, agentes de código (Antigravity, Claude Code, Codex, DeepSeek Harness, FX, GitHub Copilot CLI, Grok Build, OpenCode, Pi, Qoder CLI, T3 Code), temas y resolución de problemas.",
   "hero": {
     "badge": "GUÍA DE USUARIO · MANUAL DE REFERENCIA",
     "heading": "Todo lo que necesitas para tener tu máquina siempre a mano.",
-    "lead": "Muqun conecta tu teléfono, tu tableta y Muqun Desktop directamente a tus propios ordenadores. Aprende a instalar y configurar el Gateway, usar sus terminales, preparar y dirigir tus agentes de código (Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI y T3 Code), instalar temas y resolver problemas de conexión.",
+    "lead": "Muqun conecta tu teléfono, tu tableta y Muqun Desktop directamente a tus propios ordenadores. Aprende a instalar y configurar el Gateway, usar sus terminales, preparar y dirigir tus agentes de código (Antigravity, Claude Code, Codex, DeepSeek Harness, FX, GitHub Copilot CLI, Grok Build, OpenCode, Pi, Qoder CLI y T3 Code), instalar temas y resolver problemas de conexión.",
     "startCta": "Empezar ↓",
     "diagnosticsCta": "Diagnóstico ↓",
     "issueCta": "Abrir una incidencia"
@@ -31,15 +31,15 @@ export const es: UserGuide = {
       "id": "agents",
       "label": "Agentes",
       "nav": "Agentes",
-      "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
+      "meta": "antigravity · claude code · codex · copilot · deepseek · fx · grok build · opencode · pi · qoder cli · t3",
       "desc": "Sesiones de agente frente a terminales, los agentes compatibles y cómo preparar cada uno en el host."
     },
     {
-      "id": "opencode",
-      "label": "El agente OpenCode",
-      "nav": "opencode",
-      "meta": "Agente autónomo",
-      "desc": "Servicio de agente local, modelos, llamadas a herramientas con diff y permisos."
+      "id": "sessions",
+      "label": "Las sesiones de agente",
+      "nav": "Sesiones",
+      "meta": "Un banco de trabajo, once agentes",
+      "desc": "Lo que ofrece cada sesión de agente — proyectos, modelos, comandos /, adjuntos, aprobaciones — y en qué se diferencian los agentes."
     },
     {
       "id": "gateway",
@@ -77,7 +77,7 @@ export const es: UserGuide = {
     "steps": [
       {
         "title": "Ejecuta el instalador en tu ordenador",
-        "body": "Coloca un binario único en ~/.local/bin/muqun-gateway, lo configura y abre la pantalla de emparejamiento en la primera ejecución. El Gateway incluye su propio terminal, así que no hay nada más que instalar. Compatible con macOS y Linux (Windows aún no está soportado).",
+        "body": "Coloca un binario único en ~/.local/bin/muqun-gateway, lo configura y abre la pantalla de emparejamiento en la primera ejecución. El Gateway incluye su propio terminal, así que no hay nada más que instalar. En Windows, ejecuta en su lugar el comando de PowerShell: instala en %LOCALAPPDATA%\\Programs\\muqun-gateway\\bin y registra también el servicio de inicio de sesión, así que el paso 2 ya está hecho; abre tú mismo el administrador de emparejamiento en el paso 3.",
         "commands": [
           {
             "code": "curl -fsSL https://muqun.dev/gateway.sh | sh",
@@ -97,7 +97,7 @@ export const es: UserGuide = {
           {
             "code": "muqun-gateway service install",
             "label": "service",
-            "detail": "Lo registra en el sistema de inicio de tu usuario (systemd en Linux, LaunchAgent en macOS). Arranca al iniciar sesión y se recupera tras reinicios o caídas. muqun-gateway service uninstall elimina el servicio conservando los emparejamientos."
+            "detail": "Lo registra en el sistema de inicio de tu usuario (systemd en Linux, LaunchAgent en macOS, una tarea del Programador de tareas en Windows). Arranca al iniciar sesión y se recupera tras reinicios o caídas. muqun-gateway service uninstall elimina el servicio conservando los emparejamientos."
           }
         ],
         "note": "Elige solo una: si el servicio está instalado, detenerlo con stop será revertido de inmediato por el supervisor."
@@ -118,8 +118,8 @@ export const es: UserGuide = {
       }
     ],
     "requirements": [
-      "macOS o Linux en un ordenador propio (Windows no está soportado todavía).",
-      "Nada más que instalar: el Gateway incluye su propio terminal y lo mantiene en marcha.",
+      "macOS, Linux o Windows 10 1809 (Build 17763) o Windows 11 de 64 bits, en un ordenador propio.",
+      "Nada más que instalar: el Gateway incluye su propio terminal y lo mantiene en marcha. En Windows el terminal es PowerShell y termina al desconectarte; los terminales que se conservan solo existen por ahora en macOS y Linux.",
       "Ambos dispositivos en la misma red privada. Tailscale es la opción recomendada (usa Tailscale Serve, nunca Funnel).",
       "Sin cuentas, sin suscripciones y sin servidores intermediarios nuestros."
     ],
@@ -132,7 +132,7 @@ export const es: UserGuide = {
   "agents": {
     "eyebrow": "muqun-gateway agent",
     "heading": "Agentes.",
-    "lead": "Un terminal es un shell en el que escribes. Una sesión de agente es una conversación con un agente de código que se ejecuta en tu ordenador — Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI o T3 Code — y que la app dibuja como mensajes, tarjetas de herramienta y preguntas en lugar de una pantalla de texto. Los dos pasan por el mismo Gateway y la misma vinculación; se diferencian en con qué habla el Gateway por ti.",
+    "lead": "Un terminal es un shell en el que escribes. Una sesión de agente es una conversación con un agente de código que se ejecuta en tu ordenador — Antigravity, Claude Code, Codex, DeepSeek Harness, FX, GitHub Copilot CLI, Grok Build, OpenCode, Pi, Qoder CLI o T3 Code — y que la app dibuja como mensajes, tarjetas de herramienta y preguntas en lugar de una pantalla de texto. Los dos pasan por el mismo Gateway y la misma vinculación; se diferencian en con qué habla el Gateway por ti.",
     "versus": [
       {
         "term": "Un terminal",
@@ -143,27 +143,62 @@ export const es: UserGuide = {
         "detail": "Un agente con el que el Gateway habla por su propia API. Cada sesión pertenece a un agente y siempre vuelve a él. El banco de trabajo — modos, modelos, comandos de barra, skills, adjuntos, deshacer, compactación, ejecuciones en segundo plano — solo muestra lo que ese agente admite."
       }
     ],
-    "supportedHeading": "Los agentes que admite 4.0",
+    "supportedHeading": "Los once agentes",
     "supported": [
+      {
+        "name": "Claude Code",
+        "id": "claude",
+        "detail": "Activado por defecto. El Gateway ejecuta tu propio claude mediante el adaptador ACP oficial de Anthropic, claude-agent-acp — desde tu PATH, o descargado con npx la primera vez —, así que necesita Node.js 22 o posterior. Reutiliza el inicio de sesión que claude ya tiene y solo arranca cuando abres una sesión."
+      },
       {
         "name": "Codex",
         "id": "codex",
-        "detail": "Codex está activado por defecto. El Gateway detecta codex en tu PATH, se vincula a su daemon compartido (iniciándolo si es necesario) y hereda tus credenciales locales de ~/.codex para ofrecer sesiones nativas y herramientas."
+        "detail": "Activado por defecto. El Gateway detecta codex en tu PATH, se vincula a su daemon compartido (iniciándolo si es necesario) y Codex usa el inicio de sesión que ya tienes. Si luego abres Codex tú mismo, ves los mismos hilos. Necesita Codex 0.163 o posterior."
       },
       {
         "name": "OpenCode",
         "id": "opencode",
-        "detail": "OpenCode no necesita configuración. El Gateway adopta un servicio de OpenCode que ya esté en marcha o inicia uno él mismo; necesita OpenCode 2. Tiene todo el banco de trabajo."
+        "detail": "Activado por defecto y sin configuración. El Gateway adopta un servicio de OpenCode que ya esté en marcha o inicia uno él mismo; necesita OpenCode 2. Tiene el banco de trabajo más completo de los once agentes, con deshacer, worktrees y shells en segundo plano incluidos."
+      },
+      {
+        "name": "Antigravity",
+        "id": "antigravity",
+        "detail": "Activado por defecto en cuanto agy está en tu PATH. Ejecuta agy una vez en un terminal para iniciar sesión con tu cuenta de Google. Cada sesión obtiene su propio agy acp, que el Gateway libera tras una hora de inactividad."
+      },
+      {
+        "name": "Grok Build",
+        "id": "grok",
+        "detail": "Activado por defecto en cuanto grok está en tu PATH. Sustituyó a Cursor CLI, y cursor sigue valiendo como su nombre en config.json. Inicia sesión una vez con grok login; cada sesión ejecuta su propio grok agent."
+      },
+      {
+        "name": "Pi",
+        "id": "pi",
+        "detail": "Activado por defecto en cuanto pi está en tu PATH. Los proveedores y el inicio de sesión son los del propio Pi. Sus llamadas bash, edit y write esperan tu aprobación en la app, salvo que pi.approvals sea never."
+      },
+      {
+        "name": "FX",
+        "id": "fx",
+        "detail": "Activado por defecto en cuanto fx está en tu PATH. Inicia sesión y configura FX en el host; cada sesión ejecuta su propio fx acp."
+      },
+      {
+        "name": "Qoder CLI",
+        "id": "qoder",
+        "detail": "Activado por defecto en cuanto qodercli está en tu PATH. Inicia sesión en Qoder CLI en el host. Cada sesión ejecuta su propio qodercli --acp, aparte de un terminal o IDE de Qoder que tengas abierto."
+      },
+      {
+        "name": "GitHub Copilot CLI",
+        "id": "copilot",
+        "detail": "Apagado hasta que pongas copilot.enabled en true en config.json. Entonces el Gateway ejecuta tu propio copilot, con su propio inicio de sesión y permisos guardados, y nunca inicia sesión ni cambia los ajustes de Copilot por ti."
       },
       {
         "name": "DeepSeek Harness",
         "id": "deepseek",
-        "detail": "DeepSeek Harness está apagado hasta que lo actives. Inicia el Harness en el host y luego indícaselo al Gateway. Sus modos son sus propios preajustes, elegidos al crear una sesión; los adjuntos le llegan como archivos del host."
+        "detail": "Apagado hasta que lo actives. muqun-gateway agent setup deepseek encuentra un Harness en ejecución; una vez activado, si no hay ninguno en marcha, el Gateway inicia uno él mismo. Sus modos son preajustes elegidos al crear una sesión; los adjuntos le llegan como archivos del host."
       },
       {
         "name": "T3 Code",
         "id": "t3",
-        "detail": "T3 Code está apagado hasta que el Gateway tenga una credencial para él. El Gateway se vincula con T3 una vez y guarda esa credencial. Admite adjuntos, aprobaciones y deshacer; un deshacer de T3 revierte turnos enteros, así que la app pide confirmación antes."
+        "detail": "Apagado hasta que el Gateway tenga una credencial para él. El Gateway se vincula una vez con un servidor de T3 Code en ejecución y guarda esa credencial. Admite adjuntos y aprobaciones; runtime_mode fija cuánto puede hacer sin preguntar."
       }
     ],
     "cliHeading": "Prepararlos desde la línea de comandos",
@@ -340,7 +375,7 @@ export const es: UserGuide = {
         ]
       }
     ],
-    "modesNote": "Unidad de usuario de systemd en Linux, LaunchAgent en macOS. Nunca requiere permisos de root ni sale de tu directorio de usuario.",
+    "modesNote": "Unidad de usuario de systemd en Linux, LaunchAgent en macOS, tarea del Programador de tareas en Windows. Nunca requiere permisos de root ni de administrador ni sale de tu directorio de usuario.",
     "autostartHeading": "Cómo arranca OpenCode",
     "autostartSteps": [
       "Comprueba si ya hay un servicio OpenCode sano en ejecución leyendo la dirección en ~/.local/state/opencode/service.json.",
@@ -472,59 +507,58 @@ export const es: UserGuide = {
     },
     "note": "Muqun actúa siempre como un observador seguro: abrir una sesión no altera tus ventanas y cerrar la app no interrumpe ninguna tarea."
   },
-  "opencode": {
-    "eyebrow": "opencode serve --service",
-    "heading": "El agente OpenCode.",
-    "lead": "Una interfaz creada específicamente para OpenCode en vez de un simple chatbot en consola: cambia de sesión con rapidez, visualiza diffs reales en tarjetas y responde a preguntas con un solo toque.",
+  "sessions": {
+    "eyebrow": "un banco de trabajo · once agentes",
+    "heading": "Sesiones de agente.",
+    "lead": "Una interfaz creada específicamente para los agentes en vez de un simple terminal con un agente dentro: cambia de sesión con rapidez, visualiza diffs reales en las tarjetas de herramienta y responde a las preguntas del agente con un solo toque. Todos los agentes comparten el mismo banco de trabajo, y un control que un agente no admite simplemente no aparece.",
     "noSignInBadge": "EJECUCIÓN LOCAL · SIN CUENTA",
-    "noSignInHeading": "Tu ordenador habla directamente con tus proveedores de IA.",
-    "noSignIn": "No requiere iniciar sesión. Muqun no maneja cuentas ni solicita claves API. Quien se comunica con los modelos es OpenCode en tu propio ordenador. El Gateway no almacena ni reenvía tus credenciales.",
+    "noSignInHeading": "Tus agentes hablan directamente con sus propios proveedores.",
+    "noSignIn": "No requiere iniciar sesión. Muqun no maneja cuentas ni solicita claves API, porque quien se comunica con tu proveedor de modelos no es Muqun sino el agente en tu propio ordenador. Cada uno conserva el inicio de sesión, los proveedores, los modelos y las habilidades que ya configuraste para él, y el Gateway no almacena ni reenvía tus credenciales.",
     "prerequisitesHeading": "Requisitos",
     "prerequisites": [
-      "OpenCode 2.x instalado en el mismo ordenador que el Gateway.",
-      "Al menos un proveedor configurado en OpenCode (con opción para filtrar solo modelos gratuitos).",
-      "El servicio OpenCode en ejecución (el Gateway lo inicia o conecta automáticamente).",
-      "Un Gateway reciente que admita la interfaz del agente."
+      "Al menos uno de los once agentes en el mismo ordenador que el Gateway, con la sesión iniciada como suele hacerse en ese agente.",
+      "Ese agente activado en el Gateway. La mayoría lo están por defecto; muqun-gateway agent muestra el estado de cada uno, con el siguiente paso para los que no están listos.",
+      "Un Gateway reciente que admita sesiones de agente. Sin él, las fichas de agente simplemente no aparecen y el terminal no se ve afectado."
     ],
     "entries": [
       {
         "term": "Sesiones y subagentes",
-        "detail": "Cada sesión tiene su propio contexto. Si una tarea delega en subagentes, estos se muestran indentados debajo de la sesión principal para una lectura cómoda."
+        "detail": "Cada sesión tiene su propio contexto, se lista por proyecto o entre todos, y siempre queda ligada al agente con el que empezó. Cuando un agente inicia subagentes, estos se muestran indentados debajo de la sesión principal, así que una tarea que se ramificó sigue siendo algo legible."
       },
       {
         "term": "Proyectos",
         "detail": "Cambia el directorio de trabajo del agente al instante. Al elegir un proyecto se reanuda automáticamente su última sesión activa."
       },
       {
-        "term": "Modelos y agentes",
-        "detail": "Consulta los modelos disponibles según tus proveedores configurados, con tamaño de ventana de contexto e indicador Free. Alterna entre perfiles Build, Plan, Explore o agentes propios."
+        "term": "Modelos y modos",
+        "detail": "Consulta los modelos que el agente ofrece realmente, agrupados por proveedor cuando hay varios, con el tamaño de la ventana de contexto en cada fila. Los modos son los del propio agente — Build y Plan en OpenCode, modos de permisos en Claude Code, Autopilot en Copilot — y solo aparecen en los agentes que los tienen."
       },
       {
         "term": "Comandos / y habilidades",
-        "detail": "Escribe / en la entrada de texto. Comandos como /new, /models o /undo son resueltos directamente por la app; el resto se ejecutan en el ordenador anfitrión."
+        "detail": "Escribe / en la entrada de texto. Algunos comandos los resuelve directamente la app, como /new y /models; el resto vienen del agente en el ordenador anfitrión, que prevalece cuando los nombres coinciden. En los agentes que listan habilidades, estas aparecen en la misma lista y se marcan en la transcripción cuando se ejecuta una."
       },
       {
         "term": "Adjuntos y menciones con @",
-        "detail": "Envía fotos o archivos. Las imágenes se recodifican para eliminar metadatos EXIF. Escribe @ para vincular rápidamente archivos del proyecto."
+        "detail": "Envía fotos o archivos. Las imágenes se recodifican para eliminar metadatos EXIF. Un agente que no puede recibir un archivo directamente lo recibe como archivo en el anfitrión. Escribe @ para vincular rápidamente archivos del proyecto."
       },
       {
         "term": "Permisos y preguntas",
-        "detail": "Cuando el agente desea ejecutar comandos o modificar ficheros, una tarjeta te permite elegir entre Permitir, Permitir siempre o Denegar (también desde las notificaciones)."
+        "detail": "Cuando el agente desea ejecutar comandos, escribir un archivo o leer fuera del proyecto, una tarjeta te indica de qué se trata y eliges entre Permitir, Permitir siempre o Denegar — las mismas tres palabras que en la notificación, así que también puedes responder desde la pantalla de bloqueo. Las preguntas del agente llegan como un pequeño formulario que rellenar. La aprobación automática usa el interruptor propio de cada agente y es para cuando estás mirando."
       },
       {
-        "term": "Tareas en segundo plano y cola",
-        "detail": "Envía herramientas lentas a segundo plano y supervisa el progreso desde la bandeja superior. Tus mensajes nuevos pueden intervenir de inmediato o esperar su turno en la cola."
+        "term": "Intervención y cola",
+        "detail": "Mientras se ejecuta un turno, eliges —en los agentes que lo permiten— si lo que escribes interviene de inmediato o espera su turno en la cola, y un mensaje en cola se puede retirar antes de que salga. En OpenCode, además, una llamada a herramienta lenta puede enviarse a segundo plano y supervisarse desde una bandeja."
       },
       {
         "term": "Contexto y compactación",
-        "detail": "Supervisa la ocupación del contexto del modelo, los tokens consumidos y el coste estimado. Las compactaciones automáticas se marcan con claridad en la línea de tiempo."
+        "detail": "La hoja de contexto muestra cuánto de la ventana del modelo está ocupado y los tokens que ha gastado esta sesión. En los agentes que compactan, un historial largo se resume, y la línea de tiempo marca dónde ocurrió y si fue automático."
       },
       {
         "term": "Deshacer (Undo)",
-        "detail": "/undo revierte el proyecto al estado previo a tu último mensaje; /redo lo restaura. Diseñado como comando para prevenir pulsaciones involuntarias."
+        "detail": "En OpenCode, /undo revierte el proyecto al estado previo a tu último mensaje; /redo cancela una reversión que no has conservado. Diseñado como comando y no como botón, a propósito. Los demás agentes todavía no tienen deshacer."
       }
     ],
-    "note": "Las llamadas a herramientas aparecen como tarjetas interactivas: las ediciones muestran su diff unificado en línea, igual que en el visor de Cambios."
+        "note": "Las llamadas a herramientas aparecen como tarjetas interactivas: las ediciones muestran su diff unificado en línea, igual que en el visor de Cambios."
   },
   "themes": {
     "eyebrow": "muqun.dev/themes",

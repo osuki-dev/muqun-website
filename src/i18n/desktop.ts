@@ -5,7 +5,7 @@ export interface DesktopCopy {
   lead: string;
   accent: string;
   intro: string;
-  /** Where Desktop runs, as one phrase: "Linux x86_64 and macOS on Apple silicon". */
+  /** Where Desktop runs, as one phrase: "Linux x86_64, macOS on Apple silicon, and Windows x64". */
   platforms: string;
   guide: string;
   agents: string;
@@ -41,7 +41,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "Your agents.",
     "accent": "A proper desktop.",
     "intro": "One native window for the coding agents on all your computers: conversations, kept terminals, files and the decisions that need you. Desktop works through Muqun Gateway, and installs it for you on first launch.",
-    "platforms": "Linux x86_64 and macOS on Apple silicon",
+    "platforms": "Linux x86_64, macOS on Apple silicon, and Windows x64",
     "guide": "Installation & guide",
     "agents": "Your existing agents, with the sign-in their own CLIs already have.",
     "workspace": "A tour of the window.",
@@ -93,7 +93,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "Make room for your next project.",
     "guideTitle": "Desktop, from setup to everyday use.",
-    "compatibility": "Packages are available for Linux x86_64 and for macOS on Apple silicon; Windows and Intel Macs are not supported yet. Linux packages target Ubuntu 24.04 (glibc 2.39) or newer and need a compatible GPU stack and a session D-Bus; embedded web content also needs WebKitGTK 4.1. The macOS app is signed and notarized. Remote features depend on the connected Gateway and agent capabilities.",
+    "compatibility": "Packages are available for Linux x86_64, for macOS on Apple silicon, and for 64-bit Windows 10 1809 (Build 17763) or Windows 11; Intel Macs are not supported yet. Linux packages target Ubuntu 24.04 (glibc 2.39) or newer and need a compatible GPU stack and a session D-Bus; embedded web content also needs WebKitGTK 4.1. The macOS app is signed and notarized. On Windows, Desktop installs for your user only, without administrator rights, and adds Muqun to the Start menu and the desktop. Remote features depend on the connected Gateway and agent capabilities.",
     "start": "Your first session.",
     "shortcuts": "A few keys go a long way.",
     "keys": [
@@ -136,7 +136,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "你的智能体。",
     "accent": "完整的桌面工作台。",
     "intro": "一个原生窗口，汇集你所有电脑上的编程智能体：对话、常驻终端、文件，以及需要你来决定的事。Desktop 通过 牧群 Gateway 工作，首次启动时会替你安装好。",
-    "platforms": "Linux x86_64 以及 Apple silicon 上的 macOS",
+    "platforms": "Linux x86_64、Apple silicon 上的 macOS 以及 Windows x64",
     "guide": "安装与使用指南",
     "agents": "沿用你现有的智能体，以及它们各自 CLI 已有的登录。",
     "workspace": "带你看看这个窗口。",
@@ -188,7 +188,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "为下一个项目留出空间。",
     "guideTitle": "Desktop：从安装到日常使用。",
-    "compatibility": "提供 Linux x86_64 和 Apple silicon 上的 macOS 安装包；暂不支持 Windows 和 Intel Mac。Linux 安装包面向 Ubuntu 24.04（glibc 2.39）或更新版本，需要兼容的 GPU 图形栈和会话 D-Bus；内嵌网页内容还需要 WebKitGTK 4.1。macOS 应用已签名并经过公证。远程功能取决于所连接的 Gateway 和智能体的能力。",
+    "compatibility": "提供 Linux x86_64、Apple silicon 上的 macOS，以及 64 位 Windows 10 1809（Build 17763）和 Windows 11 的安装包；暂不支持 Intel Mac。Linux 安装包面向 Ubuntu 24.04（glibc 2.39）或更新版本，需要兼容的 GPU 图形栈和会话 D-Bus；内嵌网页内容还需要 WebKitGTK 4.1。macOS 应用已签名并经过公证。Windows 上桌面版只为当前用户安装，不需要管理员权限，并会在开始菜单和桌面添加 Muqun 快捷方式。远程功能取决于所连接的 Gateway 和智能体的能力。",
     "start": "开始第一个会话。",
     "shortcuts": "几个快捷键，让操作更顺手。",
     "keys": [
@@ -231,7 +231,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "你的智慧體。",
     "accent": "完整的桌面工作空間。",
     "intro": "一個原生視窗，集中你所有電腦上的程式設計智慧體：對話、常駐終端機、檔案，以及需要你決定的事。Desktop 透過牧群 Gateway 運作，首次啟動時會替你安裝好。",
-    "platforms": "Linux x86_64 以及 Apple silicon 上的 macOS",
+    "platforms": "Linux x86_64、Apple silicon 上的 macOS 以及 Windows x64",
     "guide": "安裝與使用指南",
     "agents": "沿用你現有的智慧體，以及它們各自 CLI 已有的登入。",
     "workspace": "帶你看看這個視窗。",
@@ -283,7 +283,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "為下一個專案留出空間。",
     "guideTitle": "Desktop：從安裝到日常使用。",
-    "compatibility": "提供 Linux x86_64 與 Apple silicon 上的 macOS 安裝套件；目前尚不支援 Windows 與 Intel Mac。Linux 套件以 Ubuntu 24.04（glibc 2.39）或更新版本為對象，需要相容的 GPU 圖形堆疊與工作階段 D-Bus；內嵌網頁內容還需要 WebKitGTK 4.1。macOS App 已簽署並經過公證。遠端功能取決於所連線的 Gateway 與智慧體的能力。",
+    "compatibility": "提供 Linux x86_64、Apple silicon 上的 macOS，以及 64 位元 Windows 10 1809（Build 17763）和 Windows 11 的安裝套件；目前尚不支援 Intel Mac。Linux 套件以 Ubuntu 24.04（glibc 2.39）或更新版本為對象，需要相容的 GPU 圖形堆疊與工作階段 D-Bus；內嵌網頁內容還需要 WebKitGTK 4.1。macOS App 已簽署並經過公證。Windows 上桌面版只為目前使用者安裝，不需要系統管理員權限，並會在開始功能表和桌面新增 Muqun 捷徑。遠端功能取決於所連線的 Gateway 與智慧體的能力。",
     "start": "開始第一個工作階段。",
     "shortcuts": "幾個快捷鍵，讓操作更順手。",
     "keys": [
@@ -326,7 +326,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "あなたのエージェントに。",
     "accent": "専用のデスクトップを。",
     "intro": "すべてのコンピュータのコーディングエージェントを、ひとつのネイティブウィンドウに。会話、保持されるターミナル、ファイル、あなたの判断が必要な事柄までまとめて扱えます。Desktop は牧群 Gateway を通じて動作し、初回起動時に Gateway をインストールします。",
-    "platforms": "Linux x86_64 と Apple silicon 搭載の macOS",
+    "platforms": "Linux x86_64、Apple silicon 搭載の macOS、Windows x64",
     "guide": "インストールとガイド",
     "agents": "いま使っているエージェントを、それぞれの CLI のサインインのまま使えます。",
     "workspace": "ウィンドウをひと回り。",
@@ -378,7 +378,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "次のプロジェクトのための場所を。",
     "guideTitle": "Desktop の設定から日々の使い方まで。",
-    "compatibility": "パッケージは Linux x86_64 と Apple silicon 搭載の macOS 向けに提供しています。Windows と Intel Mac にはまだ対応していません。Linux パッケージは Ubuntu 24.04（glibc 2.39）以降を対象とし、互換性のある GPU スタックとセッション D-Bus が必要です。埋め込み Web コンテンツには WebKitGTK 4.1 も必要です。macOS アプリは署名と公証を受けています。リモート機能は、接続先の Gateway とエージェントの対応状況によって異なります。",
+    "compatibility": "パッケージは Linux x86_64、Apple silicon 搭載の macOS、64 ビット版の Windows 10 1809（Build 17763）および Windows 11 向けに提供しています。Intel Mac にはまだ対応していません。Linux パッケージは Ubuntu 24.04（glibc 2.39）以降を対象とし、互換性のある GPU スタックとセッション D-Bus が必要です。埋め込み Web コンテンツには WebKitGTK 4.1 も必要です。macOS アプリは署名と公証を受けています。Windows では、Desktop は管理者権限なしで現在のユーザー用にのみインストールされ、スタートメニューとデスクトップに Muqun が追加されます。リモート機能は、接続先の Gateway とエージェントの対応状況によって異なります。",
     "start": "最初のセッション。",
     "shortcuts": "よく使うキーを覚える。",
     "keys": [
@@ -421,7 +421,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "나의 에이전트.",
     "accent": "제대로 된 데스크톱.",
     "intro": "모든 컴퓨터의 코딩 에이전트를 하나의 네이티브 창에서. 대화, 유지되는 터미널, 파일, 그리고 당신의 결정이 필요한 일까지 담습니다. Desktop은 Muqun Gateway를 통해 동작하며, 처음 실행할 때 Gateway를 대신 설치합니다.",
-    "platforms": "Linux x86_64 및 Apple silicon 기반 macOS",
+    "platforms": "Linux x86_64, Apple silicon 기반 macOS, Windows x64",
     "guide": "설치 및 사용 안내",
     "agents": "이미 쓰고 있는 에이전트를, 각 CLI에 로그인된 상태 그대로.",
     "workspace": "창 둘러보기.",
@@ -473,7 +473,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "다음 프로젝트를 위한 공간.",
     "guideTitle": "Desktop 설정부터 일상적인 사용까지.",
-    "compatibility": "Linux x86_64용과 Apple silicon 기반 macOS용 패키지를 제공합니다. Windows와 Intel Mac은 아직 지원하지 않습니다. Linux 패키지는 Ubuntu 24.04(glibc 2.39) 이상을 대상으로 하며, 호환되는 GPU 스택과 세션 D-Bus가 필요합니다. 내장 웹 콘텐츠에는 WebKitGTK 4.1도 필요합니다. macOS 앱은 서명 및 공증을 마쳤습니다. 원격 기능은 연결된 Gateway와 에이전트가 지원하는 기능에 따라 다릅니다.",
+    "compatibility": "Linux x86_64용, Apple silicon 기반 macOS용, 64비트 Windows 10 1809(Build 17763) 또는 Windows 11용 패키지를 제공합니다. Intel Mac은 아직 지원하지 않습니다. Linux 패키지는 Ubuntu 24.04(glibc 2.39) 이상을 대상으로 하며, 호환되는 GPU 스택과 세션 D-Bus가 필요합니다. 내장 웹 콘텐츠에는 WebKitGTK 4.1도 필요합니다. macOS 앱은 서명 및 공증을 마쳤습니다. Windows에서 Desktop은 관리자 권한 없이 현재 사용자용으로만 설치되며, 시작 메뉴와 바탕 화면에 Muqun을 추가합니다. 원격 기능은 연결된 Gateway와 에이전트가 지원하는 기능에 따라 다릅니다.",
     "start": "첫 번째 세션.",
     "shortcuts": "자주 쓰는 단축키.",
     "keys": [
@@ -516,7 +516,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "เอเจนต์ของคุณ",
     "accent": "เดสก์ท็อปที่พร้อมทำงาน",
     "intro": "หน้าต่างแบบเนทีฟหน้าต่างเดียวสำหรับเอเจนต์เขียนโค้ดบนคอมพิวเตอร์ทุกเครื่องของคุณ ทั้งบทสนทนา เทอร์มินัลที่คงอยู่ ไฟล์ และเรื่องที่รอการตัดสินใจจากคุณ Desktop ทำงานผ่าน Muqun Gateway และติดตั้ง Gateway ให้เองเมื่อเปิดครั้งแรก",
-    "platforms": "Linux x86_64 และ macOS บน Apple silicon",
+    "platforms": "Linux x86_64, macOS บน Apple silicon และ Windows x64",
     "guide": "การติดตั้งและคู่มือ",
     "agents": "ใช้เอเจนต์ที่คุณมีอยู่แล้ว พร้อมการลงชื่อเข้าใช้ที่ CLI ของแต่ละตัวมีอยู่แล้ว",
     "workspace": "พาชมหน้าต่าง",
@@ -568,7 +568,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "เตรียมพื้นที่ให้โปรเจกต์ถัดไป",
     "guideTitle": "Desktop ตั้งแต่เริ่มต้นจนถึงทุกวัน",
-    "compatibility": "มีแพ็กเกจสำหรับ Linux x86_64 และ macOS บน Apple silicon ยังไม่รองรับ Windows และ Mac ที่ใช้ Intel แพ็กเกจ Linux รองรับ Ubuntu 24.04 (glibc 2.39) ขึ้นไป และต้องมีสแตก GPU ที่เข้ากันได้และ D-Bus ของเซสชัน เนื้อหาเว็บแบบฝังยังต้องใช้ WebKitGTK 4.1 แอป macOS ได้รับการเซ็นชื่อและผ่านการรับรอง (notarization) จาก Apple แล้ว ฟีเจอร์ระยะไกลขึ้นอยู่กับความสามารถของ Gateway และเอเจนต์ที่เชื่อมต่อ",
+    "compatibility": "มีแพ็กเกจสำหรับ Linux x86_64, macOS บน Apple silicon และ Windows 10 1809 (Build 17763) หรือ Windows 11 แบบ 64 บิต ยังไม่รองรับ Mac ที่ใช้ Intel แพ็กเกจ Linux รองรับ Ubuntu 24.04 (glibc 2.39) ขึ้นไป และต้องมีสแตก GPU ที่เข้ากันได้และ D-Bus ของเซสชัน เนื้อหาเว็บแบบฝังยังต้องใช้ WebKitGTK 4.1 แอป macOS ได้รับการเซ็นชื่อและผ่านการรับรอง (notarization) จาก Apple แล้ว บน Windows Desktop จะติดตั้งให้เฉพาะผู้ใช้ปัจจุบันโดยไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ และเพิ่ม Muqun ในเมนูเริ่มและเดสก์ท็อป ฟีเจอร์ระยะไกลขึ้นอยู่กับความสามารถของ Gateway และเอเจนต์ที่เชื่อมต่อ",
     "start": "เซสชันแรกของคุณ",
     "shortcuts": "ปุ่มไม่กี่ปุ่มช่วยได้มาก",
     "keys": [
@@ -611,7 +611,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "Agent của bạn.",
     "accent": "Một desktop đúng nghĩa.",
     "intro": "Một cửa sổ gốc duy nhất cho các agent lập trình trên mọi máy tính của bạn: hội thoại, terminal được giữ lại, tệp và những quyết định cần đến bạn. Desktop hoạt động thông qua Muqun Gateway và tự cài Gateway cho bạn ở lần mở đầu tiên.",
-    "platforms": "Linux x86_64 và macOS trên Apple silicon",
+    "platforms": "Linux x86_64, macOS trên Apple silicon và Windows x64",
     "guide": "Cài đặt và hướng dẫn",
     "agents": "Các agent bạn đang dùng, với phiên đăng nhập mà CLI của chúng đã có sẵn.",
     "workspace": "Tham quan cửa sổ.",
@@ -663,7 +663,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "Dành chỗ cho dự án tiếp theo.",
     "guideTitle": "Desktop, từ thiết lập đến sử dụng hằng ngày.",
-    "compatibility": "Có gói cài đặt cho Linux x86_64 và macOS trên Apple silicon; chưa hỗ trợ Windows và máy Mac dùng Intel. Gói Linux dành cho Ubuntu 24.04 (glibc 2.39) trở lên, cần ngăn xếp GPU tương thích và D-Bus của phiên; nội dung web nhúng còn cần WebKitGTK 4.1. Ứng dụng macOS đã được ký và được Apple xác thực (notarize). Tính năng từ xa phụ thuộc vào khả năng của Gateway và agent đang kết nối.",
+    "compatibility": "Có gói cài đặt cho Linux x86_64, macOS trên Apple silicon và Windows 10 1809 (Build 17763) hoặc Windows 11 64 bit; chưa hỗ trợ máy Mac dùng Intel. Gói Linux dành cho Ubuntu 24.04 (glibc 2.39) trở lên, cần ngăn xếp GPU tương thích và D-Bus của phiên; nội dung web nhúng còn cần WebKitGTK 4.1. Ứng dụng macOS đã được ký và được Apple xác thực (notarize). Trên Windows, Desktop chỉ cài cho người dùng hiện tại, không cần quyền quản trị, và thêm Muqun vào menu Start và màn hình nền. Tính năng từ xa phụ thuộc vào khả năng của Gateway và agent đang kết nối.",
     "start": "Phiên đầu tiên của bạn.",
     "shortcuts": "Vài phím giúp đi xa hơn.",
     "keys": [
@@ -706,7 +706,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "Deine Agenten.",
     "accent": "Ein echter Desktop.",
     "intro": "Ein natives Fenster für die Coding-Agenten auf all deinen Computern: Unterhaltungen, dauerhafte Terminals, Dateien und die Entscheidungen, die dich brauchen. Desktop arbeitet über Muqun Gateway und installiert es beim ersten Start für dich.",
-    "platforms": "Linux x86_64 und macOS auf Apple silicon",
+    "platforms": "Linux x86_64, macOS auf Apple silicon und Windows x64",
     "guide": "Installation & Anleitung",
     "agents": "Deine vorhandenen Agenten, mit der Anmeldung, die ihre eigenen CLIs schon haben.",
     "workspace": "Ein Rundgang durch das Fenster.",
@@ -758,7 +758,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "Platz für dein nächstes Projekt.",
     "guideTitle": "Desktop: Einrichtung und tägliche Arbeit.",
-    "compatibility": "Pakete gibt es für Linux x86_64 und für macOS auf Apple silicon; Windows und Intel-Macs werden noch nicht unterstützt. Linux-Pakete sind für Ubuntu 24.04 (glibc 2.39) oder neuer gedacht und brauchen einen kompatiblen GPU-Stack und einen Session-D-Bus; eingebettete Webinhalte brauchen außerdem WebKitGTK 4.1. Die macOS-App ist signiert und notarisiert. Remote-Funktionen hängen vom verbundenen Gateway und den Fähigkeiten des Agenten ab.",
+    "compatibility": "Pakete gibt es für Linux x86_64, für macOS auf Apple silicon und für 64-Bit-Windows 10 1809 (Build 17763) oder Windows 11; Intel-Macs werden noch nicht unterstützt. Linux-Pakete sind für Ubuntu 24.04 (glibc 2.39) oder neuer gedacht und brauchen einen kompatiblen GPU-Stack und einen Session-D-Bus; eingebettete Webinhalte brauchen außerdem WebKitGTK 4.1. Die macOS-App ist signiert und notarisiert. Unter Windows wird Desktop nur für dein Benutzerkonto installiert, ohne Administratorrechte, und legt Muqun im Startmenü und auf dem Desktop ab. Remote-Funktionen hängen vom verbundenen Gateway und den Fähigkeiten des Agenten ab.",
     "start": "Deine erste Sitzung.",
     "shortcuts": "Wenige Tasten, kurze Wege.",
     "keys": [
@@ -801,7 +801,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "Vos agents.",
     "accent": "Un vrai bureau.",
     "intro": "Une seule fenêtre native pour les agents de code de tous vos ordinateurs : conversations, terminaux conservés, fichiers et décisions qui vous attendent. Desktop passe par Muqun Gateway et l’installe pour vous au premier lancement.",
-    "platforms": "Linux x86_64 et macOS sur Apple silicon",
+    "platforms": "Linux x86_64, macOS sur Apple silicon et Windows x64",
     "guide": "Installation et guide",
     "agents": "Vos agents existants, avec la connexion que leurs propres CLI ont déjà.",
     "workspace": "Visite guidée de la fenêtre.",
@@ -853,7 +853,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "Une place pour votre prochain projet.",
     "guideTitle": "Desktop, de la configuration au quotidien.",
-    "compatibility": "Des paquets sont disponibles pour Linux x86_64 et pour macOS sur Apple silicon ; Windows et les Mac Intel ne sont pas encore pris en charge. Les paquets Linux visent Ubuntu 24.04 (glibc 2.39) ou plus récent et nécessitent une pile GPU compatible et un D-Bus de session ; le contenu web intégré nécessite aussi WebKitGTK 4.1. L’app macOS est signée et notarisée. Les fonctions à distance dépendent du Gateway connecté et des capacités de l’agent.",
+    "compatibility": "Des paquets sont disponibles pour Linux x86_64, pour macOS sur Apple silicon et pour Windows 10 1809 (Build 17763) ou Windows 11 en 64 bits ; les Mac Intel ne sont pas encore pris en charge. Les paquets Linux visent Ubuntu 24.04 (glibc 2.39) ou plus récent et nécessitent une pile GPU compatible et un D-Bus de session ; le contenu web intégré nécessite aussi WebKitGTK 4.1. L’app macOS est signée et notarisée. Sous Windows, Desktop s’installe uniquement pour votre utilisateur, sans droits d’administrateur, et ajoute Muqun au menu Démarrer et au bureau. Les fonctions à distance dépendent du Gateway connecté et des capacités de l’agent.",
     "start": "Votre première session.",
     "shortcuts": "Quelques touches suffisent.",
     "keys": [
@@ -896,7 +896,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "Tus agentes.",
     "accent": "Un escritorio de verdad.",
     "intro": "Una sola ventana nativa para los agentes de programación de todos tus ordenadores: conversaciones, terminales que se mantienen, archivos y las decisiones que te necesitan. Desktop funciona a través de Muqun Gateway y lo instala por ti la primera vez que lo abres.",
-    "platforms": "Linux x86_64 y macOS en Apple silicon",
+    "platforms": "Linux x86_64, macOS en Apple silicon y Windows x64",
     "guide": "Instalación y guía",
     "agents": "Tus agentes de siempre, con la sesión que ya tienen iniciada sus propias CLI.",
     "workspace": "Un recorrido por la ventana.",
@@ -948,7 +948,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "Haz sitio a tu próximo proyecto.",
     "guideTitle": "Desktop, de la instalación al día a día.",
-    "compatibility": "Hay paquetes para Linux x86_64 y para macOS en Apple silicon; Windows y los Mac con Intel aún no son compatibles. Los paquetes de Linux están pensados para Ubuntu 24.04 (glibc 2.39) o posterior y necesitan una pila de GPU compatible y un D-Bus de sesión; el contenido web integrado también necesita WebKitGTK 4.1. La app de macOS está firmada y notarizada. Las funciones remotas dependen del Gateway conectado y de las capacidades del agente.",
+    "compatibility": "Hay paquetes para Linux x86_64, para macOS en Apple silicon y para Windows 10 1809 (Build 17763) o Windows 11 de 64 bits; los Mac con Intel aún no son compatibles. Los paquetes de Linux están pensados para Ubuntu 24.04 (glibc 2.39) o posterior y necesitan una pila de GPU compatible y un D-Bus de sesión; el contenido web integrado también necesita WebKitGTK 4.1. La app de macOS está firmada y notarizada. En Windows, Desktop se instala solo para tu usuario, sin permisos de administrador, y añade Muqun al menú Inicio y al escritorio. Las funciones remotas dependen del Gateway conectado y de las capacidades del agente.",
     "start": "Tu primera sesión.",
     "shortcuts": "Unas pocas teclas bastan.",
     "keys": [
@@ -991,7 +991,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "Seus agentes.",
     "accent": "Um desktop de verdade.",
     "intro": "Uma única janela nativa para os agentes de programação de todos os seus computadores: conversas, terminais mantidos, arquivos e as decisões que precisam de você. O Desktop funciona por meio do Muqun Gateway e o instala para você na primeira inicialização.",
-    "platforms": "Linux x86_64 e macOS em Apple silicon",
+    "platforms": "Linux x86_64, macOS em Apple silicon e Windows x64",
     "guide": "Instalação e guia",
     "agents": "Seus agentes de sempre, com o login que as próprias CLIs deles já têm.",
     "workspace": "Um tour pela janela.",
@@ -1043,7 +1043,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "Abra espaço para seu próximo projeto.",
     "guideTitle": "Desktop, da configuração ao dia a dia.",
-    "compatibility": "Há pacotes para Linux x86_64 e para macOS em Apple silicon; Windows e Macs com Intel ainda não são compatíveis. Os pacotes Linux são destinados ao Ubuntu 24.04 (glibc 2.39) ou mais recente e precisam de uma pilha de GPU compatível e de um D-Bus de sessão; o conteúdo web incorporado também precisa do WebKitGTK 4.1. O app para macOS é assinado e notarizado. Os recursos remotos dependem do Gateway conectado e das capacidades do agente.",
+    "compatibility": "Há pacotes para Linux x86_64, para macOS em Apple silicon e para Windows 10 1809 (Build 17763) ou Windows 11 de 64 bits; Macs com Intel ainda não são compatíveis. Os pacotes Linux são destinados ao Ubuntu 24.04 (glibc 2.39) ou mais recente e precisam de uma pilha de GPU compatível e de um D-Bus de sessão; o conteúdo web incorporado também precisa do WebKitGTK 4.1. O app para macOS é assinado e notarizado. No Windows, o Desktop é instalado apenas para o seu usuário, sem direitos de administrador, e adiciona o Muqun ao menu Iniciar e à área de trabalho. Os recursos remotos dependem do Gateway conectado e das capacidades do agente.",
     "start": "Sua primeira sessão.",
     "shortcuts": "Poucas teclas, muitos caminhos.",
     "keys": [
@@ -1086,7 +1086,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     "lead": "Ваши агенты.",
     "accent": "Полноценный десктоп.",
     "intro": "Одно нативное окно для агентов-программистов на всех ваших компьютерах: диалоги, сохраняемые терминалы, файлы и решения, которые ждут вас. Desktop работает через Muqun Gateway и сам устанавливает его при первом запуске.",
-    "platforms": "Linux x86_64 и macOS на Apple silicon",
+    "platforms": "Linux x86_64, macOS на Apple silicon и Windows x64",
     "guide": "Установка и руководство",
     "agents": "Ваши агенты — с тем входом, который уже есть у их собственных CLI.",
     "workspace": "Обзор окна.",
@@ -1138,7 +1138,7 @@ export const desktopCopy: Record<SiteLocale, DesktopCopy> = {
     ],
     "ready": "Место для следующего проекта.",
     "guideTitle": "Desktop: от настройки до ежедневной работы.",
-    "compatibility": "Пакеты доступны для Linux x86_64 и для macOS на Apple silicon; Windows и Mac на Intel пока не поддерживаются. Пакеты для Linux рассчитаны на Ubuntu 24.04 (glibc 2.39) или новее и требуют совместимого графического стека и сеансовой шины D-Bus; для встроенного веб-содержимого также нужен WebKitGTK 4.1. Приложение для macOS подписано и нотаризовано. Удалённые функции зависят от подключённого Gateway и возможностей агента.",
+    "compatibility": "Пакеты доступны для Linux x86_64, для macOS на Apple silicon и для 64-разрядной Windows 10 1809 (Build 17763) или Windows 11; Mac на Intel пока не поддерживаются. Пакеты для Linux рассчитаны на Ubuntu 24.04 (glibc 2.39) или новее и требуют совместимого графического стека и сеансовой шины D-Bus; для встроенного веб-содержимого также нужен WebKitGTK 4.1. Приложение для macOS подписано и нотаризовано. В Windows Desktop устанавливается только для вашего пользователя, без прав администратора, и добавляет Muqun в меню «Пуск» и на рабочий стол. Удалённые функции зависят от подключённого Gateway и возможностей агента.",
     "start": "Ваша первая сессия.",
     "shortcuts": "Несколько полезных клавиш.",
     "keys": [

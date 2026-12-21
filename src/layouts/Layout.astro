@@ -36,7 +36,7 @@ import SiteFooter from "@/components/SiteFooter.astro";
 import type { LocaleOption, StatusLineItem } from "@/components/types";
 import { getChrome } from "@/i18n/chrome";
 import { desktopCopy } from "@/i18n/desktop";
-import { appRepoUrl } from "@/lib/muqun-links";
+import { gatewayRepoUrl } from "@/lib/muqun-links";
 import {
   localizedPath,
   normalizeSiteLocale,
@@ -145,7 +145,7 @@ const year = new Date().getFullYear();
     <Button href={support} variant="quiet" class="mq-header-support">
       {chrome.nav.support}
     </Button>
-    <Button href={appRepoUrl} variant="quiet">
+    <Button href={gatewayRepoUrl} variant="quiet">
       GitHub ↗
     </Button>
   </PageHeader>
@@ -182,7 +182,7 @@ const year = new Date().getFullYear();
       <Button href={privacy} variant="quiet">
         {chrome.nav.privacy}
       </Button>
-      <Button href={appRepoUrl} variant="quiet">
+      <Button href={gatewayRepoUrl} variant="quiet">
         {chrome.footer.github}
       </Button>
     </Fragment>

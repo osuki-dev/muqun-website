@@ -32,7 +32,7 @@ interface Env {
  * domain they never typed. One hop, one place to audit, either way in.
  */
 const GATEWAY_INSTALL_SCRIPT =
-  'https://raw.githubusercontent.com/osuki-dev/muqun-gateway/main/install.sh';
+  'https://raw.githubusercontent.com/osuki-dev/muqun-desktop/main/install.sh';
 
 /**
  * Sent on every response, including the assets.

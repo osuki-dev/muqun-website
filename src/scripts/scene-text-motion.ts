@@ -18,7 +18,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const DETAILS = [
   ":scope > p:not(.scene-eyebrow)",
-  ":scope > .scene-video-control",
   ":scope > .scene-agents > span",
   ":scope > .scene-facts > li",
   ":scope > .scene-actions > a",

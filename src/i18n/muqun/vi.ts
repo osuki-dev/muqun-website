@@ -3,7 +3,7 @@ import type { MuqunCopy } from './types';
 export const copy: MuqunCopy = {
   "meta": {
     "title": "Muqun — làm việc từ xa trên điện thoại",
-    "description": "Muqun Desktop cho Linux và macOS cùng ứng dụng Muqun cho điện thoại và máy tính bảng: một nơi cho các trợ lý lập trình trên máy của bạn, qua Gateway bạn tự chạy. Terminal được giữ lại, phê duyệt ở mọi nơi, không tài khoản, không trung gian."
+    "description": "Muqun Desktop cho macOS, Linux và Windows cùng ứng dụng Muqun cho điện thoại và máy tính bảng: một nơi cho các trợ lý lập trình trên máy của bạn, qua Gateway bạn tự chạy. Terminal được giữ lại, phê duyệt ở mọi nơi, không tài khoản, không trung gian."
   },
   "hero": {
     "copiedLabel": "Đã sao chép",

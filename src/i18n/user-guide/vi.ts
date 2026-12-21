@@ -2,11 +2,11 @@ import type { UserGuide } from './types';
 
 export const vi: UserGuide = {
   "metaTitle": "Hướng dẫn sử dụng & Tài liệu tham khảo Muqun",
-  "metaDescription": "Hướng dẫn toàn diện về cài đặt Gateway, ghép nối điện thoại, không gian làm việc, điều khiển terminal, các trợ lý lập trình (Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI, T3 Code), chủ đề và khắc phục sự cố.",
+  "metaDescription": "Hướng dẫn toàn diện về cài đặt Gateway, ghép nối điện thoại, không gian làm việc, điều khiển terminal, các trợ lý lập trình (Antigravity, Claude Code, Codex, DeepSeek Harness, FX, GitHub Copilot CLI, Grok Build, OpenCode, Pi, Qoder CLI, T3 Code), chủ đề và khắc phục sự cố.",
   "hero": {
     "badge": "HƯỚNG DẪN SỬ DỤNG · TÀI LIỆU THAM KHẢO",
     "heading": "Mọi thứ bạn cần để giữ máy tính luôn trong tầm tay.",
-    "lead": "Muqun kết nối điện thoại, máy tính bảng và Muqun Desktop của bạn trực tiếp với máy tính của chính bạn. Tìm hiểu cách cài đặt và cấu hình Gateway, sử dụng terminal, thiết lập và điều khiển các trợ lý lập trình (Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI và T3 Code), cài đặt chủ đề và khắc phục sự cố kết nối.",
+    "lead": "Muqun kết nối điện thoại, máy tính bảng và Muqun Desktop của bạn trực tiếp với máy tính của chính bạn. Tìm hiểu cách cài đặt và cấu hình Gateway, sử dụng terminal, thiết lập và điều khiển các trợ lý lập trình (Antigravity, Claude Code, Codex, DeepSeek Harness, FX, GitHub Copilot CLI, Grok Build, OpenCode, Pi, Qoder CLI và T3 Code), cài đặt chủ đề và khắc phục sự cố kết nối.",
     "startCta": "Bắt đầu ↓",
     "diagnosticsCta": "Chẩn đoán ↓",
     "issueCta": "Tạo issue"
@@ -31,15 +31,15 @@ export const vi: UserGuide = {
       "id": "agents",
       "label": "Trợ lý",
       "nav": "Trợ lý",
-      "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
+      "meta": "antigravity · claude code · codex · copilot · deepseek · fx · grok build · opencode · pi · qoder cli · t3",
       "desc": "Phiên trợ lý so với terminal, các trợ lý được hỗ trợ, và cách thiết lập từng trợ lý trên máy chủ."
     },
     {
-      "id": "opencode",
-      "label": "Agent OpenCode",
-      "nav": "opencode",
-      "meta": "agent tự trị",
-      "desc": "Dịch vụ agent cục bộ, mô hình, gọi công cụ kèm diff và biểu mẫu cấp quyền."
+      "id": "sessions",
+      "label": "Phiên agent",
+      "nav": "Phiên",
+      "meta": "một bàn làm việc, mười một agent",
+      "desc": "Những gì mọi phiên agent đều có — dự án, mô hình, lệnh gạch chéo, tệp đính kèm, phê duyệt — và nơi các agent khác nhau."
     },
     {
       "id": "gateway",
@@ -77,7 +77,7 @@ export const vi: UserGuide = {
     "steps": [
       {
         "title": "Chạy trình cài đặt trên máy tính của bạn",
-        "body": "Trình cài đặt sẽ đặt một tệp nhị phân duy nhất tại ~/.local/bin/muqun-gateway, cấu hình nó và mở màn hình ghép nối trong lần chạy đầu tiên. Gateway có sẵn terminal riêng nên không cần cài thêm gì khác. Hỗ trợ macOS và Linux; Windows hiện chưa được hỗ trợ.",
+        "body": "Trình cài đặt sẽ đặt một tệp nhị phân duy nhất tại ~/.local/bin/muqun-gateway, cấu hình nó và mở màn hình ghép nối trong lần chạy đầu tiên. Gateway có sẵn terminal riêng nên không cần cài thêm gì khác. Trên Windows, hãy chạy lệnh PowerShell thay thế: lệnh này cài vào %LOCALAPPDATA%\\Programs\\muqun-gateway\\bin và đăng ký luôn dịch vụ đăng nhập, nên bước 2 đã xong; bạn tự mở trình quản lý ghép nối ở bước 3.",
         "commands": [
           {
             "code": "curl -fsSL https://muqun.dev/gateway.sh | sh",
@@ -97,7 +97,7 @@ export const vi: UserGuide = {
           {
             "code": "muqun-gateway service install",
             "label": "service",
-            "detail": "Đăng ký dịch vụ với hệ thống init của người dùng — systemd user unit trên Linux hoặc LaunchAgent trên macOS. Tự động khởi động khi đăng nhập và tự phục hồi sau sự cố hoặc khi khởi động lại máy. Dùng muqun-gateway service uninstall để gỡ bỏ đăng ký dịch vụ mà vẫn giữ nguyên các thiết bị đã ghép nối."
+            "detail": "Đăng ký dịch vụ với hệ thống init của người dùng — systemd user unit trên Linux, LaunchAgent trên macOS hoặc một tác vụ Task Scheduler trên Windows. Tự động khởi động khi đăng nhập và tự phục hồi sau sự cố hoặc khi khởi động lại máy. Dùng muqun-gateway service uninstall để gỡ bỏ đăng ký dịch vụ mà vẫn giữ nguyên các thiết bị đã ghép nối."
           }
         ],
         "note": "Chỉ chọn một trong hai, không dùng đồng thời: khi đã cài đặt dạng service, lệnh stop sẽ bị trình giám sát dịch vụ tự động khởi động lại."
@@ -118,8 +118,8 @@ export const vi: UserGuide = {
       }
     ],
     "requirements": [
-      "macOS hoặc Linux trên máy tính bạn sở hữu. Windows hiện chưa được hỗ trợ.",
-      "Không cần cài thêm gì: Gateway có sẵn terminal riêng và luôn giữ cho nó chạy.",
+      "macOS, Linux, hoặc Windows 10 1809 (Build 17763) hay Windows 11 64 bit, trên máy tính bạn sở hữu.",
+      "Không cần cài thêm gì: Gateway có sẵn terminal riêng và luôn giữ cho nó chạy. Trên Windows, terminal là PowerShell và sẽ kết thúc khi bạn ngắt kết nối; terminal được giữ lại hiện chỉ có trên macOS và Linux.",
       "Cả hai thiết bị phải ở trong cùng một mạng riêng. Tailscale là giải pháp được khuyến nghị; sử dụng Tailscale Serve, không sử dụng Tailscale Funnel.",
       "Không cần tài khoản, không cần đăng ký trả phí và không có máy chủ trung gian nào của chúng tôi."
     ],
@@ -132,7 +132,7 @@ export const vi: UserGuide = {
   "agents": {
     "eyebrow": "muqun-gateway agent",
     "heading": "Trợ lý.",
-    "lead": "Terminal là shell để bạn gõ lệnh. Phiên trợ lý là cuộc trò chuyện với một trợ lý lập trình chạy trên máy tính của bạn — Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI hoặc T3 Code — được ứng dụng vẽ thành tin nhắn, thẻ công cụ và câu hỏi thay vì một màn hình chữ. Cả hai đi qua cùng một Gateway và cùng một lần ghép nối; khác nhau ở chỗ Gateway thay bạn nói chuyện với ai.",
+    "lead": "Terminal là shell để bạn gõ lệnh. Phiên trợ lý là cuộc trò chuyện với một trợ lý lập trình chạy trên máy tính của bạn — Antigravity, Claude Code, Codex, DeepSeek Harness, FX, GitHub Copilot CLI, Grok Build, OpenCode, Pi, Qoder CLI hoặc T3 Code — được ứng dụng vẽ thành tin nhắn, thẻ công cụ và câu hỏi thay vì một màn hình chữ. Cả hai đi qua cùng một Gateway và cùng một lần ghép nối; khác nhau ở chỗ Gateway thay bạn nói chuyện với ai.",
     "versus": [
       {
         "term": "Terminal",
@@ -143,27 +143,62 @@ export const vi: UserGuide = {
         "detail": "Một trợ lý mà Gateway trò chuyện qua API riêng của nó. Mỗi phiên thuộc về một trợ lý và luôn quay về trợ lý đó. Bàn làm việc — chế độ, mô hình, lệnh gạch chéo, kỹ năng, tệp đính kèm, hoàn tác, nén ngữ cảnh, tác vụ nền — chỉ hiện những gì trợ lý đó hỗ trợ."
       }
     ],
-    "supportedHeading": "Các trợ lý 4.0 hỗ trợ",
+    "supportedHeading": "Mười một trợ lý",
     "supported": [
+      {
+        "name": "Claude Code",
+        "id": "claude",
+        "detail": "Bật theo mặc định. Gateway chạy claude của chính bạn qua bộ chuyển đổi ACP chính thức của Anthropic, claude-agent-acp — lấy từ PATH hoặc tải bằng npx lần đầu — nên cần Node.js 22 trở lên. Nó dùng lại phiên đăng nhập claude đã có và chỉ khởi động khi bạn mở một phiên."
+      },
       {
         "name": "Codex",
         "id": "codex",
-        "detail": "Codex được bật theo mặc định. Gateway tự động tìm thấy codex trên PATH của bạn, kết nối với daemon dùng chung (tự khởi động khi cần) và kế thừa xác thực ~/.codex cục bộ cho các phiên trợ lý và công cụ gốc."
+        "detail": "Bật theo mặc định. Gateway tìm codex trên PATH của bạn, kết nối với daemon dùng chung (tự khởi động khi cần), và Codex dùng lại phiên đăng nhập bạn đã có. Sau này tự mở Codex, bạn sẽ thấy cùng các luồng. Cần Codex 0.163 trở lên."
       },
       {
         "name": "OpenCode",
         "id": "opencode",
-        "detail": "OpenCode không cần thiết lập. Gateway tiếp quản dịch vụ OpenCode đang chạy, hoặc tự khởi động một dịch vụ; cần OpenCode 2. Có đủ mọi phần của bàn làm việc."
+        "detail": "Bật theo mặc định và không cần thiết lập. Gateway tiếp quản dịch vụ OpenCode đang chạy, hoặc tự khởi động một dịch vụ; cần OpenCode 2. Đây là bàn làm việc đầy đủ nhất trong mười một trợ lý, gồm cả hoàn tác, worktree và shell nền."
+      },
+      {
+        "name": "Antigravity",
+        "id": "antigravity",
+        "detail": "Bật theo mặc định khi agy có trên PATH. Chạy agy một lần trong terminal để đăng nhập bằng tài khoản Google. Mỗi phiên có agy acp riêng, và Gateway thả nó ra sau một giờ không hoạt động."
+      },
+      {
+        "name": "Grok Build",
+        "id": "grok",
+        "detail": "Bật theo mặc định khi grok có trên PATH. Nó thay thế Cursor CLI, và cursor vẫn dùng được làm tên của nó trong config.json. Đăng nhập một lần bằng grok login; mỗi phiên chạy grok agent riêng."
+      },
+      {
+        "name": "Pi",
+        "id": "pi",
+        "detail": "Bật theo mặc định khi pi có trên PATH. Nhà cung cấp và đăng nhập do chính Pi quản lý. Các lệnh gọi bash, edit và write chờ bạn phê duyệt trong ứng dụng, trừ khi pi.approvals là never."
+      },
+      {
+        "name": "FX",
+        "id": "fx",
+        "detail": "Bật theo mặc định khi fx có trên PATH. Đăng nhập và cấu hình FX trên máy chủ; mỗi phiên chạy fx acp riêng."
+      },
+      {
+        "name": "Qoder CLI",
+        "id": "qoder",
+        "detail": "Bật theo mặc định khi qodercli có trên PATH. Đăng nhập Qoder CLI trên máy chủ. Mỗi phiên chạy qodercli --acp riêng, tách biệt với terminal hay IDE Qoder bạn đang mở."
+      },
+      {
+        "name": "GitHub Copilot CLI",
+        "id": "copilot",
+        "detail": "Tắt cho đến khi bạn đặt copilot.enabled thành true trong config.json. Khi đó Gateway chạy copilot của chính bạn với phiên đăng nhập và quyền đã lưu của nó, và không bao giờ đăng nhập hay đổi cài đặt Copilot thay bạn."
       },
       {
         "name": "DeepSeek Harness",
         "id": "deepseek",
-        "detail": "DeepSeek Harness tắt cho đến khi bạn bật. Khởi động Harness trên máy chủ, rồi chỉ cho Gateway biết nó ở đâu. Chế độ là các preset riêng của Harness, chọn khi tạo phiên; tệp đính kèm đến tay nó dưới dạng tệp trên máy chủ."
+        "detail": "Tắt cho đến khi bạn bật. muqun-gateway agent setup deepseek tìm Harness đang chạy; sau khi bật, nếu chưa có Harness nào chạy thì Gateway tự khởi động một cái. Chế độ là các preset chọn khi tạo phiên; tệp đính kèm đến tay nó dưới dạng tệp trên máy chủ."
       },
       {
         "name": "T3 Code",
         "id": "t3",
-        "detail": "T3 Code tắt cho đến khi Gateway có thông tin xác thực cho nó. Gateway ghép nối với T3 một lần và giữ thông tin đó. Hỗ trợ tệp đính kèm, phê duyệt và hoàn tác — hoàn tác trên T3 quay lui cả lượt, nên ứng dụng hỏi trước khi áp dụng."
+        "detail": "Tắt cho đến khi Gateway có thông tin xác thực cho nó. Gateway ghép nối một lần với máy chủ T3 Code đang chạy và giữ thông tin đó. Hỗ trợ tệp đính kèm và phê duyệt; runtime_mode quyết định nó được tự làm đến đâu mà không cần hỏi."
       }
     ],
     "cliHeading": "Thiết lập bằng dòng lệnh",
@@ -340,7 +375,7 @@ export const vi: UserGuide = {
         ]
       }
     ],
-    "modesNote": "Sử dụng systemd user unit trên Linux, LaunchAgent trên macOS. Tuyệt đối không cần quyền root, không nằm ngoài thư mục người dùng của bạn.",
+    "modesNote": "Sử dụng systemd user unit trên Linux, LaunchAgent trên macOS, tác vụ Task Scheduler trên Windows. Tuyệt đối không cần quyền root hay quyền quản trị, không nằm ngoài thư mục người dùng của bạn.",
     "autostartHeading": "Cách OpenCode được khởi chạy",
     "autostartSteps": [
       "Gateway tìm kiếm dịch vụ OpenCode đang hoạt động ổn định bằng cách đọc địa chỉ OpenCode xuất bản trong ~/.local/state/opencode/service.json.",
@@ -472,59 +507,58 @@ export const vi: UserGuide = {
     },
     "note": "Muqun hoạt động theo nguyên tắc chỉ quan sát: mở phiên làm việc không thay đổi bố cục cửa sổ của bạn và đóng ứng dụng không làm gián đoạn bất kỳ tiến trình nào."
   },
-  "opencode": {
-    "eyebrow": "opencode serve --service",
-    "heading": "Agent OpenCode.",
-    "lead": "Giao diện được thiết kế riêng cho OpenCode thay vì chỉ là một terminal chạy agent thông thường: chuyển đổi linh hoạt giữa các phiên làm việc, hiển thị lệnh gọi công cụ dưới dạng thẻ kèm diff trực quan và nhận câu hỏi của agent dưới dạng biểu mẫu để bạn tương tác nhanh chỉ với một lần chạm.",
+  "sessions": {
+    "eyebrow": "một bàn làm việc · mười một agent",
+    "heading": "Phiên agent.",
+    "lead": "Giao diện được thiết kế riêng cho agent thay vì chỉ là một terminal chạy agent thông thường: chuyển đổi linh hoạt giữa các phiên làm việc, hiển thị lệnh gọi công cụ dưới dạng thẻ kèm diff thật và nhận câu hỏi của agent dưới dạng biểu mẫu để bạn tương tác nhanh chỉ với một lần chạm. Mọi agent đều dùng chung một bàn làm việc, và điều khiển nào agent không hỗ trợ thì đơn giản là không xuất hiện.",
     "noSignInBadge": "RUNTIME CỤC BỘ · KHÔNG TÀI KHOẢN",
-    "noSignInHeading": "Máy tính của bạn kết nối trực tiếp với nhà cung cấp mô hình.",
-    "noSignIn": "Không cần đăng nhập. Muqun không yêu cầu tài khoản và không hỏi khóa API, bởi vì ứng dụng không phải là bên kết nối với nhà cung cấp mô hình — chính OpenCode trên máy tính của bạn thực hiện điều đó. Bạn cấu hình nhà cung cấp, mô hình, agent và kỹ năng tại máy tính theo cách quen thuộc, và Gateway hoàn toàn không chuyển tiếp bất kỳ thông tin đăng nhập nào.",
+    "noSignInHeading": "Các agent kết nối trực tiếp với nhà cung cấp của riêng chúng.",
+    "noSignIn": "Không cần đăng nhập. Muqun không yêu cầu tài khoản và không hỏi khóa API, bởi vì Muqun không phải là bên kết nối với nhà cung cấp mô hình — chính agent trên máy tính của bạn thực hiện điều đó. Mỗi agent giữ nguyên phiên đăng nhập, nhà cung cấp, mô hình và kỹ năng bạn đã thiết lập cho nó, và Gateway hoàn toàn không chuyển tiếp bất kỳ thông tin đăng nhập nào.",
     "prerequisitesHeading": "Điều kiện tiên quyết",
     "prerequisites": [
-      "OpenCode 2.x được cài đặt trên cùng máy tính chạy Gateway.",
-      "Ít nhất một nhà cung cấp mô hình đã được cấu hình trong chính OpenCode. Có hỗ trợ các mô hình miễn phí, và bộ chọn mô hình có bộ lọc Chỉ miễn phí (Free only) để tìm kiếm nhanh.",
-      "Dịch vụ OpenCode đang hoạt động. Gateway sẽ mặc định tự khởi động dịch vụ cho bạn và tự gắn vào dịch vụ bạn đã tự chạy trước đó.",
-      "Phiên bản Gateway đủ mới để hỗ trợ bề mặt giao diện agent. Nếu Gateway chưa hỗ trợ, nút OpenCode sẽ không hiển thị và terminal vẫn hoạt động bình thường."
+      "Ít nhất một trong mười một agent có trên cùng máy tính chạy Gateway, đã đăng nhập theo cách thông thường của agent đó.",
+      "Agent đó đã được bật trong Gateway. Hầu hết bật theo mặc định; muqun-gateway agent cho biết trạng thái từng agent, kèm bước tiếp theo cho agent nào chưa sẵn sàng.",
+      "Phiên bản Gateway đủ mới để hỗ trợ phiên agent. Nếu Gateway chưa hỗ trợ, các ô agent sẽ không hiển thị và terminal vẫn hoạt động bình thường."
     ],
     "entries": [
       {
         "term": "Phiên làm việc và subagent",
-        "detail": "Mỗi phiên làm việc là một cuộc trò chuyện với ngữ cảnh riêng biệt, được liệt kê theo từng dự án hoặc trên toàn bộ hệ thống. Phiên làm việc khởi chạy subagent sẽ hiển thị thụt lề ngay bên dưới, giúp tác vụ phân nhánh vẫn dễ dàng theo dõi liền mạch."
+        "detail": "Mỗi phiên làm việc là một cuộc trò chuyện với ngữ cảnh riêng biệt, được liệt kê theo từng dự án hoặc trên toàn bộ hệ thống, và luôn gắn với agent đã bắt đầu nó. Khi agent khởi chạy subagent, chúng hiển thị thụt lề ngay bên dưới, giúp tác vụ phân nhánh vẫn dễ dàng theo dõi liền mạch."
       },
       {
         "term": "Dự án (Projects)",
         "detail": "Chuyển đổi thư mục làm việc của agent hoặc nhập đường dẫn để mở thư mục mới. Chọn một dự án sẽ mở lại phiên làm việc gần nhất của nó thay vì tạo mới từ đầu."
       },
       {
-        "term": "Mô hình và agent",
-        "detail": "Mục Chọn mô hình liệt kê những mô hình mà nhà cung cấp thực sự hỗ trợ, nhóm theo nhà cung cấp, hiển thị kích thước cửa sổ ngữ cảnh và gắn thẻ Miễn phí trên các mô hình không mất phí. Mục Chọn agent cho phép chuyển đổi giữa Build, Plan, Explore và các agent tùy chỉnh trên máy chủ."
+        "term": "Mô hình và chế độ",
+        "detail": "Mục Chọn mô hình liệt kê những mô hình mà agent thực sự cung cấp, nhóm theo nhà cung cấp nếu có nhiều nhà cung cấp, kèm kích thước cửa sổ ngữ cảnh trên mỗi dòng. Chế độ là của riêng từng agent — Build và Plan trong OpenCode, các chế độ quyền trong Claude Code, Autopilot trong Copilot — và chỉ xuất hiện ở agent có chế độ."
       },
       {
         "term": "Lệnh gạch chéo (Slash commands) và kỹ năng",
-        "detail": "Nhập ký tự / trong trình soạn thảo. Một số lệnh được ứng dụng tự xử lý — như /new, /models, /compact, /undo, /export — các lệnh còn lại đến từ máy chủ (ưu tiên máy chủ nếu trùng tên). Kỹ năng trên máy chủ xuất hiện trong cùng danh sách và được đánh dấu rõ ràng trong nhật ký khi thực thi."
+        "detail": "Nhập ký tự / trong trình soạn thảo. Một số lệnh do ứng dụng tự xử lý, như /new và /models; các lệnh còn lại đến từ agent trên máy chủ (ưu tiên máy chủ nếu trùng tên). Với agent có liệt kê kỹ năng, kỹ năng xuất hiện trong cùng danh sách và được đánh dấu rõ ràng trong nhật ký khi thực thi."
       },
       {
         "term": "Tệp đính kèm và nhắc tệp (@mention)",
-        "detail": "Gửi ảnh chụp, ảnh từ thư viện hoặc bất kỳ tệp tin nào. Hình ảnh được mã hóa lại trước khi gửi để loại bỏ dữ liệu EXIF riêng tư. Nhập @ để chỉ định agent xem tệp trong dự án thay vì phải mô tả dài dòng."
+        "detail": "Gửi ảnh chụp, ảnh từ thư viện hoặc bất kỳ tệp tin nào. Hình ảnh được mã hóa lại trước khi gửi để loại bỏ dữ liệu EXIF riêng tư. Agent không nhận được tệp trực tiếp sẽ nhận nó dưới dạng tệp trên máy chủ. Nhập @ để chỉ định agent xem tệp trong dự án thay vì phải mô tả dài dòng."
       },
       {
         "term": "Cấp quyền và trả lời câu hỏi",
-        "detail": "Khi agent muốn chạy lệnh, ghi tệp hoặc đọc ngoài dự án, thẻ thông báo sẽ nêu rõ chi tiết và bạn có thể chọn Cho phép (Allow), Luôn cho phép (Always allow) hoặc Từ chối (Deny) — ba lựa chọn tương tự xuất hiện trên thông báo đẩy để xử lý ngay từ màn hình khóa. Các câu hỏi agent đặt ra xuất hiện dưới dạng biểu mẫu nhỏ gọn để bạn điền câu trả lời. Có tùy chọn tự động duyệt mọi hành động khi bạn đang theo dõi trực tiếp; các lệnh mang tính phá hủy không thể hoàn tác vẫn luôn bị chặn để hỏi lại."
+        "detail": "Khi agent muốn chạy lệnh, ghi tệp hoặc đọc ngoài dự án, thẻ thông báo sẽ nêu rõ chi tiết và bạn có thể chọn Cho phép (Allow), Luôn cho phép (Always allow) hoặc Từ chối (Deny) — ba lựa chọn tương tự xuất hiện trên thông báo đẩy để xử lý ngay từ màn hình khóa. Các câu hỏi agent đặt ra xuất hiện dưới dạng biểu mẫu nhỏ gọn để bạn điền câu trả lời. Tự động duyệt dùng công tắc riêng của từng agent, dành cho lúc bạn đang theo dõi trực tiếp."
       },
       {
-        "term": "Tác vụ chạy nền và hàng đợi tin nhắn",
-        "detail": "Lệnh gọi công cụ chạy lâu có thể được tách để chạy nền và theo dõi từ khay tác vụ. Trong khi agent đang xử lý lượt trả lời, bạn có thể chọn gửi tin nhắn can thiệp ngay lập tức hoặc xếp vào hàng đợi phía sau, và tin nhắn trong hàng đợi có thể thu hồi trước khi gửi."
+        "term": "Can thiệp và hàng đợi tin nhắn",
+        "detail": "Trong khi agent đang xử lý lượt trả lời, bạn có thể chọn gửi tin nhắn can thiệp ngay lập tức hoặc xếp vào hàng đợi phía sau (với agent cho phép), và tin nhắn trong hàng đợi có thể thu hồi trước khi gửi. Trong OpenCode, lệnh gọi công cụ chạy lâu còn có thể được tách để chạy nền và theo dõi từ khay tác vụ."
       },
       {
         "term": "Ngữ cảnh và nén ngữ cảnh (Compaction)",
-        "detail": "Bảng thông tin ngữ cảnh hiển thị dung lượng cửa sổ ngữ cảnh đã dùng, số lượng token đã tiêu thụ trong phiên và chi phí ước tính. Quá trình nén ngữ cảnh sẽ tóm tắt lại lịch sử khi cuộc trò chuyện trở nên quá dài, và dòng thời gian sẽ đánh dấu vị trí nén cũng như trạng thái tự động hay thủ công."
+        "detail": "Bảng thông tin ngữ cảnh hiển thị dung lượng cửa sổ ngữ cảnh đã dùng và số lượng token đã tiêu thụ trong phiên. Với agent có nén ngữ cảnh, lịch sử dài sẽ được tóm tắt, và dòng thời gian đánh dấu vị trí nén cũng như trạng thái tự động hay thủ công."
       },
       {
         "term": "Hoàn tác (Undo)",
-        "detail": "Lệnh /undo hoàn tác dự án về trạng thái trước tin nhắn cuối cùng của bạn; /redo hủy bỏ thao tác hoàn tác nếu chưa có thay đổi mới. Đây là một lệnh gõ thay vì nút bấm, nhằm tránh thao tác ngoài ý muốn."
+        "detail": "Trong OpenCode, lệnh /undo hoàn tác dự án về trạng thái trước tin nhắn cuối cùng của bạn; /redo hủy bỏ thao tác hoàn tác nếu chưa có thay đổi mới. Đây là một lệnh gõ thay vì nút bấm, nhằm tránh thao tác ngoài ý muốn. Các agent khác chưa có hoàn tác."
       }
     ],
-    "note": "Các lệnh gọi công cụ hiển thị dưới dạng thẻ: thao tác chỉnh sửa hiển thị diff hợp nhất trực tiếp, tương tự như cách trình xem Thay đổi (Changes) hiển thị."
+        "note": "Các lệnh gọi công cụ hiển thị dưới dạng thẻ: thao tác chỉnh sửa hiển thị diff hợp nhất trực tiếp, tương tự như cách trình xem Thay đổi (Changes) hiển thị."
   },
   "themes": {
     "eyebrow": "muqun.dev/themes",

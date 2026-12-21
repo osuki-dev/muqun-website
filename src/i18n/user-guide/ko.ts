@@ -2,11 +2,11 @@ import type { UserGuide } from './types';
 
 export const ko: UserGuide = {
   "metaTitle": "Muqun 사용자 가이드 및 레퍼런스",
-  "metaDescription": "Gateway 설치, 스마트폰 페어링, 워크스페이스, 터미널 키 바, 코딩 에이전트(Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI, T3 Code), 테마 커스텀 및 연결 문제 해결 가이드.",
+  "metaDescription": "Gateway 설치, 스마트폰 페어링, 워크스페이스, 터미널 키 바, 코딩 에이전트(Antigravity, Claude Code, Codex, DeepSeek Harness, FX, GitHub Copilot CLI, Grok Build, OpenCode, Pi, Qoder CLI, T3 Code), 테마 커스텀 및 연결 문제 해결 가이드.",
   "hero": {
     "badge": "사용자 가이드 · 레퍼런스 매뉴얼",
     "heading": "손끝에서 언제든 내 컴퓨터와 연결됩니다.",
-    "lead": "Muqun은 스마트폰, 태블릿, Muqun Desktop을 개인 컴퓨터에 직접 연결합니다. Gateway 설치 및 구성, 터미널 사용, 코딩 에이전트(Antigravity, Claude Code, Codex, Cursor, DeepSeek Harness, FX, OpenCode, Pi, Qoder CLI, T3 Code) 설정과 구동, 테마 설치 및 연결 문제 해결 방법을 안내합니다.",
+    "lead": "Muqun은 스마트폰, 태블릿, Muqun Desktop을 개인 컴퓨터에 직접 연결합니다. Gateway 설치 및 구성, 터미널 사용, 코딩 에이전트(Antigravity, Claude Code, Codex, DeepSeek Harness, FX, GitHub Copilot CLI, Grok Build, OpenCode, Pi, Qoder CLI, T3 Code) 설정과 구동, 테마 설치 및 연결 문제 해결 방법을 안내합니다.",
     "startCta": "시작하기 ↓",
     "diagnosticsCta": "진단 및 문제 해결 ↓",
     "issueCta": "이슈 등록"
@@ -31,15 +31,15 @@ export const ko: UserGuide = {
       "id": "agents",
       "label": "에이전트",
       "nav": "에이전트",
-      "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
+      "meta": "antigravity · claude code · codex · copilot · deepseek · fx · grok build · opencode · pi · qoder cli · t3",
       "desc": "에이전트 세션과 터미널의 차이, 지원하는 에이전트, 그리고 호스트에서 각각 설정하는 방법."
     },
     {
-      "id": "opencode",
-      "label": "OpenCode 에이전트",
-      "nav": "opencode",
-      "meta": "자율 에이전트",
-      "desc": "로컬 Agent 서비스, 모델 선택, 인라인 Diff 도구 호출 및 권한 승인."
+      "id": "sessions",
+      "label": "에이전트 세션",
+      "nav": "세션",
+      "meta": "하나의 작업 화면, 11개 에이전트",
+      "desc": "모든 에이전트 세션이 제공하는 것——프로젝트, 모델, 슬래시 명령, 첨부, 승인——과 에이전트마다 다른 점."
     },
     {
       "id": "gateway",
@@ -77,7 +77,7 @@ export const ko: UserGuide = {
     "steps": [
       {
         "title": "컴퓨터에서 설치 스크립트 실행",
-        "body": "단일 바이너리를 ~/.local/bin/muqun-gateway 에 설치하고 기본 설정을 마친 뒤 첫 실행 시 페어링 화면을 엽니다. Gateway에 자체 터미널이 들어 있으므로 따로 설치할 것은 없습니다. macOS 및 Linux 지원 (Windows는 아직 지원되지 않습니다).",
+        "body": "단일 바이너리를 ~/.local/bin/muqun-gateway 에 설치하고 기본 설정을 마친 뒤 첫 실행 시 페어링 화면을 엽니다. Gateway에 자체 터미널이 들어 있으므로 따로 설치할 것은 없습니다. Windows에서는 대신 PowerShell 명령을 실행하세요. %LOCALAPPDATA%\\Programs\\muqun-gateway\\bin 에 설치되고 로그인 서비스도 함께 등록되므로 2단계는 이미 끝난 상태입니다. 3단계의 페어링 관리자는 직접 여세요.",
         "commands": [
           {
             "code": "curl -fsSL https://muqun.dev/gateway.sh | sh",
@@ -97,7 +97,7 @@ export const ko: UserGuide = {
           {
             "code": "muqun-gateway service install",
             "label": "service",
-            "detail": "현재 사용자의 초기화 시스템(Linux의 systemd 유저 유닛, macOS의 LaunchAgent)에 등록합니다. 로그인 시 자동 시작되고 충돌이나 재부팅 후에도 복구됩니다. muqun-gateway service uninstall 로 페어링을 유지한 채 서비스를 해제할 수 있습니다."
+            "detail": "현재 사용자의 초기화 시스템(Linux의 systemd 유저 유닛, macOS의 LaunchAgent, Windows의 작업 스케줄러 작업)에 등록합니다. 로그인 시 자동 시작되고 충돌이나 재부팅 후에도 복구됩니다. muqun-gateway service uninstall 로 페어링을 유지한 채 서비스를 해제할 수 있습니다."
           }
         ],
         "note": "둘 중 하나만 선택하세요. 서비스가 설치된 상태에서 stop을 실행하면 감시 프로세스가 즉시 다시 시작합니다."
@@ -118,8 +118,8 @@ export const ko: UserGuide = {
       }
     ],
     "requirements": [
-      "직접 관리하는 macOS 또는 Linux 컴퓨터 (Windows는 아직 지원되지 않음).",
-      "따로 설치할 것 없음: Gateway에 자체 터미널이 들어 있고 계속 실행 상태로 유지함.",
+      "직접 관리하는 macOS, Linux 또는 64비트 Windows 10 1809(Build 17763)나 Windows 11 컴퓨터.",
+      "따로 설치할 것 없음: Gateway에 자체 터미널이 들어 있고 계속 실행 상태로 유지함. Windows에서는 터미널이 PowerShell이며 연결을 끊으면 종료됨. 유지되는 터미널은 현재 macOS와 Linux만 지원함.",
       "두 기기가 동일한 개인 네트워크에 있어야 함. Tailscale 사용을 권장합니다 (Tailscale Serve 사용, Funnel은 사용하지 마세요).",
       "계정 생성 없음, 구독료 없음, 외부 릴레이 서버 없음."
     ],
@@ -132,7 +132,7 @@ export const ko: UserGuide = {
   "agents": {
     "eyebrow": "muqun-gateway agent",
     "heading": "에이전트.",
-    "lead": "터미널은 직접 입력하는 셸입니다. 에이전트 세션은 컴퓨터에서 실행되는 코딩 에이전트——Antigravity, Claude Code, Antigravity、Claude Code、Codex、Cursor、DeepSeek Harness、FX、OpenCode、Pi、Qoder CLI Cursor  FX  Pi Qoder CLI T3 Code——와 나누는 대화로, 앱은 이를 글자로 가득한 화면이 아니라 메시지, 도구 카드, 질문으로 그립니다. 둘 다 같은 Gateway와 같은 페어링을 거치며, 다른 점은 Gateway가 대신 대화하는 상대입니다.",
+    "lead": "터미널은 직접 입력하는 셸입니다. 에이전트 세션은 컴퓨터에서 실행되는 코딩 에이전트——Antigravity, Claude Code, Codex, DeepSeek Harness, FX, GitHub Copilot CLI, Grok Build, OpenCode, Pi, Qoder CLI 또는 T3 Code——와 나누는 대화로, 앱은 이를 글자로 가득한 화면이 아니라 메시지, 도구 카드, 질문으로 그립니다. 둘 다 같은 Gateway와 같은 페어링을 거치며, 다른 점은 Gateway가 대신 대화하는 상대입니다.",
     "versus": [
       {
         "term": "터미널",
@@ -143,27 +143,62 @@ export const ko: UserGuide = {
         "detail": "Gateway가 에이전트 자체 API로 대화하는 상대입니다. 각 세션은 한 에이전트에 속하고 언제나 그 에이전트로 돌아갑니다. 작업 화면——모드, 모델, 슬래시 명령, 스킬, 첨부, 실행 취소, 압축, 백그라운드 실행——은 그 에이전트가 지원하는 것만 보여 줍니다."
       }
     ],
-    "supportedHeading": "4.0이 지원하는 에이전트",
+    "supportedHeading": "11개 에이전트",
     "supported": [
+      {
+        "name": "Claude Code",
+        "id": "claude",
+        "detail": "기본 활성화되어 있습니다. Gateway는 Anthropic 공식 ACP 어댑터 claude-agent-acp를 통해 직접 설치한 claude를 실행합니다. PATH에 있는 것을 쓰고, 없으면 처음 한 번 npx로 받아 오므로 Node.js 22 이상이 필요합니다. claude에 이미 있는 로그인을 그대로 쓰며, 세션을 열 때만 시작됩니다."
+      },
       {
         "name": "Codex",
         "id": "codex",
-        "detail": "Codex는 기본 활성화되어 있습니다. Gateway는 PATH의 codex를 자동 검색하고 상주 daemon에 연결합니다(필요 시 자동 시작). ~/.codex의 로컬 인증을 이어받아 네이티브 에이전트 세션과 도구 연동을 완벽히 지원합니다."
+        "detail": "기본 활성화되어 있습니다. Gateway는 PATH의 codex를 찾아 상주 daemon에 연결하고(필요 시 자동 시작), Codex는 이미 있는 로그인을 그대로 사용합니다. 나중에 Codex를 직접 열어도 같은 스레드가 보입니다. Codex 0.163 이상이 필요합니다."
       },
       {
         "name": "OpenCode",
         "id": "opencode",
-        "detail": "OpenCode는 설정이 필요 없습니다. Gateway가 이미 실행 중인 OpenCode 서비스를 이어받거나, 없으면 직접 시작합니다. OpenCode 2가 필요합니다. 작업 화면의 모든 기능을 지원합니다."
+        "detail": "기본 활성화되어 있으며 설정이 필요 없습니다. Gateway가 이미 실행 중인 OpenCode 서비스를 이어받거나, 없으면 직접 시작합니다. OpenCode 2가 필요합니다. 11개 에이전트 중 작업 화면이 가장 충실해 실행 취소, 워크트리, 백그라운드 셸까지 지원합니다."
+      },
+      {
+        "name": "Antigravity",
+        "id": "antigravity",
+        "detail": "PATH에 agy가 있으면 기본 활성화됩니다. 터미널에서 agy를 한 번 실행해 Google 계정으로 로그인하세요. 세션마다 자체 agy acp가 실행되며, Gateway는 한 시간 동안 유휴 상태이면 이를 놓아 줍니다."
+      },
+      {
+        "name": "Grok Build",
+        "id": "grok",
+        "detail": "PATH에 grok이 있으면 기본 활성화됩니다. Cursor CLI를 대체했으며, config.json에서는 cursor를 여전히 이름으로 쓸 수 있습니다. grok login으로 한 번 로그인하세요. 세션마다 자체 grok agent가 실행됩니다."
+      },
+      {
+        "name": "Pi",
+        "id": "pi",
+        "detail": "PATH에 pi가 있으면 기본 활성화됩니다. 제공자와 로그인은 Pi 자체의 것입니다. pi.approvals가 never가 아니면 bash, edit, write 호출은 앱에서 승인을 기다립니다."
+      },
+      {
+        "name": "FX",
+        "id": "fx",
+        "detail": "PATH에 fx가 있으면 기본 활성화됩니다. FX 로그인과 설정은 호스트에서 하세요. 세션마다 자체 fx acp가 실행됩니다."
+      },
+      {
+        "name": "Qoder CLI",
+        "id": "qoder",
+        "detail": "PATH에 qodercli가 있으면 기본 활성화됩니다. Qoder CLI 로그인은 호스트에서 하세요. 세션마다 자체 qodercli --acp가 실행되며, 열어 둔 Qoder 터미널이나 IDE와는 별개입니다."
+      },
+      {
+        "name": "GitHub Copilot CLI",
+        "id": "copilot",
+        "detail": "config.json에서 copilot.enabled를 true로 설정하기 전까지 꺼져 있습니다. 켜면 Gateway는 직접 설치한 copilot을 자체 로그인과 저장된 권한 그대로 실행하며, 로그인하거나 Copilot 설정을 대신 바꾸는 일은 없습니다."
       },
       {
         "name": "DeepSeek Harness",
         "id": "deepseek",
-        "detail": "DeepSeek Harness는 켜기 전까지 꺼져 있습니다. 호스트에서 Harness를 시작한 뒤 Gateway가 그쪽을 보게 하세요. 모드는 Harness 자체 프리셋이며 세션을 만들 때 고릅니다. 첨부는 호스트의 파일로 전달됩니다."
+        "detail": "켜기 전까지 꺼져 있습니다. muqun-gateway agent setup deepseek이 실행 중인 Harness를 찾아 줍니다. 켠 뒤 실행 중인 Harness가 없으면 Gateway가 직접 시작합니다. 모드는 세션을 만들 때 고르는 프리셋이며, 첨부는 호스트의 파일로 전달됩니다."
       },
       {
         "name": "T3 Code",
         "id": "t3",
-        "detail": "T3 Code는 Gateway가 자격 증명을 갖기 전까지 꺼져 있습니다. Gateway는 T3와 한 번 페어링하고 그 자격 증명을 보관합니다. 첨부, 승인, 실행 취소를 지원하며, T3의 실행 취소는 턴 단위로 되돌리기 때문에 앱이 먼저 확인합니다."
+        "detail": "Gateway가 자격 증명을 갖기 전까지 꺼져 있습니다. Gateway는 실행 중인 T3 Code 서버와 한 번 페어링하고 그 자격 증명을 보관합니다. 첨부와 승인을 지원하며, runtime_mode가 묻지 않고 할 수 있는 범위를 정합니다."
       }
     ],
     "cliHeading": "명령줄로 설정하기",
@@ -340,7 +375,7 @@ export const ko: UserGuide = {
         ]
       }
     ],
-    "modesNote": "Linux에서는 systemd 유저 유닛, macOS에서는 LaunchAgent를 사용합니다. root 권한은 전혀 필요하지 않으며 홈 디렉터리 외부에 설치되지 않습니다.",
+    "modesNote": "Linux에서는 systemd 유저 유닛, macOS에서는 LaunchAgent, Windows에서는 작업 스케줄러 작업을 사용합니다. root나 관리자 권한은 전혀 필요하지 않으며 홈 디렉터리 외부에 설치되지 않습니다.",
     "autostartHeading": "OpenCode 자동 시작 방식",
     "autostartSteps": [
       "~/.local/state/opencode/service.json 을 확인하여 이미 건강하게 실행 중인 OpenCode 서비스가 있는지 조회합니다.",
@@ -472,59 +507,58 @@ export const ko: UserGuide = {
     },
     "note": "Muqun은 항상 안전한 관찰자로 동작합니다. 세션을 열어도 창 배치가 흐트러지지 않으며 앱을 닫아도 백그라운드 작업이 종료되지 않습니다."
   },
-  "opencode": {
-    "eyebrow": "opencode serve --service",
-    "heading": "OpenCode 자율 에이전트.",
-    "lead": "터미널 안에 갇힌 에이전트가 아닌 OpenCode만을 위해 설계된 전용 화면입니다. 다중 세션 전환, 인라인 Diff가 포함된 도구 호출 카드, 탭 한 번으로 응답할 수 있는 질문 양식을 제공합니다.",
+  "sessions": {
+    "eyebrow": "하나의 작업 화면 · 11개 에이전트",
+    "heading": "에이전트 세션.",
+    "lead": "터미널 안에 에이전트를 욱여넣은 것이 아니라 에이전트를 위해 설계된 화면입니다. 다중 세션 전환, 실제 Diff가 담긴 도구 호출 카드, 탭 한 번으로 응답할 수 있는 에이전트의 질문을 제공합니다. 모든 에이전트가 같은 작업 화면을 쓰며, 에이전트가 지원하지 않는 컨트롤은 아예 나타나지 않습니다.",
     "noSignInBadge": "로컬 런타임 · 계정 불필요",
-    "noSignInHeading": "컴퓨터가 모델 제공자와 직접 통신합니다.",
-    "noSignIn": "로그인이 필요 없습니다. Muqun은 계정을 요구하지도, API 키를 묻지도 않습니다. 모델 제공자와 통신하는 주체는 앱이 아니라 컴퓨터의 OpenCode이기 때문입니다. Gateway는 자격 증명을 전혀 전달받지 않습니다.",
+    "noSignInHeading": "에이전트는 각자의 제공자와 직접 통신합니다.",
+    "noSignIn": "로그인이 필요 없습니다. Muqun은 계정을 요구하지도, API 키를 묻지도 않습니다. 모델 제공자와 통신하는 주체는 Muqun이 아니라 컴퓨터의 에이전트이기 때문입니다. 각 에이전트는 이미 설정해 둔 로그인, 제공자, 모델, 스킬을 그대로 쓰며 Gateway는 자격 증명을 전혀 전달하지 않습니다.",
     "prerequisitesHeading": "준비 사항",
     "prerequisites": [
-      "Gateway와 동일한 컴퓨터에 OpenCode 2.x 설치.",
-      "OpenCode 내에 최소 하나의 모델 제공자 구성 (무료 전용 필터 지원).",
-      "OpenCode 서비스 실행 (Gateway가 자동 시작하거나 기존 서비스에 자동 연결).",
-      "에이전트 화면을 지원하는 최신 Gateway (지원하지 않는 경우 버튼이 숨겨지며 터미널만 작동)."
+      "11개 에이전트 중 하나 이상이 Gateway와 같은 컴퓨터에 있고, 해당 에이전트의 일반적인 방식으로 로그인되어 있어야 합니다.",
+      "해당 에이전트가 Gateway에서 켜져 있어야 합니다. 대부분 기본 활성화되어 있으며, muqun-gateway agent로 각 에이전트의 상태를 볼 수 있고 준비되지 않은 것에는 다음 단계가 표시됩니다.",
+      "에이전트 세션을 지원하는 최신 Gateway (지원하지 않는 경우 에이전트 타일이 보이지 않으며 터미널만 작동)."
     ],
     "entries": [
       {
         "term": "세션 및 서브 에이전트",
-        "detail": "각 세션은 독립된 컨텍스트를 가지며 프로젝트별 또는 전체 목록으로 정렬됩니다. 하위 에이전트가 생성되면 부모 세션 아래 들여쓰기되어 복잡한 작업 흐름도 쉽게 파악할 수 있습니다."
+        "detail": "각 세션은 독립된 컨텍스트를 가지며 프로젝트별 또는 전체 목록으로 정렬되고, 시작한 에이전트에 항상 묶여 있습니다. 에이전트가 하위 에이전트를 시작하면 부모 세션 아래에 들여쓰기되어, 갈라져 나간 작업도 하나로 읽을 수 있습니다."
       },
       {
         "term": "프로젝트 전환",
         "detail": "에이전트가 작업할 디렉터리를 변경하거나 새 경로를 지정합니다. 프로젝트를 선택하면 새로 시작하지 않고 가장 최근 세션을 바로 복원합니다."
       },
       {
-        "term": "모델 및 에이전트 선택",
-        "detail": "제공자별로 실제 제공되는 모델 목록과 컨텍스트 크기를 보여주며 무료 모델에는 Free 칩이 표시됩니다. Build, Plan, Explore 및 사용자 지정 에이전트를 손쉽게 전환할 수 있습니다."
+        "term": "모델 및 모드",
+        "detail": "에이전트가 실제로 제공하는 모델 목록을 보여 주며, 제공자가 여럿이면 제공자별로 묶고 각 행에 컨텍스트 크기를 표시합니다. 모드는 에이전트 고유의 것으로 OpenCode의 Build와 Plan, Claude Code의 권한 모드, Copilot의 Autopilot 등이 있으며, 모드가 있는 에이전트에서만 나타납니다."
       },
       {
         "term": "슬래시 명령어와 스킬",
-        "detail": "입력창에 / 를 입력하면 메뉴가 열립니다. /new, /models, /compact, /undo, /export 등은 앱이 직접 처리하며 나머지는 컴퓨터의 OpenCode에서 실행됩니다. 등록된 스킬도 목록에 함께 표시됩니다."
+        "detail": "입력창에 / 를 입력하면 메뉴가 열립니다. /new, /models 등 일부는 앱이 직접 처리하고 나머지는 컴퓨터의 에이전트가 처리하며, 이름이 겹치면 컴퓨터 쪽이 우선합니다. 스킬을 목록으로 제공하는 에이전트는 스킬도 같은 목록에 표시되며, 실행되면 기록에 표시됩니다."
       },
       {
         "term": "첨부 파일 및 @ 멘션",
-        "detail": "사진이나 파일을 전송할 수 있습니다. 이미지는 전송 시 재인코딩되어 EXIF 정보가 제거됩니다. @ 를 입력하면 프로젝트 내 파일을 손쉽게 참조할 수 있습니다."
+        "detail": "사진이나 파일을 전송할 수 있습니다. 이미지는 전송 시 재인코딩되어 EXIF 정보가 제거됩니다. 파일을 직접 받지 못하는 에이전트에는 호스트의 파일로 전달됩니다. @ 를 입력하면 프로젝트 내 파일을 손쉽게 참조할 수 있습니다."
       },
       {
         "term": "권한 승인 및 질문 응답",
-        "detail": "에이전트가 명령어를 실행하거나 파일을 수정하려 할 때 승인 카드가 나타나며 허용, 항상 허용, 거부 중 선택할 수 있습니다. 잠금 화면 알림에서도 원터치로 응답 가능합니다."
+        "detail": "에이전트가 명령어를 실행하거나 파일을 수정하려 할 때 승인 카드가 나타나며 허용, 항상 허용, 거부 중 선택할 수 있습니다. 잠금 화면 알림에서도 원터치로 응답 가능합니다. 에이전트의 질문은 작은 양식으로 도착합니다. 자동 승인은 에이전트마다 자체 스위치를 사용하며, 화면을 지켜볼 때를 위한 것입니다."
       },
       {
-        "term": "백그라운드 작업 및 대기열",
-        "detail": "시간이 오래 걸리는 도구 호출은 백그라운드로 분리하여 트레이에서 진행 상태를 확인할 수 있습니다. 작업 중 입력한 내용은 즉시 반영하거나 대기열에 넣어 순차적으로 실행할 수 있습니다."
+        "term": "개입 및 대기열",
+        "detail": "작업 중 입력한 내용은 지원하는 에이전트에서 즉시 반영하거나 대기열에 넣어 순차적으로 실행할 수 있으며, 대기 중인 메시지는 전송 전에 되돌릴 수 있습니다. OpenCode에서는 오래 걸리는 도구 호출을 백그라운드로 분리해 트레이에서 확인할 수도 있습니다."
       },
       {
         "term": "컨텍스트 사용량 및 자동 압축",
-        "detail": "모델의 컨텍스트 창 사용률, 소모된 토큰 수, 예상 비용을 실시간으로 확인합니다. 기록이 길어지면 자동 압축이 수행되며 타임라인에 명확히 표시됩니다."
+        "detail": "모델의 컨텍스트 창 사용률과 이 세션에서 소모된 토큰 수를 확인합니다. 압축을 지원하는 에이전트는 기록이 길어지면 요약하며, 어디서 발생했고 자동이었는지 타임라인에 명확히 표시됩니다."
       },
       {
         "term": "작업 취소 (Undo)",
-        "detail": "/undo 를 입력하면 이전 메시지 전송 전 상태로 프로젝트를 되돌립니다. /redo 로 복구할 수도 있습니다. 실수 방지를 위해 버튼이 아닌 명령어로 작동합니다."
+        "detail": "OpenCode에서는 /undo 를 입력하면 이전 메시지 전송 전 상태로 프로젝트를 되돌리고, /redo 로 확정하지 않은 되돌림을 취소할 수 있습니다. 실수 방지를 위해 버튼이 아닌 명령어로 작동합니다. 다른 에이전트에는 아직 실행 취소가 없습니다."
       }
     ],
-    "note": "도구 호출은 카드로 도착하며, 파일 편집 내용은 Changes 뷰와 동일한 Unified Diff 형태로 표시됩니다."
+        "note": "도구 호출은 카드로 도착하며, 파일 편집 내용은 Changes 뷰와 동일한 Unified Diff 형태로 표시됩니다."
   },
   "themes": {
     "eyebrow": "muqun.dev/themes",

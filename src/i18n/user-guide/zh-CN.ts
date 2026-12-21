@@ -2,11 +2,11 @@ import type { UserGuide } from './types';
 
 export const zhCN: UserGuide = {
   "metaTitle": "牧群 用户指南与参考手册",
-  "metaDescription": "安装 Gateway、手机配对、工作区管理、终端按键行、编程 AI 助手（Antigravity、Claude Code、Codex、Cursor、DeepSeek Harness、FX、OpenCode、Pi、Qoder CLI、T3 Code）、主题定制及连接排错的完整指南。",
+  "metaDescription": "安装 Gateway、手机配对、工作区管理、终端按键行、编程 AI 助手（Antigravity、Claude Code、Codex、DeepSeek Harness、FX、GitHub Copilot CLI、Grok Build、OpenCode、Pi、Qoder CLI、T3 Code）、主题定制及连接排错的完整指南。",
   "hero": {
     "badge": "用户指南 · 参考手册",
     "heading": "触手可及，掌控你的每一台机器。",
-    "lead": "牧群将你的手机、平板和 牧群 Desktop 直接连到你自己的电脑。了解如何安装与配置 Gateway、使用终端、接入并操控编程 AI 助手（Antigravity、Claude Code、Codex、Cursor、DeepSeek Harness、FX、OpenCode、Pi、Qoder CLI 和 T3 Code）、安装主题并排查连接故障。",
+    "lead": "牧群将你的手机、平板和 牧群 Desktop 直接连到你自己的电脑。了解如何安装与配置 Gateway、使用终端、接入并操控编程 AI 助手（Antigravity、Claude Code、Codex、DeepSeek Harness、FX、GitHub Copilot CLI、Grok Build、OpenCode、Pi、Qoder CLI 和 T3 Code）、安装主题并排查连接故障。",
     "startCta": "开始使用 ↓",
     "diagnosticsCta": "故障排查 ↓",
     "issueCta": "反馈问题"
@@ -31,15 +31,15 @@ export const zhCN: UserGuide = {
       "id": "agents",
       "label": "AI 助手",
       "nav": "助手",
-      "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
+      "meta": "antigravity · claude code · codex · copilot · deepseek · fx · grok build · opencode · pi · qoder cli · t3",
       "desc": "AI 助手会话和终端的区别、支持哪些助手，以及在电脑上怎样接入。"
     },
     {
-      "id": "opencode",
-      "label": "OpenCode AI助手",
-      "nav": "opencode",
-      "meta": "自主AI助手",
-      "desc": "本地服务、模型选择、带内联 Diff 的工具调用与权限确认表单。"
+      "id": "sessions",
+      "label": "助手会话",
+      "nav": "会话",
+      "meta": "一个工作台，十一个助手",
+      "desc": "每个助手会话都有什么——项目、模型、斜杠命令、附件、审批——以及各助手的差异。"
     },
     {
       "id": "gateway",
@@ -77,7 +77,7 @@ export const zhCN: UserGuide = {
     "steps": [
       {
         "title": "在电脑上运行安装脚本",
-        "body": "脚本会将单一二进制文件安装至 ~/.local/bin/muqun-gateway，完成初始配置，并在首次运行时自动打开配对界面。Gateway 自带终端，无需再安装其他任何东西。支持 macOS 与 Linux；暂不支持 Windows。",
+        "body": "脚本会将单一二进制文件安装至 ~/.local/bin/muqun-gateway，完成初始配置，并在首次运行时自动打开配对界面。Gateway 自带终端，无需再安装其他任何东西。Windows 上请改用 PowerShell 命令：它安装到 %LOCALAPPDATA%\\Programs\\muqun-gateway\\bin，并顺带注册登录服务，第 2 步已经完成；第 3 步的配对管理器需要你自己打开。",
         "commands": [
           {
             "code": "curl -fsSL https://muqun.dev/gateway.sh | sh",
@@ -97,7 +97,7 @@ export const zhCN: UserGuide = {
           {
             "code": "muqun-gateway service install",
             "label": "service",
-            "detail": "注册到当前用户的初始化系统（Linux 下为 systemd 用户单元，macOS 下为 LaunchAgent）。开机登录后自动启动，崩溃或重启后自动恢复。运行 muqun-gateway service uninstall 可注销服务并保留已配对设备。"
+            "detail": "注册到当前用户的初始化系统（Linux 下为 systemd 用户单元，macOS 下为 LaunchAgent，Windows 下为任务计划程序中的任务）。开机登录后自动启动，崩溃或重启后自动恢复。运行 muqun-gateway service uninstall 可注销服务并保留已配对设备。"
           }
         ],
         "note": "二选一，切勿同时使用：安装系统服务后，手动执行 stop 会被服务守护进程立即拉起。"
@@ -118,8 +118,8 @@ export const zhCN: UserGuide = {
       }
     ],
     "requirements": [
-      "macOS 或 Linux，必须是你拥有控制权的电脑。目前暂不支持 Windows。",
-      "无需安装其他任何东西：Gateway 自带终端，并让它一直运行。",
+      "macOS、Linux，或 64 位的 Windows 10 1809（Build 17763）及 Windows 11，必须是你拥有控制权的电脑。",
+      "无需安装其他任何东西：Gateway 自带终端，并让它一直运行。Windows 上的终端是 PowerShell，断开连接后即结束；常驻终端目前仅支持 macOS 和 Linux。",
       "两台设备处于同一个私有网络（例如连接同一个 Wi-Fi 或局域网）。",
       "无账号系统、无订阅收费，中间没有任何我们的中继节点。"
     ],
@@ -132,7 +132,7 @@ export const zhCN: UserGuide = {
   "agents": {
     "eyebrow": "muqun-gateway agent",
     "heading": "AI 助手。",
-    "lead": "终端是你敲命令的 shell。AI 助手会话则是和电脑上运行的编程助手——Antigravity、Claude Code、Codex、Cursor、DeepSeek Harness、FX、OpenCode、Pi、Qoder CLI 或 T3 Code——的一段对话，App 把它画成消息、工具卡片和提问，而不是一屏文字。两者走的是同一台 Gateway、同一次配对，区别只在于 Gateway 替你和谁说话。",
+    "lead": "终端是你敲命令的 shell。AI 助手会话则是和电脑上运行的编程助手——Antigravity、Claude Code、Codex、DeepSeek Harness、FX、GitHub Copilot CLI、Grok Build、OpenCode、Pi、Qoder CLI 或 T3 Code——的一段对话，App 把它画成消息、工具卡片和提问，而不是一屏文字。两者走的是同一台 Gateway、同一次配对，区别只在于 Gateway 替你和谁说话。",
     "versus": [
       {
         "term": "终端",
@@ -143,27 +143,62 @@ export const zhCN: UserGuide = {
         "detail": "Gateway 通过助手自己的 API 与它对话。每个会话属于一个助手，也总会回到这个助手。工作台——模式、模型、斜杠命令、技能、附件、撤销、压缩、后台任务——只显示这个助手支持的部分。"
       }
     ],
-    "supportedHeading": "4.0 支持的助手",
+    "supportedHeading": "十一个助手",
     "supported": [
+      {
+        "name": "Claude Code",
+        "id": "claude",
+        "detail": "默认启用。Gateway 通过 Anthropic 官方的 ACP 适配器 claude-agent-acp 运行你自己的 claude——优先用 PATH 上的，没有则首次用 npx 拉取——因此需要 Node.js 22 或更高版本。它沿用 claude 已有的登录，只在你打开会话时才启动。"
+      },
       {
         "name": "Codex",
         "id": "codex",
-        "detail": "Codex 默认启用。Gateway 会自动发现 PATH 上的 codex 并接入其常驻 daemon（必要时自动启动）；直接复用本机的 ~/.codex 凭据，支持原生的助手会话、工具卡片与差异展示。"
+        "detail": "默认启用。Gateway 会在 PATH 上找到 codex 并接入其常驻 daemon（必要时自动启动），Codex 沿用你已有的登录。之后你自己打开 Codex，看到的是同样的线程。需要 Codex 0.163 或更高版本。"
       },
       {
         "name": "OpenCode",
         "id": "opencode",
-        "detail": "OpenCode 无需设置。Gateway 会接管已经在运行的 OpenCode 服务，没有就自己启动一个；需要 OpenCode 2。工作台的所有功能它都支持。"
+        "detail": "默认启用，无需设置。Gateway 会接管已经在运行的 OpenCode 服务，没有就自己启动一个；需要 OpenCode 2。十一个助手里它的工作台最完整，撤销、工作树和后台 shell 都有。"
+      },
+      {
+        "name": "Antigravity",
+        "id": "antigravity",
+        "detail": "PATH 上有 agy 后默认启用。先在终端里运行一次 agy，用 Google 账号登录。每个会话各自运行一个 agy acp，闲置一小时后 Gateway 会将其释放。"
+      },
+      {
+        "name": "Grok Build",
+        "id": "grok",
+        "detail": "PATH 上有 grok 后默认启用。它取代了 Cursor CLI，在 config.json 里 cursor 仍可作为它的名字使用。用 grok login 登录一次即可；每个会话各自运行一个 grok agent。"
+      },
+      {
+        "name": "Pi",
+        "id": "pi",
+        "detail": "PATH 上有 pi 后默认启用。服务商与登录都由 Pi 自己管理。除非 pi.approvals 设为 never，它的 bash、edit 和 write 调用都会在 App 里等你批准。"
+      },
+      {
+        "name": "FX",
+        "id": "fx",
+        "detail": "PATH 上有 fx 后默认启用。在电脑上登录并配置 FX；每个会话各自运行一个 fx acp。"
+      },
+      {
+        "name": "Qoder CLI",
+        "id": "qoder",
+        "detail": "PATH 上有 qodercli 后默认启用。在电脑上登录 Qoder CLI。每个会话各自运行一个 qodercli --acp，与你打开的 Qoder 终端或 IDE 互不相干。"
+      },
+      {
+        "name": "GitHub Copilot CLI",
+        "id": "copilot",
+        "detail": "默认关闭，需在 config.json 中把 copilot.enabled 设为 true。之后 Gateway 会运行你自己的 copilot，沿用它自己的登录和已保存的权限，绝不替你登录，也不会改动 Copilot 的设置。"
       },
       {
         "name": "DeepSeek Harness",
         "id": "deepseek",
-        "detail": "DeepSeek Harness 默认关闭，需要你手动开启。先在电脑上启动 Harness，再让 Gateway 指向它。它的模式来自 Harness 自带的预设，在新建会话时选定；附件会以电脑上的文件路径交给它。"
+        "detail": "默认关闭，需手动开启。muqun-gateway agent setup deepseek 会找到正在运行的 Harness；开启后，若没有在运行的 Harness，Gateway 会自己启动一个。它的模式是新建会话时选定的预设；附件会以电脑上的文件交给它。"
       },
       {
         "name": "T3 Code",
         "id": "t3",
-        "detail": "T3 Code 在 Gateway 拿到凭据之前不会启用。Gateway 与 T3 配对一次，之后一直保存这份凭据。它支持附件、权限审批和撤销——T3 的撤销会整轮回滚，所以 App 会先确认再执行。"
+        "detail": "在 Gateway 拿到凭据之前不会启用。Gateway 与正在运行的 T3 Code 服务配对一次，之后一直保存这份凭据。它支持附件和权限审批；runtime_mode 决定它不经询问能做多少事。"
       }
     ],
     "cliHeading": "用命令行接入",
@@ -340,7 +375,7 @@ export const zhCN: UserGuide = {
         ]
       }
     ],
-    "modesNote": "Linux 下为 systemd 用户单元，macOS 下为 LaunchAgent。绝不使用 root 权限，绝不超出用户主目录。",
+    "modesNote": "Linux 下为 systemd 用户单元，macOS 下为 LaunchAgent，Windows 下为任务计划程序中的任务。绝不使用 root 或管理员权限，绝不超出用户主目录。",
     "autostartHeading": "OpenCode AI助手拉起机制",
     "autostartSteps": [
       "Gateway 首先检查是否存在已健康运行的 OpenCode 服务，读取其发布在 ~/.local/state/opencode/service.json 中的地址。",
@@ -472,59 +507,58 @@ export const zhCN: UserGuide = {
     },
     "note": "牧群始终只作为观察者：打开会话绝不会打乱你的窗口布局，关闭手机 App 也绝不会终止任何后台任务。"
   },
-  "opencode": {
-    "eyebrow": "opencode serve --service",
-    "heading": "OpenCode 自主AI助手。",
-    "lead": "专为 OpenCode 打造的专属界面，而非局促在终端里的简单字符交互：自由切换会话、以可视化卡片展示内联 Diff 的工具调用，AI助手的问题以交互式表单呈现，轻轻一点即可确认。",
+  "sessions": {
+    "eyebrow": "一个工作台 · 十一个助手",
+    "heading": "助手会话。",
+    "lead": "专为助手打造的界面，而非塞进终端里的简单字符交互：自由切换会话，工具调用以卡片呈现并内嵌真实 Diff，助手的提问以表单形式出现，轻轻一点即可回答。每个助手用的都是同一个工作台，助手不支持的控件直接不显示。",
     "noSignInBadge": "本地运行时 · 零账号依赖",
-    "noSignInHeading": "你的电脑直连模型服务商。",
-    "noSignIn": "全程无需注册登录。牧群不提供账号体系，也不要求你填写 API 密钥，因为与大模型通信的不是手机 App，而是你自己电脑上的 OpenCode。你在电脑上配置好 Provider、模型、AI助手与技能，Gateway 绝不会中转传递任何凭据数据。",
+    "noSignInHeading": "你的助手直连各自的服务商。",
+    "noSignIn": "全程无需注册登录。牧群不提供账号体系，也不要求你填写 API 密钥，因为与大模型通信的不是牧群，而是你自己电脑上的助手。每个助手沿用你已为它配置好的登录、Provider、模型与技能，Gateway 不会转手任何凭据。",
     "prerequisitesHeading": "使用前提",
     "prerequisites": [
-      "在运行 Gateway 的电脑上安装 OpenCode 2.x。",
-      "在 OpenCode 中至少配置好一个模型服务商。支持配置各类免费模型，模型选择器内置“仅免费”过滤筛选项。",
-      "OpenCode 服务正常运行。Gateway 默认会自动为你拉起该服务，也会自动挂载你手动启动的现有服务。",
-      "Gateway 版本足够新并支持 AI助手 界面。如果版本过旧，OpenCode 按钮会自动隐藏，终端功能完全不受影响。"
+      "运行 Gateway 的电脑上至少装有十一个助手中的一个，并按该助手的常规方式登录。",
+      "该助手已在 Gateway 中启用。多数默认启用；muqun-gateway agent 会列出每个助手的状态，没就绪的会写明下一步。",
+      "Gateway 版本足够新并支持助手会话。如果版本过旧，助手入口会自动隐藏，终端功能完全不受影响。"
     ],
     "entries": [
       {
-        "term": "会话与子AI助手",
-        "detail": "每个会话都是拥有独立上下文的对话，支持按项目或全局汇总展示。当一个任务衍生出子AI助手（Subagent）时，会以缩进卡片形式挂载在父会话下，复杂分工脉络依然一目了然。"
+        "term": "会话与子助手",
+        "detail": "每个会话都是拥有独立上下文的对话，支持按项目或全局汇总展示，并始终绑定它开始时的那个助手。助手若会启动子助手（Subagent），它们会以缩进形式挂在下面，分工出去的任务依然一目了然。"
       },
       {
         "term": "项目切换",
-        "detail": "随时切换AI助手的工作目录，或手动输入路径开辟新项目。选定项目会直接恢复其最近一次的会话，无需每次从头开新对话。"
+        "detail": "随时切换助手的工作目录，或手动输入路径开辟新项目。选定项目会直接恢复其最近一次的会话，无需每次从头开新对话。"
       },
       {
-        "term": "模型与AI助手身份",
-        "detail": "“选择模型”面板列出已配置服务商实际提供的可用模型列表，标明各模型上下文窗口大小，并在免费模型上标注 Free 角标。“选择AI助手”可在 Build、Plan、Explore 及电脑上配置的自定义 AI 助手间快速切换。"
+        "term": "模型与模式",
+        "detail": "“选择模型”面板列出助手实际提供的模型，助手有多个服务商时按服务商分组，每行标明上下文窗口大小。模式由助手自己定义——OpenCode 里是 Build 和 Plan，Claude Code 里是权限模式，Copilot 里是 Autopilot——只有具备模式的助手才会显示。"
       },
       {
         "term": "斜杠命令与技能（Skills）",
-        "detail": "在输入框中输入 / 即可呼出指令菜单。部分指令由手机端直接响应（/new、/models、/compact、/undo、/export），其余指令透传至电脑端执行。电脑端配置的技能也会一并显示在列表中，执行时会在会话记录中清晰标出。"
+        "detail": "在输入框中输入 / 即可呼出指令菜单。少数指令由 App 直接响应，例如 /new 和 /models；其余指令来自电脑上的助手，名称冲突时以电脑端为准。对会列出技能的助手，技能也会显示在同一列表中，执行时会在会话记录中清晰标出。"
       },
       {
         "term": "附件发送与文件引用",
-        "detail": "支持发送照片、相册图片或任意文件。图片在发送时会自动重新编码，抹除 EXIF 等隐私元数据。在输入框输入 @ 可直接模糊搜索并引用项目中的文件，省去手工描述的繁琐。"
+        "detail": "支持发送照片、相册图片或任意文件。图片在发送时会自动重新编码，抹除 EXIF。助手无法直接接收文件时，会拿到电脑上的一份文件。在输入框输入 @ 可直接引用项目中的文件，省去手工描述的繁琐。"
       },
       {
         "term": "权限确认与问题回答",
-        "detail": "当AI助手需要执行命令、修改文件或读取项目外的文件时，会弹出确认卡片展示路径与细节，提供“允许”、“始终允许”与“拒绝”三个选项——与系统通知按钮文字完全一致，在锁屏界面即可直接审批。AI助手提问时会呈现为小表单供你填写。也支持开启“自动批准所有操作”以供近距观察，但极具破坏性的危险命令即便在此模式下依然会被强行拦截。"
+        "detail": "当助手需要执行命令、修改文件或读取项目外的文件时，会弹出确认卡片展示路径与细节，提供“允许”、“始终允许”与“拒绝”三个选项——与系统通知按钮文字完全一致，在锁屏界面即可直接审批。助手提问时会呈现为小表单供你填写。“自动批准”使用各个助手自己的开关，适合你在一旁盯着的时候。"
       },
       {
-        "term": "后台任务与排队执行",
-        "detail": "耗时较长的工具调用可以一键脱离至后台运行，在顶部托盘中实时观察进度。当当前回合正在运行时，你新输入的内容可选择立即插入引导，或是在本轮结束后排队执行；排队中的消息在发送前支持随时撤回。"
+        "term": "引导与排队",
+        "detail": "当前回合正在运行时，你新输入的内容可选择立即插入引导，或是在本轮结束后排队执行（取决于助手是否支持）；排队中的消息在发送前支持随时撤回。在 OpenCode 中，耗时较长的工具调用还可以脱离至后台，在顶部托盘中观察。"
       },
       {
         "term": "上下文占用与自动压缩",
-        "detail": "上下文抽屉实时展示当前模型上下文窗口使用百分比、本次会话消耗的 Token 数量以及预估费用。当对话过长时会自动执行历史压缩，并在时间线中明确标记压缩发生的节点与是否为自动触发。"
+        "detail": "上下文抽屉展示当前模型上下文窗口的使用情况，以及本次会话消耗的 Token 数量。支持压缩的助手在对话过长时会对历史做摘要，并在时间线中明确标记压缩发生的节点与是否为自动触发。"
       },
       {
-        "term": "版本回滚（Undo）",
-        "detail": "输入 /undo 可将项目文件状态瞬时回滚到你上一条消息发出之前；输入 /redo 可取消尚未定稿的回滚。故意设计为显式命令而非单触按钮，杜绝意外误操作。"
+        "term": "撤销（Undo）",
+        "detail": "在 OpenCode 中，输入 /undo 可将项目瞬时回滚到你上一条消息发出之前；输入 /redo 可取消尚未定稿的回滚。故意设计为显式命令而非按钮。其他助手暂不支持撤销。"
       }
     ],
-    "note": "所有工具调用均以卡片呈现：文件修改卡片内嵌标准 Unified Diff 代码差异对比，与 Changes 审查视图保持完全一致。"
+        "note": "所有工具调用均以卡片呈现：文件修改卡片内嵌标准 Unified Diff 代码差异对比，与 Changes 审查视图保持完全一致。"
   },
   "themes": {
     "eyebrow": "muqun.dev/themes",

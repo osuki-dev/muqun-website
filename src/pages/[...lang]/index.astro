@@ -1,6 +1,9 @@
 ---
 import FilmPanel from "@/components/FilmPanel.astro";
 import {
+  desktopFilmLength,
+  desktopFilmPoster,
+  desktopFilmSrc,
   introVideoSrc,
   introVideoPoster,
   introVideoPortraitSrc,
@@ -39,7 +42,6 @@ const agents = agentsHome[locale];
 const supportedAgents = [
   "Claude Code",
   "Codex",
-  "Cursor",
   "OpenCode",
   "Antigravity",
   "DeepSeek Harness",
@@ -47,6 +49,8 @@ const supportedAgents = [
   "FX",
   "Qoder CLI",
   "Pi",
+  "Grok Build",
+  "GitHub Copilot CLI",
 ];
 const desk = desktopCopy[locale];
 const session = sessionHome[locale];
@@ -87,30 +91,26 @@ const agentFeature = featureCopy[locale].agents;
           </a>
           <a href="#app">App ↓</a>
         </div>
-        <p class="scene-platforms">macOS · Linux · iOS · Android</p>
+        <p class="scene-platforms">macOS · Linux · Windows · iOS · Android</p>
         <a class="scene-scroll" href="#workspace">
           {world.explore} ↓
         </a>
       </div>
-      <figure class="scene-fallback">
-        <DesktopShot name="session" alt={desk.features[0][0]} eager />
-      </figure>
+      <div class="scene-fallback">
+        <FilmPanel
+          src={desktopFilmSrc}
+          poster={desktopFilmPoster}
+          alt={desk.features[0][0]}
+          playLabel={copy.hero.videoPlayLabel}
+          length={desktopFilmLength}
+        />
+      </div>
     </section>
     <section class="scene-chapter scene-app" id="app" data-scene>
       <div class="scene-copy">
         <p class="scene-eyebrow">01 / MUQUN APP</p>
         <h2>{agents.heading}</h2>
         <p>{desk.set.app}</p>
-        <button
-          class="scene-video-control"
-          data-app-video-play
-          aria-pressed="false"
-        >
-          <span data-video-glyph aria-hidden="true">
-            ▷
-          </span>
-          Muqun App · 0:20
-        </button>
         <div class="scene-actions">
           {appStoreAvailable && (
             <a class="scene-primary" href={appStoreUrl}>

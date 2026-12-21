@@ -2,11 +2,11 @@ import type { UserGuide } from './types';
 
 export const ja: UserGuide = {
   "metaTitle": "牧群 ユーザーガイドとリファレンス",
-  "metaDescription": "Gateway のインストール、スマートフォンとのペアリング、ワークスペース管理、端末キーバー、コーディングエージェント（Antigravity、Claude Code、Codex、Cursor、DeepSeek Harness、FX、OpenCode、Pi、Qoder CLI、T3 Code）、テーマ、接続トラブルシューティングの完全ガイド。",
+  "metaDescription": "Gateway のインストール、スマートフォンとのペアリング、ワークスペース管理、端末キーバー、コーディングエージェント（Antigravity、Claude Code、Codex、DeepSeek Harness、FX、GitHub Copilot CLI、Grok Build、OpenCode、Pi、Qoder CLI、T3 Code）、テーマ、接続トラブルシューティングの完全ガイド。",
   "hero": {
     "badge": "ユーザーガイド · リファレンスマニュアル",
     "heading": "手のひらから、いつでもマシンへ。",
-    "lead": "牧群は、スマートフォン、タブレット、牧群 Desktop をご自身のコンピューターへ直接接続します。Gateway のインストールと設定、ターミナルの使い方、コーディングエージェント（Antigravity、Claude Code、Codex、Cursor、DeepSeek Harness、FX、OpenCode、Pi、Qoder CLI、T3 Code）の設定と操作、テーマの追加、接続トラブルの診断手順を解説します。",
+    "lead": "牧群は、スマートフォン、タブレット、牧群 Desktop をご自身のコンピューターへ直接接続します。Gateway のインストールと設定、ターミナルの使い方、コーディングエージェント（Antigravity、Claude Code、Codex、DeepSeek Harness、FX、GitHub Copilot CLI、Grok Build、OpenCode、Pi、Qoder CLI、T3 Code）の設定と操作、テーマの追加、接続トラブルの診断手順を解説します。",
     "startCta": "使ってみる ↓",
     "diagnosticsCta": "トラブル診断 ↓",
     "issueCta": "問題を報告"
@@ -31,15 +31,15 @@ export const ja: UserGuide = {
       "id": "agents",
       "label": "エージェント",
       "nav": "エージェント",
-      "meta": "antigravity · claude code · codex · cursor · deepseek · fx · opencode · pi · qoder cli · t3",
+      "meta": "antigravity · claude code · codex · copilot · deepseek · fx · grok build · opencode · pi · qoder cli · t3",
       "desc": "エージェントのセッションとターミナルの違い、対応しているエージェント、ホストでの設定方法。"
     },
     {
-      "id": "opencode",
-      "label": "OpenCode エージェント",
-      "nav": "opencode",
-      "meta": "自律エージェント",
-      "desc": "ローカル Agent サービス、モデル選択、インライン Diff ツール呼び出し、権限承認。"
+      "id": "sessions",
+      "label": "エージェントセッション",
+      "nav": "セッション",
+      "meta": "ひとつのワークベンチ、11 のエージェント",
+      "desc": "すべてのエージェントセッションにある機能——プロジェクト、モデル、スラッシュコマンド、添付、承認——と、エージェントごとの違い。"
     },
     {
       "id": "gateway",
@@ -77,7 +77,7 @@ export const ja: UserGuide = {
     "steps": [
       {
         "title": "コンピューターでインストーラーを実行する",
-        "body": "バイナリを ~/.local/bin/muqun-gateway に配置して自動設定し、初回実行時にペアリング画面を開きます。Gateway はターミナルを内蔵しているため、ほかにインストールするものはありません。macOS および Linux に対応（Windows は現在未対応です）。",
+        "body": "バイナリを ~/.local/bin/muqun-gateway に配置して自動設定し、初回実行時にペアリング画面を開きます。Gateway はターミナルを内蔵しているため、ほかにインストールするものはありません。Windows では代わりに PowerShell のコマンドを実行します。%LOCALAPPDATA%\\Programs\\muqun-gateway\\bin にインストールされ、ログインサービスも登録されるので、手順 2 は完了済みです。手順 3 のペアリング管理は自分で開いてください。",
         "commands": [
           {
             "code": "curl -fsSL https://muqun.dev/gateway.sh | sh",
@@ -97,7 +97,7 @@ export const ja: UserGuide = {
           {
             "code": "muqun-gateway service install",
             "label": "service",
-            "detail": "ユーザーの初期化システム（Linux は systemd ユーザーユニット、macOS は LaunchAgent）に登録します。ログイン時に自動起動し、クラッシュや再起動後も自動で復旧します。muqun-gateway service uninstall でペアリングを維持したまま登録を解除できます。"
+            "detail": "ユーザーの初期化システム（Linux は systemd ユーザーユニット、macOS は LaunchAgent、Windows はタスク スケジューラのタスク）に登録します。ログイン時に自動起動し、クラッシュや再起動後も自動で復旧します。muqun-gateway service uninstall でペアリングを維持したまま登録を解除できます。"
           }
         ],
         "note": "どちらか一方のみを選択してください。サービスをインストールしている場合、手動で stop しても監視プロセスによって直ちに再起動されます。"
@@ -118,8 +118,8 @@ export const ja: UserGuide = {
       }
     ],
     "requirements": [
-      "自身が所有・管理する macOS または Linux マシン（Windows は現在未対応）。",
-      "ほかにインストールするものはありません。Gateway がターミナルを内蔵し、動かし続けます。",
+      "自身が所有・管理する macOS、Linux、または 64 ビット版の Windows 10 1809（Build 17763）か Windows 11 のマシン。",
+      "ほかにインストールするものはありません。Gateway がターミナルを内蔵し、動かし続けます。Windows のターミナルは PowerShell で、接続を切ると終了します。ターミナルの保持は現時点では macOS と Linux のみです。",
       "両方のデバイスが同じプライベートネットワーク上にあること。Tailscale の利用を推奨します（Tailscale Serve を使用し、Funnel は使用しないでください）。",
       "アカウント作成不要、サブスクリプションなし、外部リレーサーバー不使用。"
     ],
@@ -132,7 +132,7 @@ export const ja: UserGuide = {
   "agents": {
     "eyebrow": "muqun-gateway agent",
     "heading": "エージェント。",
-    "lead": "ターミナルは入力するためのシェルです。エージェントのセッションは、あなたのコンピューターで動くコーディングエージェント——Antigravity、Claude Code、Antigravity、Claude Code、Codex、Cursor、DeepSeek Harness、FX、OpenCode、Pi、Qoder CLI CursorFXPiQoder CLI T3 Code——との会話で、アプリはそれを文字の画面ではなく、メッセージ、ツールカード、質問として描きます。どちらも同じ Gateway、同じペアリングを通ります。違うのは、Gateway があなたの代わりに話す相手です。",
+    "lead": "ターミナルは入力するためのシェルです。エージェントのセッションは、あなたのコンピューターで動くコーディングエージェント——Antigravity、Claude Code、Codex、DeepSeek Harness、FX、GitHub Copilot CLI、Grok Build、OpenCode、Pi、Qoder CLI、T3 Code——との会話で、アプリはそれを文字の画面ではなく、メッセージ、ツールカード、質問として描きます。どちらも同じ Gateway、同じペアリングを通ります。違うのは、Gateway があなたの代わりに話す相手です。",
     "versus": [
       {
         "term": "ターミナル",
@@ -143,27 +143,62 @@ export const ja: UserGuide = {
         "detail": "Gateway がエージェント自身の API で話す相手です。各セッションはひとつのエージェントに属し、必ずそこへ戻ります。ワークベンチ——モード、モデル、スラッシュコマンド、スキル、添付、取り消し、コンパクション、バックグラウンド実行——は、そのエージェントが対応するものだけを表示します。"
       }
     ],
-    "supportedHeading": "4.0 が対応するエージェント",
+    "supportedHeading": "11 のエージェント",
     "supported": [
+      {
+        "name": "Claude Code",
+        "id": "claude",
+        "detail": "デフォルトで有効です。Gateway は Anthropic 公式の ACP アダプター claude-agent-acp を通じて、あなた自身の claude を実行します。PATH 上のものを使い、なければ初回に npx で取得するため、Node.js 22 以降が必要です。claude にすでにあるログインを引き継ぎ、セッションを開いたときだけ起動します。"
+      },
       {
         "name": "Codex",
         "id": "codex",
-        "detail": "Codex はデフォルトで有効です。Gateway は PATH 上の codex を自動検出し、その常駐 daemon に接続します（必要に応じて自動起動）。~/.codex のローカル認証を引き継ぎ、ネイティブなエージェントセッションとツール連携に対応します。"
+        "detail": "デフォルトで有効です。Gateway は PATH 上の codex を見つけてその常駐 daemon に接続し（必要に応じて自動起動）、Codex は既存のログインをそのまま使います。あとで Codex を自分で開いても同じスレッドが見えます。Codex 0.163 以降が必要です。"
       },
       {
         "name": "OpenCode",
         "id": "opencode",
-        "detail": "OpenCode は設定不要です。Gateway はすでに動いている OpenCode サービスを引き継ぎ、なければ自分で起動します。OpenCode 2 が必要です。ワークベンチのすべてに対応しています。"
+        "detail": "デフォルトで有効で、設定は不要です。Gateway はすでに動いている OpenCode サービスを引き継ぎ、なければ自分で起動します。OpenCode 2 が必要です。11 のエージェントの中で最も充実したワークベンチで、取り消し、ワークツリー、バックグラウンドシェルにも対応します。"
+      },
+      {
+        "name": "Antigravity",
+        "id": "antigravity",
+        "detail": "PATH に agy があればデフォルトで有効です。ターミナルで一度 agy を実行し、Google アカウントでサインインします。セッションごとに専用の agy acp が動き、Gateway は 1 時間アイドルが続くと解放します。"
+      },
+      {
+        "name": "Grok Build",
+        "id": "grok",
+        "detail": "PATH に grok があればデフォルトで有効です。Cursor CLI の後継で、config.json では cursor という名前も引き続き使えます。grok login で一度サインインします。セッションごとに専用の grok agent が動きます。"
+      },
+      {
+        "name": "Pi",
+        "id": "pi",
+        "detail": "PATH に pi があればデフォルトで有効です。プロバイダーとサインインは Pi 自身のものです。pi.approvals が never でない限り、bash、edit、write の呼び出しはアプリ上であなたの承認を待ちます。"
+      },
+      {
+        "name": "FX",
+        "id": "fx",
+        "detail": "PATH に fx があればデフォルトで有効です。FX のサインインと設定はホストで行います。セッションごとに専用の fx acp が動きます。"
+      },
+      {
+        "name": "Qoder CLI",
+        "id": "qoder",
+        "detail": "PATH に qodercli があればデフォルトで有効です。Qoder CLI へのサインインはホストで行います。セッションごとに専用の qodercli --acp が動き、開いている Qoder のターミナルや IDE とは別です。"
+      },
+      {
+        "name": "GitHub Copilot CLI",
+        "id": "copilot",
+        "detail": "config.json で copilot.enabled を true にするまでオフです。有効にすると Gateway はあなた自身の copilot を、そのサインインと保存済みの権限のまま実行します。サインインや Copilot の設定変更を代行することはありません。"
       },
       {
         "name": "DeepSeek Harness",
         "id": "deepseek",
-        "detail": "DeepSeek Harness は有効にするまでオフです。ホストで Harness を起動し、Gateway にその場所を教えます。モードは Harness 自身のプリセットで、セッション作成時に選びます。添付はホスト上のファイルとして渡されます。"
+        "detail": "有効にするまでオフです。muqun-gateway agent setup deepseek が動作中の Harness を見つけます。有効にしたあと Harness が動いていなければ、Gateway が自分で起動します。モードはセッション作成時に選ぶプリセットで、添付はホスト上のファイルとして渡されます。"
       },
       {
         "name": "T3 Code",
         "id": "t3",
-        "detail": "T3 Code は Gateway が資格情報を持つまでオフです。Gateway は T3 と一度ペアリングし、その資格情報を保持します。添付、承認、取り消しに対応——T3 の取り消しはターン単位で巻き戻すため、アプリは実行前に確認します。"
+        "detail": "Gateway が資格情報を持つまでオフです。Gateway は動作中の T3 Code サーバーと一度ペアリングし、その資格情報を保持します。添付と承認に対応し、runtime_mode で確認なしにどこまで実行できるかを決めます。"
       }
     ],
     "cliHeading": "コマンドラインで設定する",
@@ -340,7 +375,7 @@ export const ja: UserGuide = {
         ]
       }
     ],
-    "modesNote": "Linux では systemd ユーザーユニット、macOS では LaunchAgent を利用します。root 権限は一切不要で、ホームディレクトリ外には一切配置されません。",
+    "modesNote": "Linux では systemd ユーザーユニット、macOS では LaunchAgent、Windows ではタスク スケジューラのタスクを利用します。root 権限や管理者権限は一切不要で、ホームディレクトリ外には一切配置されません。",
     "autostartHeading": "OpenCode の自動起動ロジック",
     "autostartSteps": [
       "すでに健全に稼働している OpenCode サービスが存在するか ~/.local/state/opencode/service.json を確認します。",
@@ -472,59 +507,58 @@ export const ja: UserGuide = {
     },
     "note": "牧群は常に安全なオブザーバーとして振る舞います。セッションを開いてもウィンドウレイアウトは崩れず、アプリを閉じてもバックグラウンドの処理が止まることはありません。"
   },
-  "opencode": {
-    "eyebrow": "opencode serve --service",
-    "heading": "OpenCode 自律エージェント。",
-    "lead": "端末の中に無理やり押し込めたエージェントではなく、OpenCode のために設計された専用インターフェースです。複数セッションの切り替え、Diff を直接確認できるツール呼び出しカード、タップで回答できる対話フォームを提供します。",
+  "sessions": {
+    "eyebrow": "ひとつのワークベンチ · 11 のエージェント",
+    "heading": "エージェントセッション。",
+    "lead": "端末にエージェントを押し込めたものではなく、エージェントのために設計された画面です。複数セッションの切り替え、実際の Diff を含むツール呼び出しカード、タップで回答できるエージェントからの質問を提供します。どのエージェントにも同じワークベンチが使われ、エージェントが対応していない操作は表示されません。",
     "noSignInBadge": "ローカル実行 · アカウント不要",
-    "noSignInHeading": "コンピューターがモデル提供元と直接通信します。",
-    "noSignIn": "ログインは一切不要です。牧群アプリはアカウントも API キーも要求しません。なぜなら、モデルプロバイダーと対話するのはアプリではなく、あなた自身のマシン上で動く OpenCode だからです。Gateway は資格情報に一切関与しません。",
+    "noSignInHeading": "エージェントは、それぞれのプロバイダーと直接通信します。",
+    "noSignIn": "ログインは一切不要です。牧群アプリはアカウントも API キーも要求しません。モデルプロバイダーと対話するのは牧群ではなく、あなたのコンピューター上のエージェントだからです。各エージェントは、あなたが設定済みのログイン、プロバイダー、モデル、スキルをそのまま使い、Gateway は資格情報に一切関与しません。",
     "prerequisitesHeading": "動作要件",
     "prerequisites": [
-      "Gateway と同じマシンに OpenCode 2.xがインストールされていること。",
-      "OpenCode 内で少なくとも 1 つのモデルプロバイダーが設定されていること（無料モデルのみの絞り込みにも対応）。",
-      "OpenCode サービスが稼働していること（Gateway が自動起動するか、手動起動したプロセスに自動アタッチします）。",
-      "エージェント画面に対応した Gateway バージョンであること（古い場合はボタンが非表示になり、端末機能のみが動作します）。"
+      "11 のエージェントのうち少なくとも 1 つが Gateway と同じマシンにあり、そのエージェント本来の方法でサインイン済みであること。",
+      "そのエージェントが Gateway で有効になっていること。多くはデフォルトで有効です。muqun-gateway agent で各エージェントの状態を確認でき、準備ができていないものには次の手順が表示されます。",
+      "エージェントセッションに対応した Gateway バージョンであること（古い場合はエージェントのタイルが表示されず、端末機能のみが動作します）。"
     ],
     "entries": [
       {
         "term": "セッションとサブエージェント",
-        "detail": "セッションごとに独立したコンテキストを保持します。サブエージェントが生成された場合は親セッションの下にインデントされてぶら下がり、並列タスクの進行状況を整理して把握できます。"
+        "detail": "セッションごとに独立したコンテキストを保持し、プロジェクト別または全体で一覧表示され、開始したエージェントに常に紐づきます。エージェントがサブエージェントを起動する場合は親セッションの下にインデントされてぶら下がり、分岐したタスクも一つのまとまりとして把握できます。"
       },
       {
         "term": "プロジェクトの切り替え",
         "detail": "エージェントの作業ディレクトリを切り替えるか、新しいパスを指定します。プロジェクトを選ぶと、毎回新しく作り直すのではなく直前のセッションが自動で再開されます。"
       },
       {
-        "term": "モデルとエージェントの選択",
-        "detail": "プロバイダーごとに利用可能なモデルがコンテキスト長とともに一覧表示されます。無料モデルには Free バッジが付きます。エージェントは Build、Plan、Explore やカスタムエージェントから選べます。"
+        "term": "モデルとモード",
+        "detail": "エージェントが実際に提供するモデルが一覧表示され、プロバイダーが複数ある場合はプロバイダーごとにまとめられ、各行にコンテキスト長が付きます。モードはエージェント固有のもので、OpenCode の Build と Plan、Claude Code の権限モード、Copilot の Autopilot などがあり、モードを持つエージェントでのみ表示されます。"
       },
       {
         "term": "スラッシュコマンドとスキル",
-        "detail": "入力欄に / と入力するとコマンド一覧が表示されます。/new、/models、/compact、/undo、/export などはアプリが即座に応答し、その他のコマンドやスキルはホスト側の OpenCode で実行されます。"
+        "detail": "入力欄に / と入力するとコマンド一覧が表示されます。/new や /models など一部はアプリが即座に応答し、その他はホスト側のエージェントが処理します。名前が衝突した場合はホスト側が優先されます。スキルを一覧できるエージェントでは、スキルも同じ一覧に表示され、実行時にはトランスクリプトに明記されます。"
       },
       {
         "term": "添付ファイルと @ メンション",
-        "detail": "写真やファイルをエージェントに直接送信できます。画像は送信時に再エンコードされ、EXIF などのメタデータは自動削除されます。@ を入力するとプロジェクト内のファイルを補完選択できます。"
+        "detail": "写真やファイルをエージェントに直接送信できます。画像は送信時に再エンコードされ、EXIF などのメタデータは自動削除されます。ファイルを直接受け取れないエージェントには、ホスト上のファイルとして渡されます。@ を入力するとプロジェクト内のファイルを補完選択できます。"
       },
       {
         "term": "権限リクエストと確認",
-        "detail": "エージェントがコマンドを実行したり、ファイルを変更したり、プロジェクト外を読み込もうとすると承認カードが表示されます。「許可」「常に許可」「拒否」から選択でき、ロック画面の通知からも直接ワンタップで応答できます。"
+        "detail": "エージェントがコマンドを実行したり、ファイルを変更したり、プロジェクト外を読み込もうとすると承認カードが表示されます。「許可」「常に許可」「拒否」から選択でき、ロック画面の通知からも直接ワンタップで応答できます。エージェントからの質問は小さなフォームで届きます。自動承認は各エージェント自身のスイッチを使い、画面を見ているときのためのものです。"
       },
       {
-        "term": "バックグラウンド実行とキューイング",
-        "detail": "時間のかかるツール呼び出しはバックグラウンドに切り離してトレイから進行を見守ることができます。実行中に新しい指示を入力した場合、即座に介入するか、完了後にキューとして順番に実行するかを選択できます。"
+        "term": "割り込みとキューイング",
+        "detail": "実行中に新しい指示を入力した場合、対応するエージェントでは即座に割り込むか、完了後にキューとして順番に実行するかを選択でき、キュー中のメッセージは送信前に取り戻せます。OpenCode では、時間のかかるツール呼び出しをバックグラウンドに切り離してトレイから見守ることもできます。"
       },
       {
         "term": "コンテキスト消費と自動要約",
-        "detail": "モデルのコンテキストウィンドウの消費率、消費トークン数、推定コストをリアルタイムで確認できます。履歴が長くなると自動要約（コンパクション）が行われ、タイムライン上に明記されます。"
+        "detail": "モデルのコンテキストウィンドウの消費率と、このセッションで消費したトークン数を確認できます。コンパクションに対応するエージェントでは、履歴が長くなると要約が行われ、実行された位置と自動かどうかがタイムライン上に明記されます。"
       },
       {
         "term": "アンドゥ機能（Undo）",
-        "detail": "/undo と入力すると、直前のメッセージ送信前の状態にプロジェクトをロールバックできます。/redo で取り消しも可能です。誤操作を防ぐため、ボタンではなくあえてコマンドとして設計されています。"
+        "detail": "OpenCode では、/undo と入力すると直前のメッセージ送信前の状態にプロジェクトをロールバックでき、/redo で確定していないロールバックを取り消せます。誤操作を防ぐため、ボタンではなくあえてコマンドとして設計されています。ほかのエージェントにはまだ取り消しがありません。"
       }
     ],
-    "note": "ツール呼び出しはカードとして届きます。ファイルの変更は Changes ビューと同様、インラインの Unified Diff で確認できます。"
+        "note": "ツール呼び出しはカードとして届きます。ファイルの変更は Changes ビューと同様、インラインの Unified Diff で確認できます。"
   },
   "themes": {
     "eyebrow": "muqun.dev/themes",

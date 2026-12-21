@@ -3,7 +3,7 @@ import type { MuqunCopy } from './types';
 export const copy: MuqunCopy = {
   "meta": {
     "title": "Muqun — ผู้ช่วย AI อยู่กับคุณทุกที่",
-    "description": "Muqun Desktop สำหรับ Linux และ macOS และแอป Muqun สำหรับมือถือและแท็บเล็ต รวมผู้ช่วยเขียนโค้ดบนคอมพิวเตอร์ของคุณไว้ที่เดียว ผ่าน Gateway ที่คุณรันเอง เทอร์มินัลคงอยู่ อนุมัติได้ทุกที่ ไม่มีบัญชี ไม่มีตัวกลาง"
+    "description": "Muqun Desktop สำหรับ macOS, Linux และ Windows และแอป Muqun สำหรับมือถือและแท็บเล็ต รวมผู้ช่วยเขียนโค้ดบนคอมพิวเตอร์ของคุณไว้ที่เดียว ผ่าน Gateway ที่คุณรันเอง เทอร์มินัลคงอยู่ อนุมัติได้ทุกที่ ไม่มีบัญชี ไม่มีตัวกลาง"
   },
   "hero": {
     "copiedLabel": "คัดลอกแล้ว",
