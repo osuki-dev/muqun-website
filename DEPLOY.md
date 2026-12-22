@@ -28,6 +28,11 @@ content. Verify both ordinary curl and `Accept: text/html` requests, and run
 the pipe with `sh -s -- --help` from an empty temporary directory. Preparing
 this route does not deploy it or publish Desktop release assets.
 
+`/desktop.ps1` is the Windows twin, served the same way from
+`src/installers/install-desktop.ps1` (the Gateway repository's root
+`install-desktop.ps1`, copied verbatim). Its guard is the `#!/usr/bin/env pwsh`
+first line, so a fallback page never reaches `iex`.
+
 ## Cloudflare Workers Builds
 
 Connect the repository and set **one** build variable, under
@@ -180,6 +185,9 @@ The entry point is `worker/index.ts`.
   The installer on `main` serves both channels: it installs stable by default,
   and `sh -s -- --channel preview` installs preview. `?channel=preview` is
   accepted for older links and goes to the same file.
+- **`/gateway.ps1`** — the same one-hop 302, to `install.ps1` on GitHub, for
+  `powershell -c "irm https://muqun.dev/gateway.ps1 | iex"`.
+- **`/desktop.sh` and `/desktop.ps1`** — the bundled Desktop installers, above.
 - **Security headers** on every response, including the static assets. HSTS
   and `nosniff` are not optional on a domain that serves a shell installer.
 
@@ -206,10 +214,10 @@ version check for 60 seconds.
 Tags take the form `desktop-vX.Y.Z` or `desktop-vX.Y.Z-preview.N`. A tagged
 manifest describes its channel, version, tag and assets. Each asset records
 its filename, byte size and SHA-256. Downloads use the same URL prefix as the
-manifest. The four allowed filenames are the Linux x86_64 tarball
+manifest. The six allowed filenames are the Linux x86_64 tarball
 `muqun-desktop-linux-x86_64.tar.gz`, the macOS arm64
-`muqun-desktop-{version}-macos-arm64.zip`, and their respective `.sha256`
-files. Tagged objects are immutable, and GET and HEAD support ETag
+`muqun-desktop-{version}-macos-arm64.zip`, the Windows x86_64
+`muqun-desktop-windows-x86_64.zip`, and their respective `.sha256` files. Tagged objects are immutable, and GET and HEAD support ETag
 revalidation. Release CI must finish uploading and verifying these objects
 before advancing the corresponding channel.
 
@@ -218,8 +226,9 @@ Gateway follows the same layout under `/api/releases/gateway/` and the
 The Gateway installer also reads `/api/releases/gateway/{channel}/version`
 for the plain-text version with a trailing newline (404 when unpublished).
 Gateway downloads are named `muqun-gateway-{target}` and
-`muqun-gateway-{target}.sha256`. The four supported targets are x86_64
-or aarch64 on apple-darwin or unknown-linux-musl.
+`muqun-gateway-{target}.sha256`. The supported targets are x86_64
+or aarch64 on apple-darwin or unknown-linux-musl, plus Windows x86_64 as
+`muqun-gateway-x86_64-pc-windows-msvc.exe`.
 
 The POSIX Desktop installer reads `/api/releases/desktop/{channel}/version`
 and the versioned `{archive}.metadata` route. The latter reads the same

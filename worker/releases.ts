@@ -1,11 +1,14 @@
 /** Public read-only views of the two product prefixes in the shared release bucket. */
 type Product = 'desktop' | 'gateway';
-const gatewayBinary = /^muqun-gateway-(?:aarch64|x86_64)-(?:apple-darwin|unknown-linux-musl)$/;
+const gatewayBinary =
+  /^muqun-gateway-(?:(?:aarch64|x86_64)-(?:apple-darwin|unknown-linux-musl)|x86_64-pc-windows-msvc\.exe)$/;
 
 function archiveContentType(product: Product, version: string, archive: string): string | null {
   if (product === 'gateway') return gatewayBinary.test(archive) ? 'application/octet-stream' : null;
   if (archive === 'muqun-desktop-linux-x86_64.tar.gz') return 'application/gzip';
-  if (archive === `muqun-desktop-${version}-macos-arm64.zip`) return 'application/zip';
+  if (archive === `muqun-desktop-${version}-macos-arm64.zip` || archive === 'muqun-desktop-windows-x86_64.zip') {
+    return 'application/zip';
+  }
   return null;
 }
 

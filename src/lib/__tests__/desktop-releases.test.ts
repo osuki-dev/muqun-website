@@ -52,6 +52,7 @@ test('installer can resolve the channel, pinned manifest, archive and matching c
     [`desktop/releases/${tag}/${archive}`]: payload,
     [`desktop/releases/${tag}/${archive}.sha256`]: sidecar,
     [`desktop/releases/${tag}/secrets.json`]: 'hidden',
+    [`desktop/releases/${tag}/muqun-desktop-windows-x86_64.zip`]: 'windows',
   });
   const latest = await (await request('preview')).json() as typeof channel;
   expect(await (await request('preview/version')).text()).toBe(channel.version + '\n');
@@ -68,6 +69,7 @@ test('installer can resolve the channel, pinned manifest, archive and matching c
   expect(await head.text()).toBe('');
   expect((await request(url, { headers: { 'If-None-Match': head.headers.get('ETag')! } })).status).toBe(304);
   expect((await request(`${tag}/secrets.json`)).status).toBe(404);
+  expect((await request(`${tag}/muqun-desktop-windows-x86_64.zip`)).headers.get('Content-Type')).toBe('application/zip');
   expect((await request(`${tag}/muqun-desktop-1.3.0-macos-arm64.zip`)).status).toBe(404);
 });
 
@@ -97,6 +99,7 @@ test('Gateway channels resolve independently and expose only Gateway release obj
     [`gateway/releases/v${version}/${archive}`]: 'binary',
     [`gateway/releases/v${version}/${archive}.sha256`]: 'checksum',
     [`gateway/releases/v${version}/muqun-desktop-linux-x86_64.tar.gz`]: 'wrong product',
+    [`gateway/releases/v${version}/muqun-gateway-x86_64-pc-windows-msvc.exe.sha256`]: 'windows checksum',
   }, 'https://muqun.dev/api/releases/gateway/');
   expect((await gateway('stable/version')).status).toBe(404);
   expect(await (await gateway('preview/version')).text()).toBe(version + '\n');
@@ -107,4 +110,18 @@ test('Gateway channels resolve independently and expose only Gateway release obj
   expect(await binary.text()).toBe('binary');
   expect(await (await gateway(`v${version}/${archive}.sha256`)).text()).toBe('checksum');
   expect((await gateway(`v${version}/muqun-desktop-linux-x86_64.tar.gz`)).status).toBe(404);
+  expect(await (await gateway(`v${version}/muqun-gateway-x86_64-pc-windows-msvc.exe.sha256`)).text()).toBe('windows checksum');
+});
+
+test('Windows installer routes: Gateway redirects to its script, Desktop never pipes an HTML fallback into iex', async () => {
+  const serve = (assetBody: string) => (path: string) => worker.fetch(new Request('https://muqun.dev' + path),
+    { ASSETS: { fetch: async () => new Response(assetBody) } } as unknown as Parameters<typeof worker.fetch>[1],
+    {} as ExecutionContext);
+  const gateway = await serve('')('/gateway.ps1');
+  expect(gateway.status).toBe(302);
+  expect(gateway.headers.get('Location')).toBe('https://raw.githubusercontent.com/osuki-dev/muqun-desktop/main/install.ps1');
+  const script = '#!/usr/bin/env pwsh\nWrite-Output ok\n';
+  expect(await (await serve(script)('/desktop.ps1')).text()).toBe(script);
+  expect((await serve('<!doctype html>')('/desktop.ps1')).status).toBe(503);
+  expect((await serve(script)('/desktop.sh')).status).toBe(503);
 });

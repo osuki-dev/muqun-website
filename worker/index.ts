@@ -11,7 +11,7 @@ import {
   type PageQuery,
 } from './themes-catalogue';
 import { serveRelease } from './releases';
-import { desktopInstallerResponse } from '../src/lib/desktop-installer';
+import { desktopInstallerResponse, desktopInstallerShebang, type DesktopInstallerPath } from '../src/lib/desktop-installer';
 
 interface Env {
   ASSETS: Fetcher;
@@ -20,7 +20,8 @@ interface Env {
 }
 
 /**
- * Where `curl -fsSL https://muqun.dev/gateway.sh | sh` actually goes.
+ * Where `curl -fsSL https://muqun.dev/gateway.sh | sh` actually goes, and the
+ * Windows `irm https://muqun.dev/gateway.ps1 | iex` beside it.
  *
  * This is the canonical published address. `osuki.dev/muqun/gateway.sh` stays
  * alive for the Play listing and for anyone who already has it, and it keeps
@@ -31,8 +32,10 @@ interface Env {
  * middle of a pipeline that ends in `sh` means the reader is trusting a second
  * domain they never typed. One hop, one place to audit, either way in.
  */
-const GATEWAY_INSTALL_SCRIPT =
-  'https://raw.githubusercontent.com/osuki-dev/muqun-desktop/main/install.sh';
+const GATEWAY_INSTALL_SCRIPTS: Record<string, string> = {
+  '/gateway.sh': 'https://raw.githubusercontent.com/osuki-dev/muqun-desktop/main/install.sh',
+  '/gateway.ps1': 'https://raw.githubusercontent.com/osuki-dev/muqun-desktop/main/install.ps1',
+};
 
 /**
  * Sent on every response, including the assets.
@@ -313,23 +316,24 @@ export default {
       }
     }
 
-    if (url.pathname === '/gateway.sh') {
+    if (Object.hasOwn(GATEWAY_INSTALL_SCRIPTS, url.pathname)) {
       return new Response(null, {
         status: 302,
         headers: {
-          Location: GATEWAY_INSTALL_SCRIPT,
+          Location: GATEWAY_INSTALL_SCRIPTS[url.pathname],
           ...SECURITY_HEADERS,
         },
       });
     }
 
-    if (url.pathname === '/desktop.sh') {
+    if (Object.hasOwn(desktopInstallerShebang, url.pathname)) {
+      const path = url.pathname as DesktopInstallerPath;
       let script: string | null = null;
       if (request.method === 'GET' || request.method === 'HEAD') {
-        const asset = await env.ASSETS.fetch(new Request(new URL('/desktop.sh', url), { method: 'GET' }));
+        const asset = await env.ASSETS.fetch(new Request(new URL(path, url), { method: 'GET' }));
         if (asset.status === 200) script = await asset.text();
       }
-      const response = desktopInstallerResponse(request, script);
+      const response = desktopInstallerResponse(request, path, script);
       const headers = new Headers(response.headers);
       for (const [name, value] of Object.entries(SECURITY_HEADERS)) headers.set(name, value);
       return new Response(response.body, { status: response.status, headers });
