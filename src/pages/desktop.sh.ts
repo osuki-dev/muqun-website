@@ -4,6 +4,6 @@ import { desktopInstallerResponse } from "../lib/desktop-installer";
 
 /** Emits the reviewed installer into dist/ and serves the same bytes in dev. */
 export const GET: APIRoute = ({ request }) =>
-  desktopInstallerResponse(request, script);
+  desktopInstallerResponse(request, "/desktop.sh", script);
 export const HEAD = GET;
 export const ALL = GET;
