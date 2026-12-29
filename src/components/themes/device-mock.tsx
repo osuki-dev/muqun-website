@@ -395,14 +395,29 @@ function HomeActionImage({ paint, slot, size, maxWidth, children }: {
   return <img src={art.url} alt="" style={{ ...bounds, objectFit: 'contain', opacity: art.image.opacity ?? 1 }} onError={() => setFailed(art.url)} />;
 }
 
-function HomePreviewBots({ paint }: { paint: Paint }) {
+function HomePreviewBots({ paint, editorial = false }: { paint: Paint; editorial?: boolean }) {
   const { colors } = paint;
+  const viewport = useRef<HTMLDivElement>(null);
+  const [columns, setColumns] = useState(4);
+  useEffect(() => {
+    const element = viewport.current;
+    if (!editorial || !element) return;
+    const measure = () => {
+      const label = element.querySelector('.dm-current__bot-label');
+      const fontScale = label ? Math.max(1, parseFloat(getComputedStyle(label).fontSize) / 11) : 1;
+      setColumns(Math.max(1, Math.floor(element.clientWidth / (64 * fontScale))));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [editorial]);
   return <div className="dm-current__bots">
-    <div className="dm-current__bot-viewport" tabIndex={0}><div className="dm-current__bot-track">
-      {PREVIEW_BOTS.map((name, index) => <div className="dm-current__bot" key={name}>
+    <div className="dm-current__bot-viewport" ref={viewport} tabIndex={0}><div className="dm-current__bot-track">
+      {PREVIEW_BOTS.map((name, index) => <div className="dm-current__bot" key={name} style={editorial ? { flexBasis: `${100 / columns}%` } : undefined}>
         <span className="dm-current__avatar"><img src={`/theme-preview/bots/${name.toLowerCase()}.webp`} alt="" />
           {index === 0 ? <i className="dm-current__selected" style={{ background: colors.primary, color: colors.onPrimary, borderColor: colors.background }}>✓</i> : null}
-        </span><span style={{ color: index === 0 ? colors.primary : colors.text }}>{name}</span>
+        </span><span className="dm-current__bot-label" style={{ color: index === 0 ? colors.primary : colors.text }}>{name}</span>
       </div>)}
     </div></div>
     <span className="dm-current__manage">
@@ -447,7 +462,7 @@ function CurrentHomeContent({ paint, top, bottom, editorial = false }: { paint: 
       {identity.name ? <div className="dm-current__scope-row" style={editorial ? { borderColor: colors.primary } : undefined}>{scope}{editorial ? <span className="dm-current__tool"><Glyph paint={paint} name="home.terminal" size={22} color={colors.text} fallback={ICON.squareTerminal} /></span> : null}</div> : null}
     </header>
     <div className="dm-current__scroll" tabIndex={0} style={{ paddingBottom: bottom + 24 }}>
-      {editorial ? <><HomePreviewBots paint={paint} />{focus}</> : <div className="dm-current__cockpit"><HomePreviewBots paint={paint} />{focus}</div>}
+      {editorial ? <><HomePreviewBots paint={paint} editorial />{focus}</> : <div className="dm-current__cockpit"><HomePreviewBots paint={paint} />{focus}</div>}
       <section className="dm-current__recent">
         <div className="dm-current__recent-heading"><i style={{ background: colors.primary }} /><h3>Recent sessions</h3>
           <span><HomeActionImage paint={paint} slot="home.session-create.artwork" size={40} maxWidth={124}>

@@ -3422,7 +3422,7 @@
 .dm-current--editorial .dm-current__bots { display: flex; width: 100%; align-items: flex-start; margin-block: 14px 22px; gap: 12px; }
 .dm-current--editorial .dm-current__bot-viewport { flex: 1; height: auto; min-width: 0; overflow-x: auto; overflow-y: hidden; }
 .dm-current--editorial .dm-current__bot-track { flex-direction: row; gap: 0; }
-.dm-current--editorial .dm-current__bot { flex: 0 0 33.333333%; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; line-height: 20px; font-weight: 400; padding-inline: 3px; gap: 5px; }
+.dm-current--editorial .dm-current__bot { flex: 0 0 25%; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; line-height: 20px; font-weight: 400; padding-inline: 4px; gap: 5px; }
 .dm-current--editorial .dm-current__avatar { width: 56px; height: 56px; }
 .dm-current--editorial .dm-current__manage { width: 56px; height: 64px; }
 .dm-current--editorial .dm-current__focus { padding: 0 0 20px; }
@@ -3472,3 +3472,6 @@
 .dm-current__focus h2, .dm-current__session-copy, .dm-current__editorial-row > div, .dm-current__project h4, .dm-current__recent-heading h3 {
   text-shadow: 0 0 2px var(--dm-art-bg);
 }
+
+.dm-current--editorial .dm-current__manage { flex-shrink: 0; }
+.dm-current--editorial .dm-current__bot-label { max-width: 100%; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

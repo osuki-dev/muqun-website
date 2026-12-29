@@ -296,7 +296,8 @@ Explicitly hidden or missing Home artwork stays absent.
 
 Phone Classic and Editorial use the current App shell, cockpit and session-row
 metrics. Classic shows a vertical three-Bot viewport and a numbered session
-flow. Editorial uses a horizontal three-Bot viewport, serif typography and
+flow. Editorial fits horizontal Bot cells to the measured viewport (64px minimum
+per cell at normal text size), with a fixed management action, serif typography and
 project groups with thin rules. Both render an initial twenty fictional
 sessions; the content and Bot list can scroll independently, while the artwork
 stays fixed. Text crossing artwork uses a small background-colored halo, not
