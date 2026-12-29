@@ -87,9 +87,11 @@ test('versioned URLs keep the selected release while flat package and preview li
   const described = describeEntry(archived, 'https://muqun.dev');
   expect(described.url).toBe(themePackageUrl(archived));
   expect(described.previewUrl).toBe(themePreviewUrl(archived));
-  const flat = { ...archived, package: 'dist/voyage.muqun-theme', preview: 'dist/previews/voyage.webp' };
+  const flat = { ...archived, history: undefined, package: 'dist/voyage.muqun-theme', preview: 'dist/previews/voyage.webp' };
   expect(themePackageUrl(flat)).toBe('https://muqun.dev/api/themes/voyage.muqun-theme');
   expect(themePreviewUrl(flat)).toBe('https://muqun.dev/api/themes/previews/voyage.webp');
+  expect(themePackageUrl({ ...flat, history: archived.history })).toBe(themePackageUrl(archived));
+  expect(describeEntry({ ...flat, history: archived.history }, 'https://muqun.dev').url).toBe(themePackageUrl(archived));
   expect(packagePath({ ...archived, package: release('2.0.0').package })).toBeUndefined();
   expect(previewPath({ ...archived, preview: release('2.0.0').preview })).toBeUndefined();
 });
@@ -174,4 +176,22 @@ test('unsupported archive objects and encoded traversal never reach the bucket',
     expect((await api.request(path)).status).toBe(404);
   }
   expect(api.reads).toEqual([]);
+});
+
+
+test('mutable package aliases bypass previously cached versions and revalidate against R2', async () => {
+  const api = serve({ 'dist/voyage.muqun-theme': 'current release' });
+  let cacheReads = 0;
+  let cacheWrites = 0;
+  Object.defineProperty(globalThis, 'caches', { configurable: true, value: { default: {
+    match: async () => { cacheReads++; return new Response('stale release'); },
+    put: async () => { cacheWrites++; },
+  } } });
+  const response = await api.request('voyage.muqun-theme');
+  expect(await response.text()).toBe('current release');
+  expect(response.headers.get('Cache-Control')).toBe('no-cache');
+  expect(cacheReads).toBe(0);
+  expect(cacheWrites).toBe(0);
+  expect(api.reads).toEqual(['dist/voyage.muqun-theme']);
+  expect((await api.request('voyage.muqun-theme', { headers: { 'If-None-Match': '"test"' } })).status).toBe(304);
 });

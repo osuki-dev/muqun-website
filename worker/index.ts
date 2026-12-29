@@ -165,6 +165,7 @@ function objectKind(key: string): ObjectKind {
 function cacheControlFor(kind: ObjectKind, key?: string): string {
   if (kind !== 'index' && key?.startsWith('dist/versions/'))
     return 'public, max-age=31536000, s-maxage=31536000, immutable';
+  if (kind === 'package') return 'no-cache';
   const maxAge = kind === 'index' ? INDEX_MAX_AGE : PACKAGE_MAX_AGE;
   return `public, max-age=${maxAge}, s-maxage=${maxAge}${kind === 'index' ? ', must-revalidate' : ''}`;
 }
@@ -180,7 +181,8 @@ async function cachedObject(request: Request, env: Env, ctx: ExecutionContext, k
   // The Workers edge cache. Astro's DOM typings are in scope for this file
   // too, and their CacheStorage has no `default`, so name the shape here.
   const cache = (caches as CacheStorage & { default: Cache }).default;
-  const cached = await cache.match(cacheKey);
+  const mutablePackage = kind === 'package' && !key.startsWith('dist/versions/');
+  const cached = mutablePackage ? undefined : await cache.match(cacheKey);
   if (cached) return cached;
 
   const object = await env.THEMES.get(key);
@@ -204,7 +206,7 @@ async function cachedObject(request: Request, env: Env, ctx: ExecutionContext, k
     headers.set('Content-Disposition', `attachment; filename="${download}"`);
   }
   const response = new Response(object.body, { status: 200, headers });
-  ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  if (!mutablePackage) ctx.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
 }
 

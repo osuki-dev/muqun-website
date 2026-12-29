@@ -274,3 +274,11 @@ per history document. A history row must identify its containing theme and
 its exact versioned package and cover paths; conflicting version rows are
 rejected. The version selector switches package-derived previews and downloads
 together. Downloaded filenames include the theme id and chosen version.
+
+Current package aliases bypass the Worker's edge cache and return `no-cache`,
+so requests revalidate against the current R2 object. A catalogue entry with a
+valid history reference downloads its immutable id/version package directly,
+including gallery card downloads before the history selector loads. Browsers
+that cached an old flat URL before this policy was deployed can retain it until
+that response's previous cache lifetime expires; immutable version URLs avoid
+that transition window.

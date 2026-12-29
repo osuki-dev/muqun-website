@@ -33,6 +33,7 @@ import {
   newestThemeFirst,
   newestVersionFirst,
   packagePath,
+  packageDownloadPath,
   previewPath,
   publicObjectPath,
   THEME_ID,
@@ -101,7 +102,7 @@ function objectUrl(path: string): string {
 }
 
 export function themePackageUrl(entry: ThemeIndexEntry): string {
-  const path = packagePath(entry);
+  const path = packageDownloadPath(entry);
   if (!path) throw new ThemeSourceError('Invalid theme package path');
   return objectUrl(path);
 }
@@ -112,7 +113,7 @@ export function themePreviewUrl(entry: ThemeIndexEntry): string | undefined {
 }
 
 export function themePackageIdentity(entry: ThemeIndexEntry): string {
-  return JSON.stringify([entry.id, entry.version, entry.package, entry.sha256 ?? '']);
+  return JSON.stringify([entry.id, entry.version, packageDownloadPath(entry), entry.sha256 ?? '']);
 }
 
 /** The theme's authored source in the repository (on `main`), for the "source" link. */
