@@ -1,3 +1,4 @@
+import { catalogueObjectKey } from '../src/lib/theme-catalogue-contract';
 /** Static site, installer routes and read-only APIs for the shared R2 bucket. */
 import {
   THEME_ID,
@@ -11,7 +12,11 @@ import {
   type PageQuery,
 } from './themes-catalogue';
 import { serveRelease } from './releases';
-import { desktopInstallerResponse, desktopInstallerShebang, type DesktopInstallerPath } from '../src/lib/desktop-installer';
+import {
+  desktopInstallerResponse,
+  desktopInstallerShebang,
+  type DesktopInstallerPath,
+} from '../src/lib/desktop-installer';
 
 interface Env {
   ASSETS: Fetcher;
@@ -91,8 +96,6 @@ const THEME_DETAIL = /^((?:\/[a-z]{2}(?:-[A-Z]{2})?)?\/themes)\/([a-z][a-z0-9-]*
  * `index.json`, a package or a preview by its public name; `dist/…` is the
  * bucket key and answers as well. A bare id is not a key -- see `themeRoute`.
  */
-const THEME_KEY =
-  /^(index\.json|(?:dist\/)?[a-z][a-z0-9-]*\.muqun-theme|(?:dist\/)?previews\/[a-z][a-z0-9-]*\.(?:webp|png|jpe?g))$/;
 const INDEX_MAX_AGE = 60;
 const PACKAGE_MAX_AGE = 3600;
 
@@ -118,19 +121,16 @@ function apiHeaders(extra: Record<string, string> = {}): Headers {
 function apiError(status: number, error: string): Response {
   return new Response(JSON.stringify({ error }), {
     status,
-    headers: apiHeaders({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }),
+    headers: apiHeaders({
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+    }),
   });
 }
 
 /** The bucket key a path names, or null when it names no object this API serves. */
 function themeKey(pathname: string): string | null {
-  const rest = pathname.slice(THEMES_API.length);
-  if (rest === '') return 'index.json';
-  if (!THEME_KEY.test(rest)) return null;
-  // The public URLs are /api/themes/<id>.muqun-theme and
-  // /api/themes/previews/<id>.<ext>; the bucket keeps the repository's
-  // layout under dist/, which also still answers.
-  return rest === 'index.json' || rest.startsWith('dist/') ? rest : `dist/${rest}`;
+  return catalogueObjectKey(pathname.slice(THEMES_API.length));
 }
 
 type ThemeRoute =
@@ -154,7 +154,7 @@ function themeRoute(url: URL): ThemeRoute | null {
 type ObjectKind = 'index' | 'package' | 'preview';
 
 function objectKind(key: string): ObjectKind {
-  return key === 'index.json' ? 'index' : key.startsWith('dist/previews/') ? 'preview' : 'package';
+  return key.endsWith('.json') ? 'index' : /\.(?:webp|png|jpe?g)$/.test(key) ? 'preview' : 'package';
 }
 
 /**
@@ -162,7 +162,9 @@ function objectKind(key: string): ObjectKind {
  * client. Kept separate so the zone's Browser Cache TTL cannot stretch the
  * edge's idea of fresh. Everything derived from the index shares its policy.
  */
-function cacheControlFor(kind: ObjectKind): string {
+function cacheControlFor(kind: ObjectKind, key?: string): string {
+  if (kind !== 'index' && key?.startsWith('dist/versions/'))
+    return 'public, max-age=31536000, s-maxage=31536000, immutable';
   const maxAge = kind === 'index' ? INDEX_MAX_AGE : PACKAGE_MAX_AGE;
   return `public, max-age=${maxAge}, s-maxage=${maxAge}${kind === 'index' ? ', must-revalidate' : ''}`;
 }
@@ -188,7 +190,7 @@ async function cachedObject(request: Request, env: Env, ctx: ExecutionContext, k
     ETag: object.httpEtag,
     'Last-Modified': object.uploaded.toUTCString(),
     'Content-Length': String(object.size),
-    'Cache-Control': cacheControlFor(kind),
+    'Cache-Control': cacheControlFor(kind, key),
     'Content-Type':
       kind === 'index'
         ? 'application/json; charset=utf-8'
@@ -196,7 +198,11 @@ async function cachedObject(request: Request, env: Env, ctx: ExecutionContext, k
           ? (PREVIEW_TYPES[file.slice(file.lastIndexOf('.') + 1)] ?? 'application/octet-stream')
           : 'application/zip',
   });
-  if (kind === 'package') headers.set('Content-Disposition', `attachment; filename="${file}"`);
+  if (kind === 'package') {
+    const parts = key.split('/');
+    const download = key.startsWith('dist/versions/') ? `${parts[2]}-${parts[3]}.muqun-theme` : file;
+    headers.set('Content-Disposition', `attachment; filename="${download}"`);
+  }
   const response = new Response(object.body, { status: 200, headers });
   ctx.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
@@ -225,10 +231,14 @@ async function serveObject(request: Request, env: Env, ctx: ExecutionContext, ke
   if (!response) {
     return apiError(
       404,
-      kind === 'index' ? 'no catalogue has been published yet' : kind === 'preview' ? 'no such preview' : 'no such theme',
+      kind === 'index'
+        ? 'no catalogue has been published yet'
+        : kind === 'preview'
+          ? 'no such preview'
+          : 'no such theme',
     );
   }
-  return finish(request, new Headers(response.headers), response.body, cacheControlFor(kind));
+  return finish(request, new Headers(response.headers), response.body, cacheControlFor(kind, key));
 }
 
 /**
@@ -264,7 +274,9 @@ function derivedEtag(indexEtag: string | null, suffix: string): string | null {
 }
 
 function serveJson(request: Request, body: unknown, etag: string | null): Response {
-  const headers = apiHeaders({ 'Content-Type': 'application/json; charset=utf-8' });
+  const headers = apiHeaders({
+    'Content-Type': 'application/json; charset=utf-8',
+  });
   if (etag) headers.set('ETag', etag);
   return finish(request, headers, JSON.stringify(body), cacheControlFor('index'));
 }

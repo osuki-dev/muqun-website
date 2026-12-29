@@ -1,11 +1,13 @@
 /**
  * Where the gallery's data comes from. The one file to change if it moves.
  *
- * Three fetches, all from the browser and all from the same base URL:
+ * Catalogue fetches all use the same trusted base URL:
  *
  *   <base>index.json                 the list, written by `muqun-theme build`
  *   <base>dist/<id>.muqun-theme      one package, read by `theme-package.ts`
  *   <base>dist/previews/<id>.<ext>   a theme's cover, when the index names one
+ *   <base>dist/versions/<id>/index.json   immutable release references
+ *   <base>dist/versions/<id>/<version>/…  pinned package and cover
  *
  * In production `<base>` is this site's own `/api/themes/`: the Worker in
  * `worker/index.ts` serves an R2 bucket that the themes repository's CI
@@ -25,6 +27,16 @@
  * ────────────────────────────────────────────────────────────────────────────
  */
 import { themesApiBase, themesSourceBase } from './muqun-links';
+import {
+  archiveDirectory,
+  historyPath,
+  newestThemeFirst,
+  newestVersionFirst,
+  packagePath,
+  previewPath,
+  publicObjectPath,
+  THEME_ID,
+} from './theme-catalogue-contract';
 
 declare const __MUQUN_THEMES_DEV_BASE__: string | null;
 
@@ -35,13 +47,16 @@ export interface ThemeIndexEntry {
   id: string;
   name: string;
   version: string;
+  updatedAt?: string;
+  publishedAt?: string;
+  history?: string;
   author?: string;
   license?: string;
   source?: string;
   description?: string;
   tags?: string[];
   minAppVersion?: string;
-  /** Repository-relative, `dist/<id>.muqun-theme`. */
+  /** Repository-relative flat package or immutable versioned package. */
   package: string;
   /**
    * The theme's cover: the image the manifest names as its `preview` asset,
@@ -54,7 +69,7 @@ export interface ThemeIndexEntry {
    * *inside* the pack. This one is an address: either the repository-relative
    * `dist/previews/<id>.<webp|png|jpg>` that `muqun-theme build` writes, or
    * that same file as an absolute `https` URL on the catalogue's own base.
-   * Both are read; see `previewFile`.
+   * Both are read; immutable `dist/versions/<id>/<version>/preview.<ext>` covers are also supported.
    */
   preview?: string;
   bytes: number;
@@ -77,59 +92,27 @@ export class ThemeSourceError extends Error {
   }
 }
 
-/**
- * The only path shape a package may have. Checked before a URL is built from
- * it: the index is data from a repository anyone can send a pull request to,
- * and a row that named `../something` must not become a request for it.
- */
-const PACKAGE_PATH = /^dist\/[a-z][a-z0-9-]*\.muqun-theme$/;
-/**
- * Same rule for a preview, in the spellings a preview is published under:
- * the repository-relative path `muqun-theme build` writes, and the absolute
- * URL on this API's own base that the app's contract describes. The capture
- * is the file name the API serves it under, and it is all that is kept --
- * every address below is rebuilt from it against `base`, so a row naming
- * another host cannot turn into a request for that host.
- */
-const PREVIEW_PATH = /^(?:dist\/)?previews\/([a-z][a-z0-9-]*\.(?:webp|png|jpe?g))$/;
-const PREVIEW_URL_PATH = /^\/api\/themes\/(?:dist\/)?previews\/([a-z][a-z0-9-]*\.(?:webp|png|jpe?g))$/;
-/** A bound on the field before anything parses it, the same one the app applies. */
-const MAX_PREVIEW_LENGTH = 2048;
-
-/** The public file name a row's `preview` points at, or nothing. */
-function previewFile(preview: string | undefined): string | undefined {
-  if (typeof preview !== 'string' || preview.length > MAX_PREVIEW_LENGTH) return undefined;
-  let absolute: URL | null = null;
-  try {
-    absolute = new URL(preview);
-  } catch {
-    // Parsing failed because there is no scheme, which is what a
-    // repository-relative path looks like. Read it as one.
-  }
-  if (!absolute) return PREVIEW_PATH.exec(preview)?.[1];
-  return absolute.protocol === 'https:' ? PREVIEW_URL_PATH.exec(absolute.pathname)?.[1] : undefined;
-}
-
 export function themeIndexUrl(): string {
   return `${base}index.json`;
 }
 
-export function themePackageUrl(entry: ThemeIndexEntry): string {
-  // The API serves a package by its public name, without the repository's
-  // dist/ prefix; a dev source (fixture or raw host) keeps the repository
-  // layout, so there the `package` path is the URL.
-  return __MUQUN_THEMES_DEV_BASE__ ? `${base}${entry.package}` : `${base}${entry.id}.muqun-theme`;
+function objectUrl(path: string): string {
+  return `${base}${__MUQUN_THEMES_DEV_BASE__ ? path : publicObjectPath(path)}`;
 }
 
-/**
- * The preview image the index names for a theme, or nothing. Same two forms
- * as the package: `<base>previews/<file>` from the API, the repository's
- * `dist/previews/<file>` from a dev source.
- */
+export function themePackageUrl(entry: ThemeIndexEntry): string {
+  const path = packagePath(entry);
+  if (!path) throw new ThemeSourceError('Invalid theme package path');
+  return objectUrl(path);
+}
+
 export function themePreviewUrl(entry: ThemeIndexEntry): string | undefined {
-  const file = previewFile(entry.preview);
-  if (!file) return undefined;
-  return __MUQUN_THEMES_DEV_BASE__ ? `${base}dist/previews/${file}` : `${base}previews/${file}`;
+  const path = previewPath(entry);
+  return path ? objectUrl(path) : undefined;
+}
+
+export function themePackageIdentity(entry: ThemeIndexEntry): string {
+  return JSON.stringify([entry.id, entry.version, entry.package, entry.sha256 ?? '']);
 }
 
 /** The theme's authored source in the repository (on `main`), for the "source" link. */
@@ -142,20 +125,21 @@ function isEntry(value: unknown): value is ThemeIndexEntry {
   const row = value as Record<string, unknown>;
   return (
     typeof row.id === 'string' &&
-    /^[a-z][a-z0-9-]*$/.test(row.id) &&
+    THEME_ID.test(row.id) &&
     typeof row.name === 'string' &&
     typeof row.version === 'string' &&
     typeof row.package === 'string' &&
-    PACKAGE_PATH.test(row.package) &&
-    row.package === `dist/${row.id}.muqun-theme` &&
-    typeof row.bytes === 'number'
+    packagePath(row as unknown as ThemeIndexEntry) !== undefined &&
+    typeof row.bytes === 'number' &&
+    Number.isSafeInteger(row.bytes) &&
+    row.bytes > 0
   );
 }
 
 export async function loadThemeIndex(signal?: AbortSignal): Promise<ThemeIndexEntry[]> {
   const response = await fetch(themeIndexUrl(), { signal, cache: 'no-cache' });
   if (!response.ok) throw new ThemeSourceError(`index.json: HTTP ${response.status}`, response.status);
-  const data: unknown = await response.json();
+  const data: unknown = await readBoundedJson(response);
   if (
     typeof data !== 'object' ||
     data === null ||
@@ -168,22 +152,95 @@ export async function loadThemeIndex(signal?: AbortSignal): Promise<ThemeIndexEn
   // not take the gallery down with it. A `preview` that names no file this
   // API would serve is dropped from its row the same way -- the card then
   // draws the theme from its package, as it would for a theme with none.
-  // Sorted by id, as the CLI writes them.
+  // New and updated releases lead the gallery, with stable ordering for legacy rows.
   return (data as ThemeIndex).themes
     .filter(isEntry)
     .map((entry) => {
-      if (entry.preview === undefined || previewFile(entry.preview) !== undefined) return entry;
+      if (entry.preview === undefined || previewPath(entry) !== undefined) return entry;
       const { preview: _preview, ...rest } = entry;
       return rest;
     })
-    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    .sort(newestThemeFirst);
 }
 
-export async function loadThemePackageBytes(
-  entry: ThemeIndexEntry,
-  signal?: AbortSignal,
-): Promise<Uint8Array> {
+export async function loadThemePackageBytes(entry: ThemeIndexEntry, signal?: AbortSignal): Promise<Uint8Array> {
   const response = await fetch(themePackageUrl(entry), { signal });
   if (!response.ok) throw new ThemeSourceError(`${entry.package}: HTTP ${response.status}`, response.status);
   return new Uint8Array(await response.arrayBuffer());
+}
+
+/** Read even chunked responses within a byte budget before parsing JSON. */
+export async function readBoundedJson(response: Response, limit = 1024 * 1024): Promise<unknown> {
+  const length = response.headers.get('Content-Length');
+  if (length !== null && Number(length) > limit) {
+    await response.body?.cancel();
+    throw new ThemeSourceError('Theme index exceeds the size limit');
+  }
+  const reader = response.body?.getReader();
+  if (!reader) throw new ThemeSourceError('Theme index is empty');
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > limit) throw new ThemeSourceError('Theme index exceeds the size limit');
+      chunks.push(value);
+    }
+  } catch (error) {
+    await reader.cancel().catch(() => {});
+    throw error;
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+}
+
+export function parseThemeHistory(data: unknown, entry: ThemeIndexEntry): ThemeIndexEntry[] {
+  if (typeof data !== 'object' || data === null) throw new ThemeSourceError('Invalid theme history');
+  const index = data as ThemeIndex;
+  if (index.format !== 'muqun-themes-index' || !Array.isArray(index.themes) || index.themes.length > 512) {
+    throw new ThemeSourceError('Invalid theme history');
+  }
+  const versions = new Set<string>();
+  const rows = index.themes.map((row) => {
+    if (
+      !isEntry(row) ||
+      row.id !== entry.id ||
+      !archiveDirectory(row) ||
+      row.package !== `${archiveDirectory(row)}/theme.muqun-theme` ||
+      versions.has(row.version)
+    ) {
+      throw new ThemeSourceError('Theme history has an invalid or repeated release');
+    }
+    if (row.preview !== undefined && !previewPath(row)?.startsWith(`${archiveDirectory(row)}/preview.`)) {
+      throw new ThemeSourceError('Theme history has an invalid preview');
+    }
+    versions.add(row.version);
+    return row;
+  });
+  return rows.sort(newestVersionFirst);
+}
+
+export async function loadThemeHistory(entry: ThemeIndexEntry, signal?: AbortSignal): Promise<ThemeIndexEntry[]> {
+  if (!entry.history) return [entry];
+  const path = historyPath(entry);
+  if (!path) throw new ThemeSourceError('Invalid theme history path');
+  // Redirects cannot turn a catalogue reference into an external request.
+  const response = await fetch(objectUrl(path), {
+    signal,
+    cache: 'no-cache',
+    redirect: 'error',
+  });
+  if (!response.ok) throw new ThemeSourceError(`Theme history: HTTP ${response.status}`, response.status);
+  const rows = parseThemeHistory(await readBoundedJson(response), entry);
+  // A newly published latest index may reach a cache before its history index.
+  return rows.some((row) => row.version === entry.version) ? rows : [entry, ...rows];
 }

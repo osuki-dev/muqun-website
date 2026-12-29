@@ -3338,3 +3338,24 @@
   isolation: isolate;
   overflow: hidden;
 }
+
+.themes-version-select {
+  max-width: 100%;
+  padding: 0.35rem 1.8rem 0.35rem 0.6rem;
+  color: inherit;
+  background: var(--mq-card);
+  border: 1px solid currentColor;
+  border-radius: 0.4rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.themes-version-select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.themes-version-select:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

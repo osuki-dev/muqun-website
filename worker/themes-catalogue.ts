@@ -10,6 +10,8 @@
  * the browser, so the three agree on what "matches" means.
  */
 
+import { newestThemeFirst, packagePath, previewPath, publicObjectPath } from '../src/lib/theme-catalogue-contract';
+
 /** The only shape an id has; a request segment that fails it is not a lookup. */
 export const THEME_ID = /^[a-z][a-z0-9-]*$/;
 
@@ -89,11 +91,15 @@ export function parsePageQuery(params: URLSearchParams): PageQuery | { error: st
   if (page === undefined) return { error: 'page must be a positive integer' };
   const perPage = positiveInteger(params.get('per_page'), DEFAULT_PER_PAGE);
   if (perPage === undefined) return { error: 'per_page must be a positive integer' };
-  return { page, perPage: Math.min(perPage, MAX_PER_PAGE), q: (params.get('q') ?? '').trim() };
+  return {
+    page,
+    perPage: Math.min(perPage, MAX_PER_PAGE),
+    q: (params.get('q') ?? '').trim(),
+  };
 }
 
 /**
- * The rows of a parsed `index.json`, sorted by id. A row without a usable id
+ * The rows of a parsed `index.json`, sorted by most recent update. A row without a usable id
  * is dropped rather than fatal: it could not be addressed anyway, and one bad
  * row should not take the catalogue down. Not an index at all is `null`.
  */
@@ -104,9 +110,12 @@ export function indexRows(data: unknown): IndexEntry[] | null {
   return (index.themes as unknown[])
     .filter(
       (row): row is IndexEntry =>
-        typeof row === 'object' && row !== null && typeof (row as IndexEntry).id === 'string' && THEME_ID.test((row as IndexEntry).id),
+        typeof row === 'object' &&
+        row !== null &&
+        typeof (row as IndexEntry).id === 'string' &&
+        THEME_ID.test((row as IndexEntry).id),
     )
-    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    .sort(newestThemeFirst);
 }
 
 const haystack = (entry: IndexEntry): string =>
@@ -136,11 +145,12 @@ export function previewFile(entry: IndexEntry): string | undefined {
  * actually serve.
  */
 export function describeEntry(entry: IndexEntry, origin: string): DescribedEntry {
-  const file = previewFile(entry);
+  const cover = previewPath(entry);
+  const file = packagePath(entry) ?? `dist/${entry.id}.muqun-theme`;
   return {
     ...entry,
-    url: `${origin}/api/themes/${entry.id}.muqun-theme`,
-    ...(file ? { previewUrl: `${origin}/api/themes/previews/${file}` } : {}),
+    url: `${origin}/api/themes/${publicObjectPath(file)}`,
+    ...(cover ? { previewUrl: `${origin}/api/themes/${publicObjectPath(cover)}` } : {}),
   };
 }
 
