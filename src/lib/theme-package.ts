@@ -1,3 +1,4 @@
+import { HOME_ACTION_SLOTS, readHomeComposition, readHomeActionSizes, type HomeComposition, type HomeActionSizes } from './theme-home-contract';
 /**
  * Reading a `.muqun-theme` in the browser.
  *
@@ -121,6 +122,7 @@ export type HomeArtwork = {
  * those are shown in the slot list but drawn nowhere.
  */
 export const THEME_SLOTS = [
+  ...HOME_ACTION_SLOTS,
   'shell.wallpaper',
   'home.wallpaper',
   'home.artwork',
@@ -148,6 +150,8 @@ export interface ThemeManifest {
   description?: string;
   tags?: string[];
   preview?: string;
+  homeComposition?: HomeComposition;
+  homeActionSizes?: HomeActionSizes;
   homePresentation?: {
     header: 'standard' | 'cover';
     toolbarBackground?: boolean;
@@ -466,6 +470,8 @@ export function parseThemeManifest(text: string): ThemeManifest {
     tags,
     preview: optionalText('preview'),
     effects: readEffects(input.effects),
+    homeComposition: readHomeComposition(input.homeComposition),
+    homeActionSizes: readHomeActionSizes(input.homeActionSizes),
     variants: {
       light: readVariant(input.variants.light, 'variants.light'),
       dark: readVariant(input.variants.dark, 'variants.dark'),

@@ -197,3 +197,17 @@ test('effect controls inherit individually and retain zero density', () => {
   expect(resolveThemeEffects(parsed, 'light')).toMatchObject({ ambient: 'rain', density: 0.5, size: 1.5, palette: ['primary', 'warning'], direction: 'left' });
   expect(resolveThemeEffects(parsed, 'dark')).toMatchObject({ ambient: 'rain', density: 0, size: 1.5, palette: ['text'], direction: 'left' });
 });
+
+test('Home action artwork honors mode/device overrides and explicit disable before Bots fallback', () => {
+  const theme = parseThemeManifest(JSON.stringify(manifest({
+    homeComposition: { default: { anchor: 'top-left' }, editorial: { regular: { offsetX: 0.2 } } },
+    homeActionSizes: { 'home.bots.artwork': { width: 80, height: 48 } },
+    decoration: { 'home.bots.artwork': { asset: 'bots', regular: { asset: 'wide' } } },
+    variantDecorations: { dark: { 'home.bot-manage.artwork': null } },
+  })));
+  const pack = { manifest: theme, assets: { bots: '/bots.webp', wide: '/wide.webp' } };
+  expect(themeArtwork(pack, theme, 'home.bot-manage.artwork', 'light', 'regular', 'home.bots.artwork')?.url).toBe('/wide.webp');
+  expect(themeArtwork(pack, theme, 'home.bot-manage.artwork', 'light', 'compact', 'home.bots.artwork')?.url).toBe('/bots.webp');
+  expect(themeArtwork(pack, theme, 'home.bot-manage.artwork', 'dark', 'regular', 'home.bots.artwork')).toBeNull();
+  expect(() => parseThemeManifest(JSON.stringify({ ...theme, homeComposition: { default: { offsetX: 999 } } }))).toThrow();
+});

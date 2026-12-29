@@ -19,7 +19,7 @@ import {
 import { THEME_PREVIEW_LAYOUTS, type ThemePreviewLayout } from '@/lib/theme-preview-layout';
 import type { ThemeMode, ThemePackage } from '@/lib/theme-package';
 
-import DeviceMock, { type DeviceKind, type ScreenKind } from './device-mock';
+import DeviceMock, { HomeActionSamples, type DeviceKind, type ScreenKind } from './device-mock';
 import ThemeTokens from './theme-tokens';
 
 interface Props {
@@ -162,11 +162,13 @@ export default function ThemeShowcase({ pack, copy, tokens = true }: Props) {
 
       <section key={`${mode}-${layout}-${device}`} className={`showcase__mode showcase__mode--${mode}`} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${mode}`} tabIndex={0}>
         <h5 className="showcase__section">{copy.screens.devices}</h5>
+        <p className="showcase__sample-note">{copy.screens.sample}</p>
         {previewDeviceVisible(device, 'phone') && (
           <div className="showcase__phones">
             {PHONE_SCREENS.map((screen) => (
               <figure key={screen} className="showcase__figure">
                 <DeviceMock pack={pack} mode={mode} device="phone" screen={screen} layout={layout} label={label(copy, pack, mode, 'phone', screen, layout)} />
+                {screen === 'home' ? <HomeActionSamples pack={pack} mode={mode} device="phone" /> : null}
                 <figcaption className="showcase__caption">{copy.screens.phone} · {copy.screens[screen]}</figcaption>
               </figure>
             ))}
@@ -177,6 +179,7 @@ export default function ThemeShowcase({ pack, copy, tokens = true }: Props) {
             {TABLET_SCREENS.map((screen) => (
               <figure key={screen} className="showcase__figure">
                 <DeviceMock pack={pack} mode={mode} device="tablet" screen={screen} layout={layout} label={label(copy, pack, mode, 'tablet', screen, layout)} />
+                {screen === 'home' ? <HomeActionSamples pack={pack} mode={mode} device="tablet" /> : null}
                 <figcaption className="showcase__caption">{copy.screens.tablet} · {copy.screens[screen]}</figcaption>
               </figure>
             ))}

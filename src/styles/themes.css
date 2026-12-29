@@ -3359,3 +3359,18 @@
   opacity: 0.6;
   cursor: wait;
 }
+
+/* Theme-composed artwork is fixed to the mock content viewport, beneath content. */
+.dm-home > .dm-composed-art {
+  position: absolute;
+  inset-inline: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.dm-composed-art img { display: block; }
+.showcase__sample-note { color: var(--mq-text-muted); margin-block: 0 24px; font-size: 0.875rem; }
+.showcase__action-samples { padding: 12px; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 16px; margin-block-start: 20px; align-items: flex-start; }
+.showcase__action-samples:empty { display: none; }
+.showcase__action-samples figure { margin: 0; max-inline-size: 100%; }
+.showcase__action-samples img { display: block; max-inline-size: 100%; }
+.showcase__action-samples figcaption { margin-block-start: 8px; font: 10px monospace; overflow-wrap: anywhere; color: inherit; }

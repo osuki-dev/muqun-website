@@ -8,28 +8,10 @@
  * React Native lays them out), then scales the whole thing to the width it
  * is given. Nothing inside is interactive; the device is one `role="img"`.
  *
- * The arrangement is the app's, read from its source rather than invented:
- *
- *   shell         `components/app-drawer.tsx`
- *   Home          `app/(drawer)/index.tsx`, `lib/responsive-layout.ts`,
- *                 `components/server-agent-rows.tsx`, `pad-server-rail.tsx`
- *   Conversation  `components/pane-chat-view.tsx`, `pane-chat-blocks.tsx`,
- *                 `approval-banner.tsx`
- *   Terminal      `components/server-terminal-workspace.tsx`
- *   chrome        `components/nav-header.tsx`, `glass-chrome.tsx`,
- *                 `terminal-composer.tsx`, `themed-surface.tsx`,
- *                 `theme-artwork.tsx`, `theme-icon.tsx`
- *
- * and so are the rules: which token paints which plane, where each decoration
- * slot is drawn and over which base, that `surfaces.backgroundOpacity` fades
- * coloured planes and never text and is first raised to the pack's own
- * readability floor, that artwork is bounded by the contrast of the labels
- * over it (`theme-render.ts`), that `glass` blurs and `solid` does not, that
- * a `template` icon takes the theme's colour, and that the only glyphs a pack
- * may replace are `chrome.back`, `chrome.send` and `chrome.attach` -- every
- * other icon is the app's own (lucide, at the app's sizes). Words on the screens are
- * fictional session content in the machine register, or the theme's own
- * name; none of it is translated, exactly as the aperture's stream is not.
+ * The legacy layout samples originate in the App 4.0 components. They are
+ * labelled illustrative because the current native Classic/Editorial layouts
+ * have since changed. Composition and action artwork follow the App/CLI 2.5
+ * contract, independently of the sample content. These are not native screenshots.
  */
 import { AmbientEffect } from './ambient-effect';
 export { AmbientEffect } from './ambient-effect';
@@ -44,6 +26,7 @@ import {
   type ThemeMode,
   type ThemePackage,
 } from '@/lib/theme-package';
+import { HOME_ACTION_SLOTS, homeCompositionFrame, homeCompositionMask, resolveHomeComposition, resolveHomeActionSize, type HomeCompositionPlacement } from '@/lib/theme-home-contract';
 import { DEFAULT_THEME_PREVIEW_LAYOUT, type ThemePreviewLayout } from '@/lib/theme-preview-layout';
 import {
   effectiveThemeManifest,
@@ -117,9 +100,11 @@ interface Paint {
   has: (slot: string, fallback?: string) => boolean;
   /** Home's own illustration, after author preference and asset resolution. */
   homeArtwork: ResolvedArtwork | null;
+  composition: HomeCompositionPlacement | null;
+  viewport: { width: number; height: number; top: number };
 }
 
-function paintFor(pack: ThemePackage, mode: ThemeMode, device: DeviceKind): Paint {
+function paintFor(pack: ThemePackage, mode: ThemeMode, device: DeviceKind, layout: ThemePreviewLayout = DEFAULT_THEME_PREVIEW_LAYOUT): Paint {
   const manifest = effectiveThemeManifest(pack.manifest);
   const variant = manifest.variants[mode];
   const alpha = surfaceOpacity(variant.surfaces?.backgroundOpacity);
@@ -129,6 +114,8 @@ function paintFor(pack: ThemePackage, mode: ThemeMode, device: DeviceKind): Pain
   return {
     pack,
     manifest,
+    composition: resolveHomeComposition(manifest.homeComposition, layout, width),
+    viewport: { width: DEVICES[device].width, height: DEVICES[device].height - DEVICES[device].top - DEVICES[device].bottom, top: DEVICES[device].top },
     mode,
     width,
     colors: variant.colors,
@@ -175,6 +162,38 @@ function Art({ art, banner = false, cover = false }: { art: ResolvedArtwork | nu
  * Visual ambient overlay for device mockups (rain, particles, scanlines, bloom),
  * matching the native Skia ambient shader effects in the app.
  */
+/** Fixed viewport composition: pure alpha mask; never a coloured scrim or input target. */
+function ComposedHomeArtwork({ paint }: { paint: Paint }) {
+  const [failed, setFailed] = useState<string | null>(null);
+  const placement = paint.composition;
+  const resolved = resolveHomeArtwork({ manifest: paint.manifest, mode: paint.mode, width: paint.width });
+  const art = resolved ? themeArtwork(paint.pack, paint.manifest, resolved.slot, paint.mode, paint.width) : null;
+  if (!placement || !art || failed === art.url) return null;
+  const frame = homeCompositionFrame(placement, paint.viewport);
+  return <div className="dm-composed-art" style={{ top: paint.viewport.top, height: paint.viewport.height }}>
+    <div style={{ position: 'absolute', ...frame, overflow: 'hidden', maskImage: homeCompositionMask(placement) }}>
+      <img src={art.url} alt="" onError={() => setFailed(art.url)} style={{ width: '100%', height: '100%',
+        objectFit: art.image.fit === 'cover' ? 'cover' : 'contain',
+        objectPosition: `${(art.image.focalPoint?.x ?? 0.5) * 100}% ${(art.image.focalPoint?.y ?? 0.5) * 100}%`, opacity: art.image.opacity ?? 1 }} />
+    </div>
+  </div>;
+}
+
+/** The four authored action images are samples, not controls on the legacy mock layout. */
+export function HomeActionSamples({ pack, mode, device }: { pack: ThemePackage; mode: ThemeMode; device: DeviceKind }) {
+  const width = device === 'tablet' ? 'regular' : 'compact';
+  const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
+  return <div className="showcase__action-samples" style={{ background: pack.manifest.variants[mode].colors.background, color: pack.manifest.variants[mode].colors.textMuted }}>
+    {HOME_ACTION_SLOTS.map((slot) => {
+      const art = themeArtwork(pack, pack.manifest, slot, mode, width, slot === 'home.bot-manage.artwork' ? 'home.bots.artwork' : undefined);
+      if (!art || failed.has(art.url)) return null;
+      const size = resolveHomeActionSize(pack.manifest.homeActionSizes, slot, width, { width: 48, height: 48 }, DEVICES[device].width - 40);
+      return <figure key={slot}><img src={art.url} alt="" style={{ ...size, objectFit: 'contain', opacity: art.image.opacity ?? 1 }}
+        onError={() => setFailed((previous) => new Set([...previous, art.url]))} /><figcaption>{slot}</figcaption></figure>;
+    })}
+  </div>;
+}
+
 /**
  * Home's illustration is content rather than wallpaper. Use an image element
  * here so a decode failure removes the whole wrapper and leaves no empty band.
@@ -188,7 +207,7 @@ function HomeArtwork({
   className?: string;
   onFailure?: () => void;
 }) {
-  const hero = paint.homeArtwork;
+  const hero = paint.composition ? null : paint.homeArtwork;
   const [failed, setFailed] = useState<string | null>(null);
   const [foreground, setForeground] = useState<string | null>(null);
   if (!hero || failed === hero.url) return null;
@@ -519,7 +538,7 @@ function HomeEditorialContent({ paint, top, bottom }: { paint: Paint; top: numbe
   const { colors } = paint;
   const identity = resolveHomeIdentity(paint.manifest);
   const scene = paint.art('home.wallpaper', null, 'shell.wallpaper');
-  const banner = paint.homeArtwork;
+  const banner = paint.composition ? null : paint.homeArtwork;
   const cover = paint.manifest.homePresentation?.header === 'cover' && banner !== null;
   const bareToolbar = paint.manifest.homePresentation?.toolbarBackground === false;
   const coverTitle = identity.name;
@@ -556,6 +575,7 @@ function HomeEditorialContent({ paint, top, bottom }: { paint: Paint; top: numbe
   return (
     <div className={`dm-home dm-home--editorial${cover ? ' dm-home--editorial-cover' : ''}`} style={{ background: paint.fill(colors.background) }}>
       <Art art={scene} />
+      <ComposedHomeArtwork paint={paint} />
       <div className="dm-editorial__page" style={{ paddingInline: 12, paddingTop: cover ? top + 12 : top + NAV_HEADER_TOP_GAP }}>
         {cover ? (
           <section className="dm-editorial-cover">
@@ -640,12 +660,13 @@ function HomeContent({ paint, pad, top, bottom = 0 }: { paint: Paint; pad: boole
   // shell and Home along with it.
   const scene = paint.art('home.wallpaper', null, 'shell.wallpaper');
   const hasScene = paint.has('home.wallpaper', 'shell.wallpaper');
-  const banner = paint.homeArtwork;
+  const banner = paint.composition ? null : paint.homeArtwork;
   const cover = paint.manifest.homePresentation?.header === 'cover' && banner !== null;
   const bareToolbar = paint.manifest.homePresentation?.toolbarBackground === false;
   return (
     <div className={`dm-home ${pad ? 'dm-home--pad' : ''}${cover ? ' dm-home--classic-cover' : ''}`} style={{ background: paint.fill(colors.background) }}>
       <Art art={scene} />
+      <ComposedHomeArtwork paint={paint} />
       {cover && !pad && (
         <div className="dm-classic-cover__art">
           <Art art={banner} cover />
@@ -1057,11 +1078,12 @@ function HomeStageContent({ paint, top, bottom }: { paint: Paint; top: number; b
   return (
     <div className="dm-home dm-home--stage" style={{ background: paint.fill(colors.background) }}>
       <Art art={scene} />
+      <ComposedHomeArtwork paint={paint} />
       <div className="dm-stage__world">
         <HomeArtwork paint={paint} className="dm-stage__artwork" />
       </div>
-      <span className="dm-stage__scrim dm-stage__scrim--top" style={{ height: top + 150, backgroundImage: `linear-gradient(${paint.fill(colors.background)}, ${withAlpha(colors.background, 0)})` }} />
-      <span className="dm-stage__scrim dm-stage__scrim--bottom" style={{ backgroundImage: `linear-gradient(${withAlpha(colors.background, 0)}, ${paint.fill(colors.background)} 55%)` }} />
+      <span hidden={Boolean(paint.composition)} className="dm-stage__scrim dm-stage__scrim--top" style={{ height: top + 150, backgroundImage: `linear-gradient(${paint.fill(colors.background)}, ${withAlpha(colors.background, 0)})` }} />
+      <span hidden={Boolean(paint.composition)} className="dm-stage__scrim dm-stage__scrim--bottom" style={{ backgroundImage: `linear-gradient(${withAlpha(colors.background, 0)}, ${paint.fill(colors.background)} 55%)` }} />
       <div className="dm-stage__top" style={{ paddingTop: top + 10 }}>
         <div className="dm-stage__hud">
           <span className="dm-stage__kicker" style={{ color: colors.primary }}>Computer</span>
@@ -1318,6 +1340,7 @@ function HomePadContent({ paint, top }: { paint: Paint; top: number }) {
   return (
     <div className="dm-home dm-home--pad dm-pad-home" style={{ background: paint.fill(colors.background), paddingTop: top + 16 }}>
       <Art art={scene} />
+      <ComposedHomeArtwork paint={paint} />
       <div className="dm-pad-home__bar">
         {identity.logo ? <Logo paint={paint} size={36} className="dm-pad-home__mark" /> : <span />}
         <div className="dm-pad-home__tools">
@@ -1368,7 +1391,7 @@ function useScale(logicalWidth: number): [React.RefObject<HTMLDivElement | null>
 
 export default function DeviceMock({ pack, mode, device, screen, layout = DEFAULT_THEME_PREVIEW_LAYOUT, label }: Props) {
   const spec = DEVICES[device];
-  const paint = paintFor(pack, mode, device);
+  const paint = paintFor(pack, mode, device, layout);
   const [ref, scale] = useScale(spec.width + spec.bezel * 2);
   const pad = device === 'tablet';
   const { colors } = paint;
