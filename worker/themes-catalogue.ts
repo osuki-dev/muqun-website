@@ -10,7 +10,7 @@
  * the browser, so the three agree on what "matches" means.
  */
 
-import { newestThemeFirst, packagePath, previewPath, publicObjectPath } from '../src/lib/theme-catalogue-contract';
+import { newestThemeFirst, packageDownloadPath, previewPath, publicObjectPath } from '../src/lib/theme-catalogue-contract';
 
 /** The only shape an id has; a request segment that fails it is not a lookup. */
 export const THEME_ID = /^[a-z][a-z0-9-]*$/;
@@ -146,7 +146,7 @@ export function previewFile(entry: IndexEntry): string | undefined {
  */
 export function describeEntry(entry: IndexEntry, origin: string): DescribedEntry {
   const cover = previewPath(entry);
-  const file = packagePath(entry) ?? `dist/${entry.id}.muqun-theme`;
+  const file = packageDownloadPath(entry) ?? `dist/${entry.id}.muqun-theme`;
   return {
     ...entry,
     url: `${origin}/api/themes/${publicObjectPath(file)}`,

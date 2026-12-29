@@ -12,6 +12,7 @@ export interface CatalogueIdentity {
   id: string;
   version?: unknown;
   package?: unknown;
+  history?: unknown;
   preview?: unknown;
   updatedAt?: unknown;
   publishedAt?: unknown;
@@ -36,6 +37,13 @@ export function packagePath(entry: CatalogueIdentity): string | undefined {
   if (entry.package === `dist/${entry.id}.muqun-theme`) return entry.package;
   const directory = archiveDirectory(entry);
   return directory && entry.package === `${directory}/theme.muqun-theme` ? entry.package : undefined;
+}
+
+/** History-aware catalogues guarantee the latest immutable package already exists. */
+export function packageDownloadPath(entry: CatalogueIdentity): string | undefined {
+  const path = packagePath(entry);
+  const directory = archiveDirectory(entry);
+  return path && directory && historyPath(entry) ? `${directory}/theme.muqun-theme` : path;
 }
 
 /** Absolute legacy cover URLs are rebuilt locally, never fetched on another host. */
