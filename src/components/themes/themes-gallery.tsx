@@ -20,7 +20,7 @@
  * made without a request.
  * ────────────────────────────────────────────────────────────────────────────
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 
 import type { ThemesCopy } from '@/i18n/themes';
@@ -28,6 +28,8 @@ import { leave, reducedMotion, useReveal, useScrollReveal } from '@/lib/theme-mo
 import { themePreviewUrl as packagePreviewUrl, unpackTheme, type ThemePackage } from '@/lib/theme-package';
 import {
   loadThemeIndex,
+  loadThemeHistory,
+  themePackageIdentity,
   loadThemePackageBytes,
   themePackageUrl,
   themePreviewUrl,
@@ -47,9 +49,7 @@ interface Props {
 const AUTO_LOAD_BYTES = 4 * 1024 * 1024;
 
 type IndexState =
-  | { status: 'loading' }
-  | { status: 'ready'; entries: ThemeIndexEntry[] }
-  | { status: 'failed'; message: string };
+  { status: 'loading' } | { status: 'ready'; entries: ThemeIndexEntry[] } | { status: 'failed'; message: string };
 
 type PackState =
   | { status: 'idle' }
@@ -107,16 +107,23 @@ async function fetchPackage(entry: ThemeIndexEntry, urgent: boolean): Promise<Th
   } finally {
     releaseDownload();
   }
-  return unpackTheme(bytes);
+  const pack = await unpackTheme(bytes);
+  if (pack.manifest.id !== entry.id || pack.manifest.version !== entry.version) {
+    throw new Error('Theme package identity does not match the selected release');
+  }
+  return pack;
 }
 
 function loadPackage(entry: ThemeIndexEntry, urgent = false): Promise<ThemePackage> {
-  let pending = packages.get(entry.id);
+  const key = themePackageIdentity(entry);
+  let pending = packages.get(key);
   if (!pending) {
     pending = fetchPackage(entry, urgent);
     // A failed fetch is not cached: the next attempt should be a real one.
-    pending.catch(() => packages.delete(entry.id));
-    packages.set(entry.id, pending);
+    pending.catch(() => {
+      if (packages.get(key) === pending) packages.delete(key);
+    });
+    packages.set(key, pending);
   }
   return pending;
 }
@@ -130,7 +137,11 @@ function usePackage(entry: ThemeIndexEntry | null, wanted: boolean, urgent = fal
     loadPackage(entry, urgent).then(
       (pack) => !cancelled && setState({ status: 'ready', pack }),
       (error: unknown) =>
-        !cancelled && setState({ status: 'failed', message: error instanceof Error ? error.message : String(error) }),
+        !cancelled &&
+        setState({
+          status: 'failed',
+          message: error instanceof Error ? error.message : String(error),
+        }),
     );
     return () => {
       cancelled = true;
@@ -181,7 +192,10 @@ function useRoute(): [string, (next: string) => void, string] {
       if (!id && leaving) {
         // Back lands on the card that was open, not on the top of the list.
         const card = document.querySelector(`.themes-card[data-theme-id="${leaving}"]`);
-        card?.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
+        card?.scrollIntoView({
+          block: 'center',
+          behavior: reducedMotion() ? 'auto' : 'smooth',
+        });
         card?.querySelector<HTMLAnchorElement>('.themes-card__name a')?.focus({ preventScroll: true });
       }
     },
@@ -263,7 +277,10 @@ export default function ThemesGallery({ locale, copy, repoUrl }: Props) {
       (entries) => setIndex({ status: 'ready', entries }),
       (error: unknown) => {
         if (controller.signal.aborted) return;
-        setIndex({ status: 'failed', message: error instanceof Error ? error.message : String(error) });
+        setIndex({
+          status: 'failed',
+          message: error instanceof Error ? error.message : String(error),
+        });
       },
     );
     return () => controller.abort();
@@ -293,9 +310,13 @@ export default function ThemesGallery({ locale, copy, repoUrl }: Props) {
   if (index.status === 'loading') {
     return (
       <div className="themes-loading" aria-busy="true">
-        <p className="themes-status" role="status">{copy.loading}</p>
+        <p className="themes-status" role="status">
+          {copy.loading}
+        </p>
         <div className="themes-grid" aria-hidden="true">
-          {Array.from({ length: 6 }, (_, index) => <div key={index} className="themes-loading__card" />)}
+          {Array.from({ length: 6 }, (_, index) => (
+            <div key={index} className="themes-loading__card" />
+          ))}
         </div>
       </div>
     );
@@ -344,7 +365,9 @@ export default function ThemesGallery({ locale, copy, repoUrl }: Props) {
   return (
     <div className="themes">
       <div className="themes-toolbar">
-        <p className="themes-count mq-label" role="status" aria-live="polite">{copy.count.replace('{count}', String(visible.length))}</p>
+        <p className="themes-count mq-label" role="status" aria-live="polite">
+          {copy.count.replace('{count}', String(visible.length))}
+        </p>
         <input
           type="search"
           className="themes-search"
@@ -450,11 +473,14 @@ function ThemeCard({
       </div>
       <div className="themes-card__body">
         <h3 className="themes-card__name">
-          <a href={href} onClick={(event) => {
-            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            onOpen();
-          }}>
+          <a
+            href={href}
+            onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              onOpen();
+            }}
+          >
             {entry.name}
           </a>
         </h3>
@@ -476,7 +502,11 @@ function ThemeCard({
           <button type="button" className="themes-button themes-button--primary" onClick={onOpen}>
             {copy.card.preview}
           </button>
-          <a className="themes-link" href={themePackageUrl(entry)} download={`${entry.id}.muqun-theme`}>
+          <a
+            className="themes-link"
+            href={themePackageUrl(entry)}
+            download={`${entry.id}-${entry.version}.muqun-theme`}
+          >
             {copy.card.download} · {formatBytes(entry.bytes, locale)}
           </a>
         </p>
@@ -502,12 +532,68 @@ function AuthorPreview({ pack, name, caption }: { pack: ThemePackage; name: stri
   );
 }
 
-function ThemeDetail({
+function ThemeDetail(props: { entry: ThemeIndexEntry; locale: string; copy: ThemesCopy; onBack: () => void }) {
+  const { entry, copy } = props;
+  const [versions, setVersions] = useState([entry]);
+  const [chosen, setChosen] = useState(entry.version);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>(entry.history ? 'loading' : 'ready');
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!entry.history) return;
+    const controller = new AbortController();
+    setStatus('loading');
+    loadThemeHistory(entry, controller.signal).then(
+      (rows) => {
+        if (!controller.signal.aborted) {
+          setVersions(rows);
+          setStatus('ready');
+        }
+      },
+      () => {
+        if (!controller.signal.aborted) setStatus('failed');
+      },
+    );
+    return () => controller.abort();
+  }, [entry, attempt]);
+  const selected = versions.find((version) => version.version === chosen) ?? entry;
+  const picker = entry.history ? (
+    <>
+      <select
+        className="themes-version-select tp-mono"
+        aria-label={copy.detail.version}
+        aria-busy={status === 'loading'}
+        value={selected.version}
+        onChange={(event) => setChosen(event.target.value)}
+        disabled={status === 'loading'}
+      >
+        {versions.map((version) => (
+          <option key={version.version} value={version.version}>
+            {version.version}
+          </option>
+        ))}
+      </select>
+      {status === 'failed' && (
+        <button
+          type="button"
+          className="themes-link themes-link--button"
+          onClick={() => setAttempt((value) => value + 1)}
+        >
+          {copy.retry}
+        </button>
+      )}
+    </>
+  ) : undefined;
+  return <ThemeVersionDetail {...props} key={themePackageIdentity(selected)} entry={selected} versionPicker={picker} />;
+}
+
+function ThemeVersionDetail({
   entry,
   locale,
   copy,
   onBack,
+  versionPicker,
 }: {
+  versionPicker?: ReactNode;
   entry: ThemeIndexEntry;
   locale: string;
   copy: ThemesCopy;
@@ -518,12 +604,17 @@ function ThemeDetail({
   const region = useRef<HTMLElement>(null);
   // In: the header's parts and the variant switch rise in. Out: the whole
   // view fades before the list takes its place.
-  useReveal(region, '.themes-detail__back, .themes-detail__head > *, .themes-detail__actions, .showcase__switch', [entry.id]);
+  useReveal(region, '.themes-detail__back, .themes-detail__head > *, .themes-detail__actions, .showcase__switch', [
+    entry.id,
+  ]);
   const back = () => void leave(region.current).then(onBack);
   const labels = copy.detail;
 
   useEffect(() => {
-    region.current?.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    region.current?.scrollIntoView({
+      block: 'start',
+      behavior: reducedMotion() ? 'auto' : 'smooth',
+    });
     region.current?.focus({ preventScroll: true });
   }, [entry.id]);
 
@@ -569,7 +660,7 @@ function ThemeDetail({
             value ? (
               <div key={label} className="themes-facts__row">
                 <dt>{label}</dt>
-                <dd className="tp-mono">{value}</dd>
+                <dd className="tp-mono">{label === labels.version && versionPicker ? versionPicker : value}</dd>
               </div>
             ) : null,
           )}
@@ -577,7 +668,11 @@ function ThemeDetail({
       </header>
 
       <p className="themes-detail__actions">
-        <a className="themes-button themes-button--primary" href={themePackageUrl(entry)} download={`${entry.id}.muqun-theme`}>
+        <a
+          className="themes-button themes-button--primary"
+          href={themePackageUrl(entry)}
+          download={`${entry.id}-${entry.version}.muqun-theme`}
+        >
           {labels.download}
         </a>
         <CopyLinkButton url={themePackageUrl(entry)} label={labels.copyLink} done={labels.copied} />

@@ -80,7 +80,8 @@ case-insensitive substring over id, name, author, description and tags — the
 same rule as `muqun-theme list --search`. `per_page` defaults to 20 and is
 capped at 100; `page` defaults to 1, and a page past the end is `200` with an
 empty `themes` and the right `pages`. A malformed `page` or `per_page` is a
-`400`. Rows come sorted by id and each carries absolute addresses built from
+`400`. Rows come sorted by `updatedAt` descending, falling back to `publishedAt`
+and then id for legacy rows. Each carries absolute addresses built from
 the request's origin — `url` always, `previewUrl` only when the theme ships a
 preview:
 
@@ -248,3 +249,28 @@ SHA-256. Missing, duplicated or invalid entries fail the request.
    clients that switch their update checks to these routes.
 4. Advertise each Desktop channel after its release workflow has published the
    corresponding version and the public route serves the verified packages.
+
+
+## Theme version history
+
+Deploy this site's version-aware Worker before publishing history links.
+Latest catalogue rows retain flat package and preview aliases for released
+clients; immutable paths are used inside the history document. Latest entries may name `history: "dist/versions/<id>/index.json"`.
+That document uses the same `muqun-themes-index` format and includes one row
+per released version of that theme, including the latest version.
+
+The Worker also serves these exact paths under `/api/themes/`:
+
+- `dist/versions/<id>/index.json`: revalidated after 60 seconds.
+- `dist/versions/<id>/<major.minor.patch>/theme.muqun-theme`: immutable package.
+- `dist/versions/<id>/<major.minor.patch>/preview.<webp|png|jpg|jpeg>`: immutable cover.
+
+Versioned packages and covers have a one-year immutable cache policy and must
+never be overwritten. The existing flat package and preview routes remain
+available. Publishing a new theme version must retain existing archives and
+publish its package and cover before updating history and the latest index.
+The gallery reads at most 1 MiB of catalogue JSON, and at most 512 versions
+per history document. A history row must identify its containing theme and
+its exact versioned package and cover paths; conflicting version rows are
+rejected. The version selector switches package-derived previews and downloads
+together. Downloaded filenames include the theme id and chosen version.
