@@ -12,6 +12,7 @@ import {
   type PageQuery,
 } from './themes-catalogue';
 import { serveRelease } from './releases';
+import { serveBotAvatars } from './bot-avatars';
 import {
   desktopInstallerResponse,
   desktopInstallerShebang,
@@ -351,6 +352,13 @@ export default {
       const headers = new Headers(response.headers);
       for (const [name, value] of Object.entries(SECURITY_HEADERS)) headers.set(name, value);
       return new Response(response.body, { status: response.status, headers });
+    }
+
+    if (url.pathname === '/api/bot-avatars' || url.pathname.startsWith('/api/bot-avatars/')) {
+      if (url.pathname === '/api/bot-avatars') {
+        return Response.redirect(new URL('/api/bot-avatars/', url).toString(), 301);
+      }
+      return serveBotAvatars(request, env.THEMES, apiHeaders());
     }
 
     if (url.pathname === '/api/themes') {
