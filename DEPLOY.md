@@ -253,8 +253,9 @@ SHA-256. Missing, duplicated or invalid entries fail the request.
 
 ## Theme version history
 
-Deploy this site's version-aware Worker before publishing versioned catalogue
-entries. Latest entries may name `history: "dist/versions/<id>/index.json"`.
+Deploy this site's version-aware Worker before publishing history links.
+Latest catalogue rows retain flat package and preview aliases for released
+clients; immutable paths are used inside the history document. Latest entries may name `history: "dist/versions/<id>/index.json"`.
 That document uses the same `muqun-themes-index` format and includes one row
 per released version of that theme, including the latest version.
 
