@@ -12,18 +12,19 @@ describe('theme preview query selection', () => {
       device: 'tablet',
       mode: 'dark',
     });
+    expect(parseThemePreviewQuery('?layout=stage').layout).toBe('stage');
     expect(previewDeviceVisible('tablet', 'tablet')).toBe(true);
     expect(previewDeviceVisible('tablet', 'phone')).toBe(false);
   });
 
   test('falls back safely for missing or invalid optional parameters', () => {
     expect(parseThemePreviewQuery('?layout=magazine&device=watch&mode=sepia')).toEqual({
-      layout: 'stage',
+      layout: 'classic',
       device: 'all',
       mode: undefined,
     });
     expect(parseThemePreviewQuery('')).toEqual({
-      layout: 'stage',
+      layout: 'classic',
       device: 'all',
       mode: undefined,
     });

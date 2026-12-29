@@ -162,6 +162,7 @@ export interface ThemeManifest {
   assets?: Record<string, { path?: string; url?: string; sha256?: string }>;
   decoration?: ThemeDecoration;
   icons?: Record<string, ThemeIcon | null | undefined>;
+  iconDirections?: Record<string, string>;
   variantDecorations?: { light?: ThemeDecoration; dark?: ThemeDecoration };
   homeIdentity?: {
     name?: { mode: 'default' | 'hidden' } | { mode: 'custom'; text: string };

@@ -8,10 +8,11 @@
  * React Native lays them out), then scales the whole thing to the width it
  * is given. Nothing inside is interactive; the device is one `role="img"`.
  *
- * The legacy layout samples originate in the App 4.0 components. They are
- * labelled illustrative because the current native Classic/Editorial layouts
- * have since changed. Composition and action artwork follow the App/CLI 2.5
- * contract, independently of the sample content. These are not native screenshots.
+ * Phone Classic and Editorial follow the current App shell/cockpit/session
+ * variants. Tablet retains the native Pad fallback; Stage remains a flat
+ * approximation of its animated native view. Fictional sessions and default
+ * Bot identities keep previews independent of authenticated Gateway data.
+ * Layout and artwork are scrollable samples, not working navigation controls.
  */
 import { AmbientEffect } from './ambient-effect';
 export { AmbientEffect } from './ambient-effect';
@@ -58,21 +59,12 @@ const NAV_HEADER_TOP_GAP = 10;
 /** The app's brand mark, which `homeIdentity.logo: default` shows (`assets/images/loading-mark.png`). */
 const BRAND_MARK = '/muqun-mark.png';
 
-/**
- * `homeServerListLayout()` from `responsive-layout.ts`, for the two windows
- * the mock-ups picture: a phone showing two servers, and a pad.
- */
-const HOME_LAYOUT = {
-  phone: { gutter: 18, maxWidth: undefined, cardGap: 24, cardPadding: 14, cardRadius: 20, listGap: 22, rowMinHeight: 34 },
-  tablet: { gutter: 32, maxWidth: 680, cardGap: 24, cardPadding: 22, cardRadius: 24, listGap: 30, rowMinHeight: 44 },
-} as const;
-
 interface Props {
   pack: ThemePackage;
   mode: ThemeMode;
   device: DeviceKind;
   screen: ScreenKind;
-  /** Home composition, phones only: the tablet draws one Home for all three. Stage is the default. */
+  /** Home composition, phones only: the tablet draws one Home for all three. Classic is the default. */
   layout?: ThemePreviewLayout;
   /** Accessible name of the whole picture. */
   label: string;
@@ -179,21 +171,6 @@ function ComposedHomeArtwork({ paint }: { paint: Paint }) {
   </div>;
 }
 
-/** The four authored action images are samples, not controls on the legacy mock layout. */
-export function HomeActionSamples({ pack, mode, device }: { pack: ThemePackage; mode: ThemeMode; device: DeviceKind }) {
-  const width = device === 'tablet' ? 'regular' : 'compact';
-  const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
-  return <div className="showcase__action-samples" style={{ background: pack.manifest.variants[mode].colors.background, color: pack.manifest.variants[mode].colors.textMuted }}>
-    {HOME_ACTION_SLOTS.map((slot) => {
-      const art = themeArtwork(pack, pack.manifest, slot, mode, width, slot === 'home.bot-manage.artwork' ? 'home.bots.artwork' : undefined);
-      if (!art || failed.has(art.url)) return null;
-      const size = resolveHomeActionSize(pack.manifest.homeActionSizes, slot, width, { width: 48, height: 48 }, DEVICES[device].width - 40);
-      return <figure key={slot}><img src={art.url} alt="" style={{ ...size, objectFit: 'contain', opacity: art.image.opacity ?? 1 }}
-        onError={() => setFailed((previous) => new Set([...previous, art.url]))} /><figcaption>{slot}</figcaption></figure>;
-    })}
-  </div>;
-}
-
 /**
  * Home's illustration is content rather than wallpaper. Use an image element
  * here so a decode failure removes the whole wrapper and leaves no empty band.
@@ -294,43 +271,27 @@ function Chrome({
 }
 
 /** `ThemedSurface`: a coloured plane with a slot's artwork bounded over it. */
-function Surface({
-  paint,
-  slot,
-  base,
-  className,
-  style,
-  children,
-}: {
-  paint: Paint;
-  slot: string;
-  base: string;
-  className: string;
-  style?: CSSProperties;
-  children?: ReactNode;
-}) {
-  return (
-    <div className={`dm-surface ${className}`} style={{ background: paint.fill(base), ...style }}>
-      <Art art={paint.art(slot, base)} />
-      {children}
-    </div>
-  );
-}
-
 /**
  * `ThemeIcon`: a chrome glyph the pack may have replaced -- `chrome.back`,
  * `chrome.send`, `chrome.attach`, `home.arrow` etc. -- else the app's
  * own lucide drawing, same size, same colour, same place.
  */
-function Glyph({ paint, name, size, color, fallback }: { paint: Paint; name: string; size: number; color: string; fallback: string[] }) {
-  const icon = paint.manifest.icons?.[name];
+function Glyph({ paint, name, size, color, fallback, direction, alternate }: { paint: Paint; name: string; size: number; color: string; fallback: string[]; direction?: 'up' | 'down'; alternate?: string }) {
+  const directions = ['up', 'up-right', 'right', 'down-right', 'down', 'down-left', 'left', 'up-left'];
+  const selected = [name, ...(alternate ? [alternate] : [])].find((candidate) => {
+    const icon = paint.manifest.icons?.[candidate];
+    return icon && paint.pack.assets[icon.asset] && (!direction || directions.includes(paint.manifest.iconDirections?.[candidate] ?? ''));
+  });
+  const icon = selected ? paint.manifest.icons?.[selected] : undefined;
   const url = icon ? paint.pack.assets[icon.asset] : undefined;
+  const rotation = direction && selected ? (directions.indexOf(direction) - directions.indexOf(paint.manifest.iconDirections?.[selected] ?? '')) * 45 : 0;
+  const transform = `rotate(${rotation}deg)`;
   if (!icon || !url) return <Lucide icon={fallback} size={size} color={color} />;
-  if (icon.render === 'original') return <img className="dm-icon" src={url} alt="" style={{ width: size, height: size }} />;
+  if (icon.render === 'original') return <img className="dm-icon" src={url} alt="" style={{ width: size, height: size, transform }} />;
   return (
     <span
       className="dm-icon dm-icon--template"
-      style={{ width: size, height: size, WebkitMaskImage: `url("${url}")`, maskImage: `url("${url}")`, backgroundColor: color }}
+      style={{ width: size, height: size, transform, WebkitMaskImage: `url("${url}")`, maskImage: `url("${url}")`, backgroundColor: color }}
     />
   );
 }
@@ -342,8 +303,10 @@ const Lucide = ({ icon, size, color, strokeWidth = 2 }: { icon: string[]; size: 
   </svg>
 );
 const ICON = {
+  search: ['m21 21-4.4-4.4', 'M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0'],
   chevronLeft: ['m15 18-6-6 6-6'],
   chevronRight: ['m9 18 6-6-6-6'],
+  chevronUp: ['m18 15-6-6-6 6'],
   chevronDown: ['m6 9 6 6 6-6'],
   arrowUpRight: ['M7 17 17 7', 'M7 7h10v10'],
   send: ['M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z', 'm21.854 2.147-10.94 10.939'],
@@ -400,220 +363,111 @@ function Dot({ color, size = 7, filled = true }: { color: string; size?: number;
    Home
    -------------------------------------------------------------------------- */
 
-type Reachability = 'live' | 'offline' | 'unknown';
-type PaneStatus = 'working' | 'blocked' | 'done' | 'idle';
-interface Pane { name: string; cwd?: string; status: PaneStatus }
-interface Server { name: string; reachability: Reachability; panes: Pane[] }
-
-const SERVERS: Server[] = [
-  {
-    name: 'studio',
-    reachability: 'live',
-    panes: [
-      { name: 'claude', cwd: '~/project', status: 'working' },
-      { name: 'codex', cwd: '~/project/api', status: 'blocked' },
-      { name: 'nvim', status: 'idle' },
-    ],
-  },
-  { name: 'build-box', reachability: 'offline', panes: [{ name: 'Terminal', status: 'idle' }] },
+/** Current phone Home arrangements; all text/data below is fictional preview content. */
+const PREVIEW_BOTS = ['Home', 'Work', 'Docs', 'Reviewer', 'Tester'] as const;
+const PREVIEW_PROJECTS = ['OSUKI', 'MUQUN', 'STUDIO', 'DOCS'] as const;
+const PREVIEW_TITLES = [
+  'Refine the checkout flow', 'Merchant homepage redesign', 'Theme slots and Desktop sync', 'Review the navigation icons',
+  'Improve the session list', 'Explore the new color palette', 'Update the onboarding guide', 'Polish the mobile toolbar',
+  'Accessibility review', 'Add responsive artwork', 'Review the release notes', 'Verify historical theme versions',
+  'Simplify Bot settings', 'Test the new reply sheet', 'Prepare the next preview', 'Audit terminal contrast',
+  'Refine notification states', 'Organize project sessions', 'Document keyboard shortcuts', 'Plan the next iteration',
 ];
+const PREVIEW_SESSIONS = PREVIEW_TITLES.map((title, index) => ({
+  title, project: PREVIEW_PROJECTS[Math.floor(index / 5)]!,
+  provider: index % 3 === 2 ? 'opencode' : index % 2 ? 'claude' : 'codex',
+  state: index % 5 === 0 ? 'Working' : `${12 + index * 7} min ago`, active: index % 5 === 0,
+}));
 
-/** `reachabilityLabel` from `i18n/labels.ts`. */
-const REACHABILITY = { live: 'ONLINE', offline: 'OFFLINE', unknown: 'NOT CONNECTED' } as const;
-
-/**
- * `HomeComputerCard` (4.0): the computer as an entry point, not a pane list
- * -- its name and reachability, what the agents on it are doing, and the
- * tasks line with its progress. The panes live in Recent now.
- */
-function ServerCard({ paint, server, layout }: { paint: Paint; server: Server; layout: (typeof HOME_LAYOUT)[DeviceKind] }) {
-  const { colors } = paint;
-  const live = server.reachability === 'live';
-  const status = live ? colors.success : colors.textSubtle;
-  const working = server.panes.filter((pane) => pane.status === 'working').length;
-  const blocked = server.panes.filter((pane) => pane.status === 'blocked').length;
-  return (
-    <Surface paint={paint} slot="cards.decoration" base={colors.surface} className="dm-card" style={{ borderRadius: layout.cardRadius, padding: layout.cardPadding }}>
-      <div className="dm-card__identity">
-        <span className="dm-card__avatar" style={{ background: paint.fill(colors.surfaceRaised) }}>
-          <Lucide icon={ICON.monitor} size={19} color={colors.textMuted} />
-        </span>
-        <div className="dm-card__copy">
-          <span className="dm-card__name" style={{ color: colors.text }}>{server.name}</span>
-          <span className="dm-card__status" style={{ color: status }}>
-            <Dot color={status} size={7} filled={server.reachability !== 'unknown'} />
-            {REACHABILITY[server.reachability]}
-          </span>
-        </div>
-        <Glyph paint={paint} name="home.arrow" size={16} color={colors.textMuted} fallback={ICON.chevronRight} />
-      </div>
-      {live ? (
-        <div className="dm-card__tasks" style={{ marginTop: layout.listGap - 8 }}>
-          <span className="dm-card__tasks-line" style={{ color: colors.textMuted }}>
-            <span style={{ color: colors.text, fontWeight: 600 }}>Tasks</span>
-            {' · '}
-            <span style={{ color: colors.primary }}>{working} working</span>
-            {blocked > 0 && (
-              <>
-                {' · '}
-                <span style={{ color: colors.warning }}>{blocked} needs you</span>
-              </>
-            )}
-          </span>
-          <span className="dm-card__progress" style={{ background: withAlpha(colors.text, 0.1) }}>
-            <span style={{ width: '62%', background: colors.primary }} />
-          </span>
-          <span className="dm-card__tasks-line" style={{ color: colors.textSubtle }}>
-            codex · Dark variant for the cover · Working
-          </span>
-        </div>
-      ) : (
-        <span className="dm-card__tasks-line" style={{ color: colors.textSubtle, marginTop: layout.listGap - 8 }}>
-          Last known activity · Terminal
-        </span>
-      )}
-    </Surface>
-  );
+function ProviderMark({ provider, color, size = 14 }: { provider: string; color: string; size?: number }) {
+  if (provider === 'opencode') return <span className="dm-provider-block" style={{ width: size * 2 / 3, height: size, color }}><i /><i /></span>;
+  const url = `/theme-preview/providers/brand-${provider}.svg`;
+  return <span className="dm-provider-mark" style={{ width: size, height: size, background: color, maskImage: `url("${url}")`, WebkitMaskImage: `url("${url}")` }} />;
 }
 
-/** `HeaderButton`: a 40pt circle on `surface`, carrying `navigation.background`, a muted 20pt glyph. */
-function HeaderButton({
-  paint,
-  icon,
-  name,
-  bare = false,
-}: {
-  paint: Paint;
-  icon: string[];
-  name?: string;
-  bare?: boolean;
+function HomeActionImage({ paint, slot, size, maxWidth, children }: {
+  paint: Paint; slot: typeof HOME_ACTION_SLOTS[number]; size: number; maxWidth: number; children: ReactNode;
 }) {
+  const [failed, setFailed] = useState<string | null>(null);
+  const art = themeArtwork(paint.pack, paint.manifest, slot, paint.mode, paint.width, slot === 'home.bot-manage.artwork' ? 'home.bots.artwork' : undefined);
+  if (!art || failed === art.url) return children;
+  const bounds = resolveHomeActionSize(paint.manifest.homeActionSizes, slot, paint.width, { width: size, height: size }, maxWidth);
+  return <img src={art.url} alt="" style={{ ...bounds, objectFit: 'contain', opacity: art.image.opacity ?? 1 }} onError={() => setFailed(art.url)} />;
+}
+
+function HomePreviewBots({ paint }: { paint: Paint }) {
   const { colors } = paint;
-  return (
-    <span
-      className={`dm-home__control${bare ? ' dm-home__control--bare' : ''}`}
-      style={bare ? undefined : { background: paint.fill(colors.surface) }}>
-      {!bare ? <Art art={paint.art('navigation.background', colors.surface)} /> : null}
-      {name ? (
-        <Glyph paint={paint} name={name} size={20} color={colors.textMuted} fallback={icon} />
-      ) : (
-        <Lucide icon={icon} size={20} color={colors.textMuted} />
-      )}
+  return <div className="dm-current__bots">
+    <div className="dm-current__bot-viewport" tabIndex={0}><div className="dm-current__bot-track">
+      {PREVIEW_BOTS.map((name, index) => <div className="dm-current__bot" key={name}>
+        <span className="dm-current__avatar"><img src={`/theme-preview/bots/${name.toLowerCase()}.webp`} alt="" />
+          {index === 0 ? <i className="dm-current__selected" style={{ background: colors.primary, color: colors.onPrimary, borderColor: colors.background }}>✓</i> : null}
+        </span><span style={{ color: index === 0 ? colors.primary : colors.text }}>{name}</span>
+      </div>)}
+    </div></div>
+    <span className="dm-current__manage">
+      <HomeActionImage paint={paint} slot="home.bot-manage.artwork" size={44} maxWidth={64}>
+        <Glyph paint={paint} name="home.bots" size={26} color={colors.info} fallback={ICON.bot} />
+      </HomeActionImage>
     </span>
-  );
+  </div>;
 }
 
-function EditorialSection({ paint, title, children }: { paint: Paint; title: string; children: ReactNode }) {
-  return (
-    <section className="dm-editorial__section" style={{ borderColor: paint.colors.border }}>
-      <div className="dm-editorial__section-head" style={{ borderColor: paint.colors.border }}>
-        <h3
-          style={{
-            color: paint.colors.text,
-            ...(paint.homeArtwork || paint.has('shell.wallpaper')
-              ? {
-                  background: paint.fill(paint.colors.surface),
-                  padding: '4px 8px',
-                  borderRadius: 4,
-                }
-              : {}),
-          }}
-        >
-          {title}
-        </h3>
-      </div>
-      <div className="dm-editorial__section-body">{children}</div>
-    </section>
-  );
-}
-
-/**
- * Editorial Home (4.0): the masthead with the mark and the name, the square
- * controls, the artwork, the launch tiles, then Computers, Recent and
- * Connections as the app's sections, and the Home composer dock at the foot
- * (`home-editorial-layout.tsx`). A cover theme draws its title over the
- * artwork with the controls under it and the tiles on the cover.
- */
-function HomeEditorialContent({ paint, top, bottom }: { paint: Paint; top: number; bottom: number }) {
+function CurrentHomeContent({ paint, top, bottom, editorial = false }: { paint: Paint; top: number; bottom: number; editorial?: boolean }) {
   const { colors } = paint;
   const identity = resolveHomeIdentity(paint.manifest);
-  const scene = paint.art('home.wallpaper', null, 'shell.wallpaper');
-  const banner = paint.composition ? null : paint.homeArtwork;
-  const cover = paint.manifest.homePresentation?.header === 'cover' && banner !== null;
-  const bareToolbar = paint.manifest.homePresentation?.toolbarBackground === false;
-  const coverTitle = identity.name;
-  const [coverTitleHeight, setCoverTitleHeight] = useState(0);
-  const tools = (
-    <div className="dm-editorial__tools">
-      {[
-        { name: 'chrome.scan', icon: ICON.scanLine },
-        { name: 'chrome.settings', icon: ICON.slidersHorizontal },
-      ].map((tool) =>
-        bareToolbar ? (
-          <span key={tool.name} className="dm-square dm-square--bare" style={{ width: 44, height: 44 }}>
-            <Glyph paint={paint} name={tool.name} size={20} color={colors.text} fallback={tool.icon} />
-          </span>
-        ) : (
-          <SquareButton key={tool.name} paint={paint} name={tool.name} icon={tool.icon} />
-        ),
-      )}
-    </div>
-  );
-  const sections = (
-    <main className="dm-editorial__main">
-      <EditorialSection paint={paint} title="Computers">
-        <ServerCard paint={paint} server={SERVERS[0]!} layout={HOME_LAYOUT.phone} />
-      </EditorialSection>
-      <EditorialSection paint={paint} title="Recent">
-        <RecentRows paint={paint} />
-      </EditorialSection>
-      <EditorialSection paint={paint} title="Connections">
-        <ConnectionRows paint={paint} />
-      </EditorialSection>
-    </main>
-  );
-  return (
-    <div className={`dm-home dm-home--editorial${cover ? ' dm-home--editorial-cover' : ''}`} style={{ background: paint.fill(colors.background) }}>
-      <Art art={scene} />
-      <ComposedHomeArtwork paint={paint} />
-      <div className="dm-editorial__page" style={{ paddingInline: 12, paddingTop: cover ? top + 12 : top + NAV_HEADER_TOP_GAP }}>
-        {cover ? (
-          <section className="dm-editorial-cover">
-            {coverTitle ? <CoverTitle text={coverTitle} color={colors.text} onHeight={setCoverTitleHeight} /> : null}
-            <div className="dm-editorial-cover__art" style={{ top: -(top + 12), left: -12, right: -12, bottom: 0 }}>
-              <Art art={banner} cover />
-            </div>
-            <div className="dm-editorial-cover__utilities" style={{ top: coverTitle ? coverTitleHeight + 8 : 16 }}>{tools}</div>
-            <div className="dm-editorial-cover__launches">
-              <EditorialLaunches paint={paint} rail />
-            </div>
-          </section>
-        ) : (
-          <header className="dm-editorial__masthead" style={{ borderColor: colors.border }}>
-            <div className="dm-editorial__masthead-top">
-              {identity.showBrand && (identity.logo || identity.name) ? (
-                <div className="dm-editorial__identity" style={{ color: colors.text }}>
-                  {identity.logo ? (
-                    <span className="dm-brand__tile dm-brand__tile--small" style={{ background: paint.fill(colors.surfaceRaised) }}>
-                      <Logo paint={paint} size={34} className="dm-editorial__identity-logo" />
-                    </span>
-                  ) : null}
-                  {identity.name ? <span className="dm-editorial__identity-name">{identity.name}</span> : null}
-                </div>
-              ) : (
-                <span />
-              )}
-              {tools}
-            </div>
-          </header>
-        )}
-        {!cover && banner ? <div className="dm-editorial__hero"><Art art={banner} /></div> : null}
-        {!cover ? <EditorialLaunches paint={paint} /> : null}
-        {sections}
+  const composed = paint.composition ? paint : { ...paint, composition: resolveHomeComposition({ default: {} }, 'classic', paint.width) };
+  const focus = <section className="dm-current__focus">
+    <div className="dm-current__focus-summary"><div className="dm-current__kicker" style={{ color: colors.textMuted }}>Continue last session</div>
+    <h2>Merchant homepage redesign</h2>
+    <div className="dm-current__context" style={{ color: colors.textMuted }}><ProviderMark provider="codex" color={colors.textMuted} />osuki · studio</div>
+    <div className="dm-current__status" style={{ color: colors.info }}><Dot color={colors.info} size={6} /> Working</div></div>
+    <span className="dm-current__reply"><HomeActionImage paint={paint} slot="home.reply.artwork" size={64} maxWidth={editorial ? 76 : 250}>
+      <Glyph paint={paint} name="chrome.conversation" size={30} color={colors.primary} fallback={ICON.send} />
+    </HomeActionImage></span>
+  </section>;
+  const scope = <span className="dm-current__scope" style={{ color: colors.textMuted }}>
+    <Glyph paint={paint} name="home.computer" size={16} color={colors.textMuted} fallback={ICON.monitor} />
+    studio
+    <Glyph paint={paint} name="home.disclosure" alternate="home.arrow" direction="down" size={14} color={colors.textMuted} fallback={ICON.chevronDown} />
+  </span>;
+  return <div className={`dm-home dm-current ${editorial ? 'dm-current--editorial' : 'dm-current--classic'}`} style={{ background: colors.background, color: colors.text, '--dm-art-bg': colors.background } as CSSProperties}>
+    <Art art={paint.art('home.wallpaper', null, 'shell.wallpaper')} />
+    <ComposedHomeArtwork paint={composed} />
+    <header className="dm-current__header" style={{ paddingTop: top }}>
+      <div className="dm-current__toolbar">
+        <span className="dm-current__brand" style={{ color: colors.primary }}>
+          {identity.logo ? <Logo paint={paint} size={24} /> : null}
+          {identity.name ? <span>{identity.name}</span> : scope}
+        </span>
+        {!editorial ? <span className="dm-current__tool"><Glyph paint={paint} name="home.terminal" size={22} color={colors.text} fallback={ICON.squareTerminal} /></span> : null}
+        <span className="dm-current__tool"><Glyph paint={paint} name="chrome.search" size={22} color={colors.text} fallback={ICON.search} /></span>
+        <span className="dm-current__tool"><Glyph paint={paint} name="chrome.settings" size={20} color={colors.text} fallback={ICON.slidersHorizontal} /></span>
       </div>
-      <HomeComposer paint={paint} agent="OpenCode" pad={false} bottom={bottom} />
+      {identity.name ? <div className="dm-current__scope-row" style={editorial ? { borderColor: colors.primary } : undefined}>{scope}{editorial ? <span className="dm-current__tool"><Glyph paint={paint} name="home.terminal" size={22} color={colors.text} fallback={ICON.squareTerminal} /></span> : null}</div> : null}
+    </header>
+    <div className="dm-current__scroll" tabIndex={0} style={{ paddingBottom: bottom + 24 }}>
+      {editorial ? <><HomePreviewBots paint={paint} />{focus}</> : <div className="dm-current__cockpit"><HomePreviewBots paint={paint} />{focus}</div>}
+      <section className="dm-current__recent">
+        <div className="dm-current__recent-heading"><i style={{ background: colors.primary }} /><h3>Recent sessions</h3>
+          <span><HomeActionImage paint={paint} slot="home.session-create.artwork" size={40} maxWidth={124}>
+            <Glyph paint={paint} name="chrome.create" size={22} color={colors.primary} fallback={ICON.plus} />
+          </HomeActionImage></span>
+        </div>
+        {editorial ? PREVIEW_PROJECTS.map((project, group) => <section className="dm-current__project" key={project}>
+          <header style={{ color: colors.primary, borderColor: colors.primary }}><span>{String(group + 1).padStart(2, '0')}</span><div className="dm-current__project-summary"><div className="dm-current__project-label"><h4>{project}</h4><Glyph paint={paint} name="home.disclosure" alternate="home.arrow" direction="up" size={14} color={colors.textMuted} fallback={ICON.chevronUp} /></div><small style={{ color: colors.textMuted }}>studio · ~/{project.toLowerCase()} · main · 5 sessions</small></div></header>
+          {PREVIEW_SESSIONS.filter((row) => row.project === project).map((row) => <div className="dm-current__editorial-row" key={row.title} style={{ '--dm-project-ink': colors.primary, borderBottomColor: colors.border } as CSSProperties}>
+            <div>{row.title}</div><small style={{ color: colors.textMuted }}><ProviderMark provider={row.provider} color={colors.textMuted} size={13} /><Dot color={row.active ? colors.info : colors.textDisabled} size={6} />{row.state}</small>
+          </div>)}
+        </section>) : PREVIEW_SESSIONS.map((row, index) => <div className="dm-current__session" key={row.title}>
+          <span className="dm-current__ordinal" style={{ color: colors.primary }}>{String(index + 1).padStart(2, '0')}</span>
+          <div className="dm-current__session-copy"><strong>{row.title}</strong><small style={{ color: colors.textMuted }}><ProviderMark provider={row.provider} color={colors.textMuted} size={12} />{row.project.toLowerCase()} · studio</small>
+          {row.active ? <small style={{ color: colors.info }}><Dot color={colors.info} size={6} />Working</small> : null}</div>
+          <Glyph paint={paint} name="home.arrow" size={18} color={colors.text} fallback={ICON.chevronRight} />
+        </div>)}
+      </section>
     </div>
-  );
+  </div>;
 }
 
 /** Fit the native cover title from its rendered glyph width, as RN does after measuring text. */
@@ -643,72 +497,6 @@ function CoverTitle({ text, color, onHeight }: { text: string; color: string; on
     <h2 ref={title} style={{ color, fontSize, lineHeight: 1.08 }}>
       {text}
     </h2>
-  );
-}
-
-/**
- * Classic Home (4.0): the circles in the bar, the brand block with the
- * tagline, the artwork, the computer cards as entry points, and the Home
- * composer dock at the foot like every layout since 4.0.
- */
-function HomeContent({ paint, pad, top, bottom = 0 }: { paint: Paint; pad: boolean; top: number; bottom?: number }) {
-  const { colors } = paint;
-  const identity = resolveHomeIdentity(paint.manifest);
-  const layout = HOME_LAYOUT[pad ? 'tablet' : 'phone'];
-  // The page paints its own plane over the shell's, then its wallpaper:
-  // `home.wallpaper`, or `shell.wallpaper` when the theme paints the whole
-  // shell and Home along with it.
-  const scene = paint.art('home.wallpaper', null, 'shell.wallpaper');
-  const hasScene = paint.has('home.wallpaper', 'shell.wallpaper');
-  const banner = paint.composition ? null : paint.homeArtwork;
-  const cover = paint.manifest.homePresentation?.header === 'cover' && banner !== null;
-  const bareToolbar = paint.manifest.homePresentation?.toolbarBackground === false;
-  return (
-    <div className={`dm-home ${pad ? 'dm-home--pad' : ''}${cover ? ' dm-home--classic-cover' : ''}`} style={{ background: paint.fill(colors.background) }}>
-      <Art art={scene} />
-      <ComposedHomeArtwork paint={paint} />
-      {cover && !pad && (
-        <div className="dm-classic-cover__art">
-          <Art art={banner} cover />
-        </div>
-      )}
-      {!pad && (
-        <div className="dm-home__bar" style={{ paddingTop: top + NAV_HEADER_TOP_GAP }}>
-          <HeaderButton paint={paint} icon={ICON.squareTerminal} bare={bareToolbar} />
-          <HeaderButton paint={paint} name="chrome.scan" icon={ICON.scanLine} bare={bareToolbar} />
-          <HeaderButton paint={paint} name="chrome.settings" icon={ICON.settings} bare={bareToolbar} />
-        </div>
-      )}
-      <div
-        className="dm-home__list"
-        style={{ paddingInline: layout.gutter, gap: layout.cardGap, maxWidth: layout.maxWidth, paddingTop: pad ? 32 : (cover ? 20 : 10) }}
-      >
-        {/* The brand block at its `mark` weight -- the screen has servers, so
-            the name is the top of a page, not a poster. The mark stands on the
-            page with no tile; the name takes a plate only over a wallpaper. */}
-        {!pad && identity.showBrand && (
-          <div className="dm-brand">
-            {identity.logo && (
-              <span className="dm-brand__tile" style={{ background: paint.fill(colors.surfaceRaised) }}>
-                <Logo paint={paint} size={46} />
-              </span>
-            )}
-            {identity.name && (
-              <span className="dm-brand__copy" style={hasScene ? { background: paint.fill(colors.background) } : undefined}>
-                {hasScene && <Art art={paint.art('navigation.background', colors.background)} />}
-                <span className="dm-brand__name" style={{ color: colors.text }}>{identity.name}</span>
-                <span className="dm-brand__tagline" style={{ color: colors.textMuted }}>Your agents, anywhere</span>
-              </span>
-            )}
-          </div>
-        )}
-        {!cover && <HomeArtwork paint={paint} />}
-        {SERVERS.map((server) => (
-          <ServerCard key={server.name} paint={paint} server={server} layout={layout} />
-        ))}
-      </div>
-      {!pad && <HomeComposer paint={paint} agent="Codex" pad={false} bottom={bottom} />}
-    </div>
   );
 }
 
@@ -1142,39 +930,45 @@ function HomeStageContent({ paint, top, bottom }: { paint: Paint; top: number; b
    4.0 tablet Home: one composition for every layout
    -------------------------------------------------------------------------- */
 
-interface RecentRow { title: string; agent: string; where: string; status?: { word: string; tone: 'working' | 'running' } }
-const RECENT: RecentRow[] = [
-  { title: 'Dark variant for the cover', agent: 'Codex', where: 'studio · ~/project', status: { word: 'Working', tone: 'working' } },
-  { title: 'Contrast report', agent: 'Codex', where: 'studio · ~/project', status: { word: 'Running', tone: 'running' } },
-  { title: 'bun test --watch', agent: 'Terminal', where: 'studio' },
+interface RecentRow { title: string; provider: 'codex' | 'claude' | 'terminal'; status?: { word: string; tone: 'working' | 'running' } }
+const RECENT_GROUPS: { name: string; detail: string; rows: RecentRow[] }[] = [
+  { name: 'Project', detail: 'studio · ~/project · main', rows: [
+    { title: 'Dark variant for the cover', provider: 'codex', status: { word: 'Working', tone: 'working' } },
+    { title: 'Contrast report', provider: 'claude', status: { word: 'Running', tone: 'running' } },
+  ] },
+  { name: 'Studio', detail: 'studio · ~', rows: [
+    { title: 'bun test --watch', provider: 'terminal' },
+  ] },
 ];
 
 function RecentRows({ paint }: { paint: Paint }) {
   const { colors } = paint;
   return (
     <div className="dm-rows" style={{ background: paint.fill(colors.surface), borderColor: colors.border }}>
-      {RECENT.map((row, index) => (
-        <div key={row.title} className="dm-rows__row dm-rows__row--numbered" style={{ borderColor: colors.border }}>
-          <span className="dm-rows__number" style={{ color: colors.primary }}>{String(index + 1).padStart(2, '0')}</span>
-          <span className="dm-rows__copy">
-            <strong style={{ color: colors.text }}>
-              <Lucide icon={row.agent === 'Terminal' ? ICON.squareTerminal : ICON.bot} size={16} color={row.agent === 'Terminal' ? colors.textMuted : colors.primary} />
-              {row.title}
-            </strong>
-            <span style={{ color: colors.textMuted }}>
-              {row.agent} · {row.where}
-              {row.status && (
-                <>
-                  {' · '}
-                  <Dot color={row.status.tone === 'working' ? colors.primary : colors.info} size={6} />{' '}
-                  <span style={{ color: row.status.tone === 'working' ? colors.primary : colors.info }}>{row.status.word}</span>
-                </>
-              )}
-              {' · Seen just now'}
-            </span>
-          </span>
-          <Glyph paint={paint} name="home.arrow" size={16} color={colors.primary} fallback={ICON.chevronRight} />
-        </div>
+      {RECENT_GROUPS.map((group) => (
+        <section key={group.name} className="dm-rows__group" style={{ borderColor: colors.border }}>
+          <div className="dm-rows__group-heading">
+            <strong style={{ color: colors.text }}>{group.name}</strong>
+            <span style={{ color: colors.textMuted }}>{group.rows.length} {group.rows.length === 1 ? 'session' : 'sessions'}</span>
+            <Glyph paint={paint} name="home.disclosure" alternate="home.arrow" direction="up" size={14} color={colors.textMuted} fallback={ICON.chevronUp} />
+            <small style={{ color: colors.textMuted }}>{group.detail}</small>
+          </div>
+          {group.rows.map((row) => (
+            <div key={row.title} className="dm-rows__row" style={{ borderColor: colors.border }}>
+              {row.provider === 'terminal'
+                ? <Glyph paint={paint} name="home.terminal" size={16} color={colors.textMuted} fallback={ICON.squareTerminal} />
+                : <ProviderMark provider={row.provider} size={16} color={colors.textMuted} />}
+              <span className="dm-rows__copy">
+                <strong style={{ color: colors.text }}>{row.title}</strong>
+                <span style={{ color: colors.textMuted }}>
+                  {row.status && <><Dot color={row.status.tone === 'working' ? colors.primary : colors.info} size={6} />{' '}<span style={{ color: row.status.tone === 'working' ? colors.primary : colors.info }}>{row.status.word}</span>{' · '}</>}
+                  Seen just now
+                </span>
+              </span>
+              <Glyph paint={paint} name="home.arrow" size={16} color={colors.primary} fallback={ICON.chevronRight} />
+            </div>
+          ))}
+        </section>
       ))}
     </div>
   );
@@ -1254,62 +1048,6 @@ const LAUNCH_UTILITIES = [
   { title: 'New terminal', icon: ICON.squareTerminal, marker: '04' },
   { title: 'SSH', caption: 'SSH hosts', icon: ICON.link, marker: '05' },
 ];
-
-function EditorialLaunches({ paint, rail = false }: { paint: Paint; rail?: boolean }) {
-  const [sessions, terminal, newTerminal, ssh] = LAUNCH_UTILITIES as [typeof LAUNCH_UTILITIES[number], typeof LAUNCH_UTILITIES[number], typeof LAUNCH_UTILITIES[number], typeof LAUNCH_UTILITIES[number]];
-  const cards = (
-    <div className="dm-editorial__launch-grid">
-      <div className="dm-editorial__launch-primary">
-        <LaunchTile paint={paint} {...LAUNCH_AGENT} />
-      </div>
-      <div className="dm-editorial__launch-stack">
-        <LaunchTile paint={paint} {...sessions} />
-        <LaunchTile paint={paint} {...terminal} />
-      </div>
-      <div className="dm-editorial__launch-secondary">
-        <LaunchTile paint={paint} {...newTerminal} />
-        <LaunchTile paint={paint} {...ssh} />
-      </div>
-    </div>
-  );
-  if (rail) return <CoverLaunchRail paint={paint}>{cards}</CoverLaunchRail>;
-  return (
-    <div className="dm-editorial__launches">
-      <CoverLaunchRail paint={paint}>{cards}</CoverLaunchRail>
-    </div>
-  );
-}
-
-/** The strip's edges fade into the page as the app's do, only where there is more to scroll. */
-function CoverLaunchRail({ paint, children }: { paint: Paint; children: ReactNode }) {
-  const rail = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ left: false, right: true });
-  useEffect(() => {
-    const element = rail.current;
-    if (!element) return;
-    const measure = () => setEdges({
-      left: element.scrollLeft > 1,
-      right: element.scrollLeft + element.clientWidth < element.scrollWidth - 1,
-    });
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  return (
-    <div className="dm-editorial-cover__rail-wrap">
-      <div ref={rail} className="dm-editorial-cover__rail" onScroll={() => {
-        const element = rail.current;
-        if (element) setEdges({
-          left: element.scrollLeft > 1,
-          right: element.scrollLeft + element.clientWidth < element.scrollWidth - 1,
-        });
-      }}>{children}</div>
-      {edges.left ? <span className="dm-editorial-cover__edge dm-editorial-cover__edge--left" style={{ backgroundColor: paint.colors.background }} /> : null}
-      {edges.right ? <span className="dm-editorial-cover__edge dm-editorial-cover__edge--right" style={{ backgroundColor: paint.colors.background }} /> : null}
-    </div>
-  );
-}
 
 /** The pad grid: the agent tile, then every utility compact in one row. */
 function PadLaunches({ paint }: { paint: Paint }) {
@@ -1403,9 +1141,9 @@ export default function DeviceMock({ pack, mode, device, screen, layout = DEFAUL
       ) : layout === 'stage' ? (
         <HomeStageContent paint={paint} top={spec.top} bottom={spec.bottom} />
       ) : layout === 'editorial' ? (
-        <HomeEditorialContent paint={paint} top={spec.top} bottom={spec.bottom} />
+        <CurrentHomeContent paint={paint} top={spec.top} bottom={spec.bottom} editorial />
       ) : (
-        <HomeContent paint={paint} pad={false} top={spec.top} bottom={spec.bottom} />
+        <CurrentHomeContent paint={paint} top={spec.top} bottom={spec.bottom} />
       )
     ) : screen === 'conversation' ? (
       <ConversationContent paint={paint} pad={pad} top={spec.top} bottom={spec.bottom} />
@@ -1417,7 +1155,7 @@ export default function DeviceMock({ pack, mode, device, screen, layout = DEFAUL
     <div
       ref={ref}
       className={`dm dm--${device} dm--${mode}`}
-      role="img"
+      role={screen === 'home' ? 'group' : 'img'}
       aria-label={label}
       style={{
         aspectRatio: `${spec.width + spec.bezel * 2} / ${spec.height + spec.bezel * 2}`,
@@ -1427,7 +1165,7 @@ export default function DeviceMock({ pack, mode, device, screen, layout = DEFAUL
     >
       <div
         className="dm-device"
-        aria-hidden="true"
+        aria-hidden={screen === 'home' ? undefined : true}
         style={{
           width: spec.width + spec.bezel * 2,
           height: spec.height + spec.bezel * 2,

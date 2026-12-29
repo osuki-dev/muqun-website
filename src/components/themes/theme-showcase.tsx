@@ -19,7 +19,7 @@ import {
 import { THEME_PREVIEW_LAYOUTS, type ThemePreviewLayout } from '@/lib/theme-preview-layout';
 import type { ThemeMode, ThemePackage } from '@/lib/theme-package';
 
-import DeviceMock, { HomeActionSamples, type DeviceKind, type ScreenKind } from './device-mock';
+import DeviceMock, { type DeviceKind, type ScreenKind } from './device-mock';
 import ThemeTokens from './theme-tokens';
 
 interface Props {
@@ -168,7 +168,6 @@ export default function ThemeShowcase({ pack, copy, tokens = true }: Props) {
             {PHONE_SCREENS.map((screen) => (
               <figure key={screen} className="showcase__figure">
                 <DeviceMock pack={pack} mode={mode} device="phone" screen={screen} layout={layout} label={label(copy, pack, mode, 'phone', screen, layout)} />
-                {screen === 'home' ? <HomeActionSamples pack={pack} mode={mode} device="phone" /> : null}
                 <figcaption className="showcase__caption">{copy.screens.phone} · {copy.screens[screen]}</figcaption>
               </figure>
             ))}
@@ -179,7 +178,6 @@ export default function ThemeShowcase({ pack, copy, tokens = true }: Props) {
             {TABLET_SCREENS.map((screen) => (
               <figure key={screen} className="showcase__figure">
                 <DeviceMock pack={pack} mode={mode} device="tablet" screen={screen} layout={layout} label={label(copy, pack, mode, 'tablet', screen, layout)} />
-                {screen === 'home' ? <HomeActionSamples pack={pack} mode={mode} device="tablet" /> : null}
                 <figcaption className="showcase__caption">{copy.screens.tablet} · {copy.screens[screen]}</figcaption>
               </figure>
             ))}
