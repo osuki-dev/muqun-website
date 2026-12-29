@@ -294,14 +294,24 @@ unspecified fit is contain. Fades alter alpha only. A left fade dissolves the
 left edge; automatic fade follows the App's content-facing-edge convention.
 Explicitly hidden or missing Home artwork stays absent.
 
-The four action artwork slots appear below the Home sample with their authored
-compact/regular dimensions and original colors. Bot management inherits the
-Bots artwork/size only when absent, never when explicitly disabled. Image
-failures remain empty. These samples do not add live App actions to the site.
+Phone Classic and Editorial use the current App shell, cockpit and session-row
+metrics. Classic shows a vertical three-Bot viewport and a numbered session
+flow. Editorial uses a horizontal three-Bot viewport, serif typography and
+project groups with thin rules. Both render an initial twenty fictional
+sessions; the content and Bot list can scroll independently, while the artwork
+stays fixed. Text crossing artwork uses a small background-colored halo, not
+an opaque card or a global illustration wash.
 
-The device layouts remain illustrative legacy Home layouts, and the visible
-localized note says so. They are not screenshots of the current Classic or
-Editorial App. Stage uses only the shared composition profile; phone/tablet
-Classic and Editorial select their own profile and compact/regular overrides.
-The website has no Desktop Home preview and does not pretend the tablet is one.
-Use real simulator screenshots to assess current App layout and interactions.
+Reply, Bot management and create-session illustrations occupy their native
+positions and use authored dimensions and original colors. Bot management
+inherits the Bots slot only when absent, never when explicitly disabled. The
+same image-failure fallback and direction-aware icon choice as the App apply.
+Default Bot portraits and provider marks are versioned sample assets copied
+from the App, independent of the theme. No private avatars or sessions load.
+
+Classic is the preview default when no valid layout query is supplied. Explicit
+Stage and Editorial links remain supported. The tablet keeps the current native
+Pad fallback, not a newly invented magazine layout; the site still has no
+Desktop Home preview. Stage is a flat approximation of its native animated view.
+The localized note identifies fictional content and noninteractive navigation
+controls. Use actual simulator captures to assess authenticated App interactions.
