@@ -282,3 +282,26 @@ including gallery card downloads before the history selector loads. Browsers
 that cached an old flat URL before this policy was deployed can retain it until
 that response's previous cache lifetime expires; immutable version URLs avoid
 that transition window.
+
+## Home theme preview contract
+
+The browser reads `homeComposition` and `homeActionSizes` using the App/CLI
+2.5 contract in `src/lib/theme-home-contract.ts`. Placement resolves engine
+defaults, shared base, shared device, layout base, then layout device. Artwork
+is fixed behind the sample content, relative to the content viewport excluding
+safe areas. It uses the asset's focal point, opacity and cover/contain choice;
+unspecified fit is contain. Fades alter alpha only. A left fade dissolves the
+left edge; automatic fade follows the App's content-facing-edge convention.
+Explicitly hidden or missing Home artwork stays absent.
+
+The four action artwork slots appear below the Home sample with their authored
+compact/regular dimensions and original colors. Bot management inherits the
+Bots artwork/size only when absent, never when explicitly disabled. Image
+failures remain empty. These samples do not add live App actions to the site.
+
+The device layouts remain illustrative legacy Home layouts, and the visible
+localized note says so. They are not screenshots of the current Classic or
+Editorial App. Stage uses only the shared composition profile; phone/tablet
+Classic and Editorial select their own profile and compact/regular overrides.
+The website has no Desktop Home preview and does not pretend the tablet is one.
+Use real simulator screenshots to assess current App layout and interactions.

@@ -73,6 +73,7 @@ export interface ThemesCopy {
   /** The device mock-ups: which device, which screen. Also their accessible names. */
   screens: {
     devices: string;
+    sample: string;
     layout: string;
     classic: string;
     editorial: string;
@@ -169,6 +170,7 @@ const en: ThemesCopy = {
     terminalOpacity: 'Terminal opacity',
   },
   screens: {
+    sample: "Theme samples with illustrative content; layouts may differ from the current App. Authored action artwork appears below Home.",
     devices: 'On a device',
     layout: 'Home layout',
     classic: 'Classic',
@@ -266,6 +268,7 @@ const zhCN: ThemesCopy = {
     terminalOpacity: '终端不透明度',
   },
   screens: {
+    sample: "主题示意，使用示例内容；布局可能与当前 App 不同。首页下方展示主题的功能按钮插图。",
     devices: '在设备上',
     layout: '首页布局',
     classic: '经典',
@@ -363,6 +366,7 @@ const zhTW: ThemesCopy = {
     terminalOpacity: '終端機不透明度',
   },
   screens: {
+    sample: "主題示意，使用範例內容；版面可能與目前 App 不同。首頁下方展示主題的功能按鈕插圖。",
     devices: '在裝置上',
     layout: '首頁版面',
     classic: '經典',
@@ -460,6 +464,7 @@ const ja: ThemesCopy = {
     terminalOpacity: 'ターミナルの不透明度',
   },
   screens: {
+    sample: "サンプル内容によるテーマ見本です。現在のアプリと配置が異なる場合があります。ホームの下に操作用イラストを表示します。",
     devices: 'デバイスで見る',
     layout: 'ホームレイアウト',
     classic: 'クラシック',
@@ -557,6 +562,7 @@ const ko: ThemesCopy = {
     terminalOpacity: '터미널 불투명도',
   },
   screens: {
+    sample: "예시 콘텐츠를 사용한 테마 견본입니다. 현재 앱과 배치가 다를 수 있습니다. 홈 아래에 테마 동작 이미지를 표시합니다.",
     devices: '기기에서 보기',
     layout: '홈 레이아웃',
     classic: '클래식',
@@ -654,6 +660,7 @@ const de: ThemesCopy = {
     terminalOpacity: 'Deckkraft des Terminals',
   },
   screens: {
+    sample: "Themabeispiele mit Beispielinhalten; das Layout kann von der aktuellen App abweichen. Aktionsgrafiken erscheinen unter Home.",
     devices: 'Auf dem Gerät',
     layout: 'Home-Layout',
     classic: 'Klassisch',
@@ -751,6 +758,7 @@ const fr: ThemesCopy = {
     terminalOpacity: 'Opacité du terminal',
   },
   screens: {
+    sample: "Exemples de thèmes avec contenu illustratif ; la disposition peut différer de l’application actuelle. Les images des actions figurent sous Accueil.",
     devices: 'Sur un appareil',
     layout: 'Mise en page de l’accueil',
     classic: 'Classique',
@@ -848,6 +856,7 @@ const es: ThemesCopy = {
     terminalOpacity: 'Opacidad del terminal',
   },
   screens: {
+    sample: "Muestras de temas con contenido de ejemplo; el diseño puede diferir de la app actual. Las imágenes de acciones aparecen debajo de Inicio.",
     devices: 'En un dispositivo',
     layout: 'Diseño de inicio',
     classic: 'Clásico',
@@ -945,6 +954,7 @@ const pt: ThemesCopy = {
     terminalOpacity: 'Opacidade do terminal',
   },
   screens: {
+    sample: "Amostras de temas com conteúdo ilustrativo; o layout pode diferir do app atual. As imagens de ações aparecem abaixo de Início.",
     devices: 'Em um aparelho',
     layout: 'Layout inicial',
     classic: 'Clássico',
@@ -1042,6 +1052,7 @@ const ru: ThemesCopy = {
     terminalOpacity: 'Непрозрачность терминала',
   },
   screens: {
+    sample: "Образцы тем с примерным содержимым; расположение может отличаться от текущего приложения. Изображения действий показаны под главным экраном.",
     devices: 'На устройстве',
     layout: 'Макет главной',
     classic: 'Классический',
@@ -1139,6 +1150,7 @@ const vi: ThemesCopy = {
     terminalOpacity: 'Độ mờ terminal',
   },
   screens: {
+    sample: "Mẫu giao diện với nội dung minh họa; bố cục có thể khác ứng dụng hiện tại. Hình ảnh thao tác nằm dưới màn hình chính.",
     devices: 'Trên thiết bị',
     layout: 'Bố cục trang chủ',
     classic: 'Cổ điển',
@@ -1236,6 +1248,7 @@ const th: ThemesCopy = {
     "terminalOpacity": "ความทึบของเทอร์มินัล"
   },
   "screens": {
+    "sample": "ตัวอย่างธีมพร้อมเนื้อหาสาธิต เค้าโครงอาจต่างจากแอปปัจจุบัน ภาพสำหรับการทำงานแสดงอยู่ใต้หน้าหลัก",
     "devices": "ตัวอย่างบนอุปกรณ์",
     "layout": "เลย์เอาต์หน้าหลัก",
     "classic": "คลาสสิก",
